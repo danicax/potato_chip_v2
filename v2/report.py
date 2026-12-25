@@ -69,6 +69,8 @@ def validate():
          and c["independent_frames"]==8 and c["variable_frames"]==512 and c["gates"]["frames"]==84,"new protocol coverage")
     protocol_checks(net)
     gate_checks(net)
+    from physical import collect
+    collect.validate(read("route"),read("route-windows"))
     return net
 
 
@@ -209,6 +211,27 @@ def gate_checks(net):
              and r["frames"]==568 and r["clocks"]==133693,"wrong gate matrix data for "+name)
 
 
+def route_tables():
+    r=read("route")
+    a='<h2>Routed Extended · 48 MHz</h2><p>Same 8 × 4 footprint and firmware. The repair adds seven buffers and 36 delay cells. Timing includes the extracted wiring. Margins below are in ns.</p>'
+    e='<h2>Layout checks</h2><p>Independent KLayout precheck and extracted electrical checks are separate requirements. Pin ordering is measured at the digital boundary. Release assumes data holds for one clock.</p>'
+    timing,checks=[],[]
+    for key,label in (("original","First route"),("repaired","Repaired")):
+        data=r[key]
+        counts=data["counts"]
+        for corner,cs in data["corners"].items():
+            pins=next(m for m in data["pin_margins"] if "nom_"+m["corner"]==corner and m["domain"]=="all")
+            timing.append([label,corner.split("_")[1].title(),f'{cs["setup_ns"]:+.4f}',f'{cs["hold_ns"]:+.4f}',
+                           f'{pins["worst_turn_on_ns"]:+.4f}',f'{pins["worst_held_release_ns"]:+.4f}'])
+        checks.append([label,f'{len(data["prechecks"])} / 10',data["gates"]["frames"],
+            counts["route__drc_errors"],counts["design__lvs_error__count"],counts["route__antenna_violation__count"],
+            *[counts["design__max_"+x+"_violation__count"] for x in ("slew","cap","fanout")]])
+    a+=table(["Layout","Corner","Setup","Hold","Data before enable","Held release"],timing)
+    e+=table(["Layout","Precheck","Gate frames","Routing errors","LVS errors","Antenna","Slew","Cap","Fanout"],checks)
+    e+='<p>All 114,658 functional terminals match after treating the added buffers and delay cells as wires. No independent layout rebuild, analog board test or silicon measurement is included.</p>'
+    return a,e
+
+
 def render():
     net=validate()
     q=read("qualification")
@@ -245,7 +268,8 @@ def render():
         ["Unfamiliar 13-bit frame","Passed","8 independent vectors, unchanged hardware"],
         ["Variable-length frames","Passed","512 transactions over 128 length pairs"],
         ["Mapped gate replay","Passed","568 frames × 3 netlists, common modes at zero delay"],
-        ["Physical signoff","Open","Routed timing and output-enable ordering required"]])
+        ["Repaired layout","Passed","Three extracted corners, electrical limits, LVS, precheck and gate replay"],
+        ["Independent confirmation","Open","Repeat layout build and validate external pad and board timing"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'
     e+=table(["Workload","V1","V1 optimized","V2 Extended"],[[j.title(),b["summary"][j]["worst_correct"],
         b["summary"][j+"_early"]["worst_correct"],b["v2"]["summary"][j]["worst_correct"]] for j in ("strobe","xor")])
@@ -259,8 +283,9 @@ def render():
         [[k.title(),v["depth"],"Detected"] for k,v in f["checks"].items()])
     arch,tests=experiment_tables()
     filter_arch,filter_tests=sensor_tables()
-    a+=arch+filter_arch
-    e+=filter_tests+tests
+    route_arch,route_tests=route_tables()
+    a+=route_arch+arch+filter_arch
+    e+=route_tests+filter_tests+tests
     links=" · ".join(f'<a href="../evidence/{p.name}">{escape(p.stem)}</a>' for p in sorted(EVIDENCE.glob("*.json")))
     return (ROOT/"docs/template.html").read_text().replace("{{designs}}",a).replace("{{evals}}",e).replace(
         "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",net["rtl_sha256"][:12])

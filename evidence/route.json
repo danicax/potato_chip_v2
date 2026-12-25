@@ -1,0 +1,361 @@
+{
+  "original": {
+    "variant": {
+      "name": "extended",
+      "groups": 3,
+      "rtl_sha256": "c88e18fbce212405e4072ca629600311969ce07774bd537f48bbc958c9aa1a87"
+    },
+    "hashes": {
+      "nl": "2aaf2b18340861e52a9742a7d379a2498acc82182c2204e5a696eee3ebbb6c47",
+      "gds": "d72ab5af2e4714207da5dece5018175c2b3a2bc4086333da64042bc077d38f20",
+      "lef": "5449a2c3b2d88e8a8e27a61dcb84f87baf7a95bb7dfbd69987cfc1fd53d8e55d"
+    },
+    "corners": {
+      "nom_fast_1p32V_m40C": {
+        "setup_ns": 9.861123752234185,
+        "hold_ns": 0.01663125240155125
+      },
+      "nom_slow_1p08V_125C": {
+        "setup_ns": 0.09259793194310462,
+        "hold_ns": 0.4783549247662897
+      },
+      "nom_typ_1p20V_25C": {
+        "setup_ns": 7.9359889794818566,
+        "hold_ns": 0.2045434990389354
+      }
+    },
+    "prechecks": [
+      "Analog pin check",
+      "Boundary check",
+      "Cell name check",
+      "KLayout Checks",
+      "KLayout SG13CMOS5L DRC",
+      "KLayout pin label overlapping drawing",
+      "KLayout zero area",
+      "Layer check",
+      "Pin check",
+      "Verilog syntax check"
+    ],
+    "precheck_sha256": "975286027fe4f9d41414c597ae574f7d1e379af93fb1609a308b0c3f72ec2ea3",
+    "counts": {
+      "design__max_slew_violation__count": 10,
+      "design__max_cap_violation__count": 4,
+      "design__max_fanout_violation__count": 1,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__disconnected_pin__count": 0,
+      "route__drc_errors": 0,
+      "route__antenna_violation__count": 0,
+      "design__lvs_error__count": 0,
+      "magic__illegal_overlap__count": 0,
+      "design__lint_error__count": 0,
+      "design__instance_unmapped__count": 0,
+      "synthesis__check_error__count": 0
+    },
+    "die": "0.0 0.0 1724.16 710.64",
+    "macros": 3,
+    "metrics_sha256": "5a2b539079417cf93a9e5f196b650792216bfabdc46f20a431efded4c5b03db4",
+    "route_checks_passed": false,
+    "supplies": [
+      "VPWR",
+      "VGND"
+    ],
+    "sources": {
+      "v2/gate_matrix.py": "50396d42a65fb7add6db11ef4148201741c2530ff9feb3608b49601e836da5b3",
+      "v2/challenge.py": "11b5d006173a82fed4fb3577c28ba6c0d1e6f5063e0b75630c37939f2518ee8f",
+      "tests/gatecheck.sv": "559b4a409bf364ecb824c992b9c7c49fa098f743ad7201b1fd862dfd1863273b",
+      "v2/pin_judge.py": "51d51b222cc74522bdb73ff1e5491a12e03e37328d5ebba0a2e009a3ee0f146d",
+      "v2/bench.py": "4e59a6d4698e5df85b88292276434ebba9db7c027afbde537956b6f59f036b93",
+      "examples/tidal.json": "93fb163416b45cd7dbc3fec162b0719a6f4f8c1f858ee01b4e0b8dd23b6614ea",
+      "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+      "physical/review.py": "2418344c2125f79a65d6766bc762a078af21228163c1c247813f40a602fb9229",
+      "physical/verify_route.py": "b162d2db032bdf04fcef6ea174e34864f93be1bb42ccb48a01ed9485e0f4200b"
+    },
+    "gates": {
+      "netlist_sha256": "2aaf2b18340861e52a9742a7d379a2498acc82182c2204e5a696eee3ebbb6c47",
+      "clocks": 133693,
+      "frames": 568,
+      "level": "zero-delay final gate replay, behavioral SRAM",
+      "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+    },
+    "pin_margins": [
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "all",
+        "worst_turn_on_ns": -2.2547049,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 18.3496872
+      },
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "firmware",
+        "worst_turn_on_ns": -1.4282591,
+        "negative_turn_on": 5,
+        "worst_held_release_ns": 19.4717234
+      },
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "fast_msb",
+        "worst_turn_on_ns": -1.0543421,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 20.1875429
+      },
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "fast_lsb",
+        "worst_turn_on_ns": -1.095856,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 20.2145925
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "all",
+        "worst_turn_on_ns": -1.4296558,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 19.163514
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "firmware",
+        "worst_turn_on_ns": -0.9115363,
+        "negative_turn_on": 5,
+        "worst_held_release_ns": 19.8749149
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "fast_msb",
+        "worst_turn_on_ns": -0.6744123,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 20.3246308
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "fast_lsb",
+        "worst_turn_on_ns": -0.700958,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 20.3411885
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "all",
+        "worst_turn_on_ns": -0.9524465,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 19.6383771
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "firmware",
+        "worst_turn_on_ns": -0.622285,
+        "negative_turn_on": 5,
+        "worst_held_release_ns": 20.0997573
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "fast_msb",
+        "worst_turn_on_ns": -0.4529246,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 20.3851352
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "fast_lsb",
+        "worst_turn_on_ns": -0.4706673,
+        "negative_turn_on": 7,
+        "worst_held_release_ns": 20.3959633
+      }
+    ],
+    "silicon_signoff": false,
+    "independent_rebuild": false
+  },
+  "repaired": {
+    "variant": {
+      "name": "extended",
+      "groups": 3,
+      "rtl_sha256": "c88e18fbce212405e4072ca629600311969ce07774bd537f48bbc958c9aa1a87"
+    },
+    "hashes": {
+      "nl": "c9f83da4b5da9fc9adfb686984c2be45557ec084337aa8ac101275d18f17a360",
+      "gds": "d8b7faa0db6fc8eb3303ea22c4449455cdbea1fca6aa58492510bcf5c0a50720",
+      "lef": "5449a2c3b2d88e8a8e27a61dcb84f87baf7a95bb7dfbd69987cfc1fd53d8e55d"
+    },
+    "corners": {
+      "nom_fast_1p32V_m40C": {
+        "setup_ns": 9.859164430584913,
+        "hold_ns": 0.03825462277451625
+      },
+      "nom_slow_1p08V_125C": {
+        "setup_ns": 0.0903366296225941,
+        "hold_ns": 0.4783551468109009
+      },
+      "nom_typ_1p20V_25C": {
+        "setup_ns": 7.935117676427489,
+        "hold_ns": 0.2045434990389354
+      }
+    },
+    "prechecks": [
+      "Analog pin check",
+      "Boundary check",
+      "Cell name check",
+      "KLayout Checks",
+      "KLayout SG13CMOS5L DRC",
+      "KLayout pin label overlapping drawing",
+      "KLayout zero area",
+      "Layer check",
+      "Pin check",
+      "Verilog syntax check"
+    ],
+    "precheck_sha256": "dbc8a8b45c883a876a63cb653d18cdca7927f52d8d525591161dc3e29941cece",
+    "counts": {
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__disconnected_pin__count": 0,
+      "route__drc_errors": 0,
+      "route__antenna_violation__count": 0,
+      "design__lvs_error__count": 0,
+      "magic__illegal_overlap__count": 0,
+      "design__lint_error__count": 0,
+      "design__instance_unmapped__count": 0,
+      "synthesis__check_error__count": 0
+    },
+    "die": "0.0 0.0 1724.16 710.64",
+    "macros": 3,
+    "metrics_sha256": "6799ceedcadec6ef3705ad1282977a3480b377909f909e5ad2967b519df2c81d",
+    "route_checks_passed": true,
+    "supplies": [
+      "VPWR",
+      "VGND"
+    ],
+    "sources": {
+      "v2/gate_matrix.py": "50396d42a65fb7add6db11ef4148201741c2530ff9feb3608b49601e836da5b3",
+      "v2/challenge.py": "11b5d006173a82fed4fb3577c28ba6c0d1e6f5063e0b75630c37939f2518ee8f",
+      "tests/gatecheck.sv": "559b4a409bf364ecb824c992b9c7c49fa098f743ad7201b1fd862dfd1863273b",
+      "v2/pin_judge.py": "51d51b222cc74522bdb73ff1e5491a12e03e37328d5ebba0a2e009a3ee0f146d",
+      "v2/bench.py": "4e59a6d4698e5df85b88292276434ebba9db7c027afbde537956b6f59f036b93",
+      "examples/tidal.json": "93fb163416b45cd7dbc3fec162b0719a6f4f8c1f858ee01b4e0b8dd23b6614ea",
+      "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+      "physical/review.py": "2418344c2125f79a65d6766bc762a078af21228163c1c247813f40a602fb9229",
+      "physical/verify_route.py": "b162d2db032bdf04fcef6ea174e34864f93be1bb42ccb48a01ed9485e0f4200b"
+    },
+    "gates": {
+      "netlist_sha256": "c9f83da4b5da9fc9adfb686984c2be45557ec084337aa8ac101275d18f17a360",
+      "clocks": 133693,
+      "frames": 568,
+      "level": "zero-delay final gate replay, behavioral SRAM",
+      "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+    },
+    "pin_margins": [
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "all",
+        "worst_turn_on_ns": 0.8310012,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 14.4702268
+      },
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "firmware",
+        "worst_turn_on_ns": 1.384509,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 16.1433003
+      },
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "fast_msb",
+        "worst_turn_on_ns": 1.4527969,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 16.7170786
+      },
+      {
+        "corner": "slow_1p08V_125C",
+        "domain": "fast_lsb",
+        "worst_turn_on_ns": 1.4132218,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 16.742653
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "all",
+        "worst_turn_on_ns": 0.5179961,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 16.740879
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "firmware",
+        "worst_turn_on_ns": 0.8597452,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 17.7961141
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "fast_msb",
+        "worst_turn_on_ns": 0.9037721,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 18.1576701
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "domain": "fast_lsb",
+        "worst_turn_on_ns": 0.8784742,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 18.1733273
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "all",
+        "worst_turn_on_ns": 0.3490402,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 18.0109331
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "firmware",
+        "worst_turn_on_ns": 0.5870924,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 18.7033715
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "fast_msb",
+        "worst_turn_on_ns": 0.623275,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 18.9346205
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "domain": "fast_lsb",
+        "worst_turn_on_ns": 0.606319,
+        "negative_turn_on": 0,
+        "worst_held_release_ns": 18.9448638
+      }
+    ],
+    "silicon_signoff": false,
+    "independent_rebuild": false
+  },
+  "connectivity": {
+    "original_sha256": "2aaf2b18340861e52a9742a7d379a2498acc82182c2204e5a696eee3ebbb6c47",
+    "repaired_sha256": "c9f83da4b5da9fc9adfb686984c2be45557ec084337aa8ac101275d18f17a360",
+    "checker_sha256": "6298283daa5e00beea9cb846af0f54a26029ad7a135790d93f9973a220715dd7",
+    "nets": 38681,
+    "terminals": 114658,
+    "added": {
+      "sg13cmos5l_buf_4": 4,
+      "sg13cmos5l_dlygate4sd3_1": 36,
+      "sg13cmos5l_buf_8": 3
+    },
+    "scope": "Named functional terminals and top ports, treating inserted delay cells and buffers as wires"
+  },
+  "scripts": {
+    "physical/eco/repair.tcl": "4bf42a6f2cca1a6d5dc57c0c85795792b5258663c214ada8b0cfe2f348849b25",
+    "physical/eco/run.sh": "c66264df63730351c6807aefaed02137766fc0f38a80858e05e794cf5b5f93a5",
+    "physical/eco/finish.sh": "e33f157008703f27aa5b778d6234a6f6b04dedfe45ac54f91d4b038f2bc809fe",
+    "physical/eco/assess.sh": "ba68484a85d56d5c01696562ba90b17df1b48c01689c2e4f6fcda74f7fa233ba",
+    "physical/eco/connectivity.py": "6298283daa5e00beea9cb846af0f54a26029ad7a135790d93f9973a220715dd7",
+    "physical/collect.py": "b0310427bd005c8b08d936c20d68fd919ba3e47de767bc9aa1a7442969dae774"
+  }
+}

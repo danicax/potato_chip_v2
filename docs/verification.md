@@ -5,16 +5,17 @@ The comparison uses a frozen S13 workload and an integrated V2 top. A successful
 | Check | Results | Limits |
 |---|---|---|
 | [Application replay](../evidence/qualification.json) | 209 mandatory passes, 104 optional passes, 7 explicit-alarm passes. The three-group build checked 9,159,641 clocks and 2,234,284 reads. | Seven contradictory original alarm cases remain separate. The hardware runs in V1 compatibility mode. |
-| [Matched V1/V2 pins](../evidence/baseline.json) | Both the byte XOR and the one-bit strobe measured three clocks on V2, four on early-decision V1 and six on ordinary V1. | Both use similar clocked signaling. Two standard protocol families still need independent comparisons. |
+| [Matched V1/V2 pins](../evidence/baseline.json) | Both the byte XOR and the one-bit strobe measured three clocks on V2, four on early-decision V1 and six on ordinary V1. | Both use similar clocked signaling. [SPI](../evidence/spi.json) tests all four modes. A separate [handshake](../evidence/handshake.json) comparison exposes a false serial abort on the routed design. |
 | [Reaction sweep](../evidence/turnaround.json) | 24,104 frames across four architectures. Extended and Mirror each pass 5,120 four-clock transactions on five local programs. | Mixed firmware lookups take as many as ten clocks. The deadline applies to the first reply bit. |
 | [After-freeze challenge](../evidence/challenge.json) | Eight independent command vectors, 512 varying frame trials and 84 mapped-gate frames over 15,252 clocks. | Behavioral SRAM, zero-delay gate simulation and whole-clock wire delay experiments. |
 | [Host contention](../evidence/host.json) | 68 schedules on each chip. With a write on every clock 5–25, the fifth record is lost at clock 25. Freeing clock 24 for a pop avoids loss. | A single bus schedule is used for both scoring and simulation. The earlier prototype runner that combined simultaneous reads and writes is excluded. |
 | [Formal checks](../formal/README.md) | Seven bounded properties, each detecting a corresponding deliberate mutation. | Depth 12–62 clocks on the reaction unit. No unbounded proof of the entire processor. |
 | [Physical](../physical/README.md) | 15 full-chip maps, 45 timing corners, 336 launch-path checks. | The three-group Extended map has +7.799 ns worst setup and −0.687 ns worst hold. Conservative fast-path turn-on slack reaches −0.365 ns. These are pre-route estimates. |
+| [Final layouts](../evidence/route.json) | The repaired route meets 48 MHz across all three corners, with 0.090 ns setup and 0.038 ns hold slack at worst. Both netlists passed 568 frames each. | The original route failed 15 electrical limits. The repair is placement-specific. The pin bounds use nominal RC and stop at the digital ports. |
 
 ## Measured limitations
 
-A reset test found a high output could fall at the same edge that disabled its driver. The wrapper now holds the driven value across release. The four-state tests cover normal exit, host clear, reset and deselection. Physical data-before-enable ordering still needs independent verification.
+A reset test found a high output could fall at the same edge that disabled its driver. The wrapper now holds the driven value across release. The four-state tests cover normal exit, host clear, reset and deselection. The [extracted bound](../evidence/route-windows.json) allows 0.349 ns or more from data settling to turn-on after the repair. Release relies on the one-clock hold. External paths and sub-cycle hazards still need review.
 
 The three-clock fast path assumes no extra wire delays. The delay sweep shows adding a clock on both paths loses every four-clock reply. With the two-sample filter, two clocks of delay each way and one clock of input skew, a 12-clock gap alone still failed with a 16-clock bit period. A 24-clock period passed that sampled trial. The image tool checks the first and subsequent setup margins separately.
 

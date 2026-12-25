@@ -2,11 +2,11 @@
 
 A programmable protocol emulator for the Jane Street ASIC competition. A small event engine handles the response that must reach the wire immediately. A programmable processor handles the rest. Both are loaded through the production host port.
 
-**Experimental checkpoint.** The complete three-group RTL passed the single-protocol qualification suite. Physical signoff is open. The design has no silicon measurements.
+**Routed checkpoint at 48 MHz.** Extended with three groups passed all 209 required single-protocol cases. The [repaired layout](physical/eco/README.md) passed all ten Tiny Tapeout prechecks, LVS, antenna, power-grid checks and three-corner extracted timing. The smallest setup and hold margins are **+0.090 ns** and **+0.038 ns**. The final netlist passed 568 zero-delay frames. Independent layout reproduction, external board timing and silicon validation remain open.
 
 [Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
 
-## First measurements
+## First-bit latency and mapped area
 
 | Design | Echo | XOR | Running sum | Register | Table | Mixed lookup | Logic µm² |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -17,7 +17,7 @@ A programmable protocol emulator for the Jane Street ASIC competition. A small e
 
 Worst observed clocks from the final external command sample to the first driven reply, with four scheduled lanes in the responding group. These are digital pin tests. Ordinary bits are eight clocks apart. A four-clock first capture leaves one setup clock on the three-clock path. The mixed program uses a real SRAM read on a subset of commands.
 
-The integration candidate is **Extended with three groups**. Extended is the only variant here with arbitrary input pin assignments, 1–16 command bits, 1–8 response bits, selectable edges, bit order, open drain and filtering. A separate 13-bit protocol written after the hardware freeze exercised those features. One, two and three groups currently preserve 124, 159 and 209 of the 209 required application passes. Concurrent protocols are optional.
+The routed candidate is **Extended with three groups**. Extended is the only variant here with arbitrary input pin assignments, 1–16 command bits, 1–8 response bits, selectable edges, bit order, open drain and filtering. A separate 13-bit protocol written after the hardware freeze exercised those features. One, two and three groups currently preserve 124, 159 and 209 of the 209 required application passes. Concurrent protocols are optional.
 
 ## Repeat the architecture comparison
 
@@ -26,6 +26,10 @@ The [selection report](evidence/iteration.json) ranks 12 combinations of reactio
 A [separate experiment](experiments/README.md) addresses two failures that first-bit measurements missed. Advancing the shifter after capture fixes setup on subsequent SPI bits at six clocks per bit. Holding a reply on one request input eliminates a false abort on a legal two-wire handshake. The experiment adds 0.34% mapped logic area and still needs physical validation.
 
 The [48 MHz sensor experiment](experiments/README.md#input-filtering-on-a-real-48-mhz-sensor) combines generic input filtering with a delayed firmware check for START. All 2,880 receiver glitches lasting one to three clocks passed across two draws. Four-clock pulses still disrupt some transactions. This option is separate from the layout candidate.
+
+## Physical decision
+
+The first route met the clock but failed ten slew, four capacitance and one fanout limit. The repair added seven buffers and 36 delay cells. The worst data-before-enable bound improved from −2.255 ns to +0.349 ns at the digital boundary. Release assumes that data holds for one clock. [The paired reports](evidence/route.json) tie each measurement to the exact RTL, netlist, GDS and checks. The repair script requires the recorded placement. A fresh route must be checked independently.
 
 ## Reproduce
 
@@ -40,6 +44,7 @@ make protocols   # full SPI modes, interrupted transfers and closed-loop handsha
 make events      # separate event experiment, equivalence check and cell mapping
 make sensor-stress # test clean traffic, receiver noise and a firmware timing guard
 make dashboard   # render docs/report.html from checked evidence
+make gate-matrix # after make map events sensor-map, replay 568 frames on each netlist
 ```
 
 Open [the local dashboard](docs/report.html) in a browser. Its two tabs work without a server. GitHub displays the HTML source in the repository viewer.
@@ -50,4 +55,4 @@ For the full mapped cycle, supply the IHP cell models and library described in [
 
 V2 RTL, tools and experiments live under [v2](v2). [reference.lock.json](reference.lock.json) pins the imported V1 implementation, workload generators and earlier isolated experiments to their origin and byte hashes. Their historical results describe that earlier work. V2 results live in [evidence](evidence). Imported modules are retained for direct dependencies and context. Commands in the historical documentation may rely on the larger original repository.
 
-The user-facing timing target is 48 MHz. The separate noise experiments use the historical 60 MHz traffic generator. No passing precheck, post-route timing or submission readiness is implied by a successful software regression.
+The user-facing timing target is 48 MHz. The sensor suite uses 48 MHz. The separate historical noise sweep uses a 60 MHz traffic generator. No passing precheck, post-route timing or submission readiness is implied by a successful software regression.

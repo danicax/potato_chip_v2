@@ -6,6 +6,15 @@ The four V2 variants each have a one-, two- and three-group configuration. The
 three S13 controls are freshly mapped with the same settings. Only the three-group
 control matches the group count of the V1 entry.
 
+## Routed result
+
+The first complete Extended G3 route failed electrical checks despite positive
+clock slack. The [placement-specific repair](eco/README.md) closed the
+electrical limits and output turn-on timing. The repaired layout passed
+[the paired audit](../evidence/route.json), including the ten Tiny Tapeout
+prechecks. The full layout artifacts remain in local storage. The pre-layout
+sweep below provides comparison data across variants.
+
 ## Reproduce the sweep
 
 Use Python 3.9+, Yosys with ABC on PATH and the IHP CMOS5L typical cell library.
@@ -70,7 +79,7 @@ or routed implementation. They do not establish an actual electrical glitch.
 The three-group Extended map has negative fast turn-on bounds on all pins in
 every corner. The worst margins are −0.365 ns for MSB first and −0.342 ns for
 LSB first. Across all potential launch paths the minimum is −1.276 ns, including
-configuration paths. Timing closure requires a new check on the routed candidate.
+configuration paths. The paired audit repeats that check on the two routed netlists.
 This experiment only measures the digital macro boundary. Its pad and board
 margins must be budgeted separately.
 
