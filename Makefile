@@ -52,3 +52,10 @@ protocols:
 	$(PY) -m v2.handshake --output build/handshake.json
 events:
 	$(PY) -m experiments.events --map --output build/events.json
+
+.PHONY: sensor-stress sensor-map
+sensor-stress:
+	$(PY) -m experiments.sensor
+	$(PY) -m experiments.start_guard
+sensor-map:
+	$(PY) -m experiments.filter_map

@@ -1,0 +1,42 @@
+{
+  "level": "mapped gates, ideal clock, no routing",
+  "constraints_sha256": "45f5abc5d82cf717729f1234872b20dc9aadc3b9a81b2833cb1eea43d83c98d1",
+  "sta": "3.1.0",
+  "rows": {
+    "filter-g3": {
+      "netlist_sha256": "2cbcfda6f23ab1c08d1350aa1ce0dc5f38e511ab737ace60adeef05a108f9bc7",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.54491,
+          "hold_ns": -0.691,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -58.5686,
+          "electrical_violations": 32,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "506a04f0aa5a9a72327fa38b2f320e2834a6a23dcd8592a63498d7d9bbe8effe"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.17416,
+          "hold_ns": -0.54312,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -50.69098,
+          "electrical_violations": 32,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "d92e62c047c4a9b1ab386a35f9e49996af15fb4fa08789a3cfe59e0cb9a2ca62"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.5349,
+          "hold_ns": -0.46946,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -164.11905,
+          "electrical_violations": 32,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "9c027c9fd9c59ee0e1c8678335645a071c438ba42b9ec2529fbb09747cddcc20"
+        }
+      }
+    }
+  }
+}

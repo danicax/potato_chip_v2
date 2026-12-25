@@ -59,3 +59,55 @@ slack and 48 electrical violations per corner. The [pin timing bounds](../eviden
 also need physical review. Legacy-mode equivalence covers the reaction block
 with the new modes disabled. Promoting the experiment requires full-system
 qualification, layout, extracted timing and external pin checks.
+
+# Input filtering on a real 48 MHz sensor
+
+The [sensor experiment](sensor.py) builds the complete three-group Extended top
+with [a selectable four-sample filter](filter.sv). One spare bit in the
+lane-count byte selects it for all seven protocol pins. This encoding is
+specific to the three-group experiment. It leaves the host strobe unchanged.
+The first synchronizer flop still feeds only the second. Each pin changes
+its qualified level only after four equal samples. The production image and
+[the original design](../v2/rtl/tt_lanes.sv) leave this feature out.
+
+At 48 MHz the peer runs 100 kHz and 400 kHz transactions. The 20 full
+conversations cover register reads, signed sensor data, foreign addresses
+with explicit alarm state and a sequence of changing readings. Each
+conversation is reset and loaded over the real host interface. Trials invert
+what the receiver sees on one line. The peer and the judge still see the
+resolved open-drain bus. Host records, diagnostic flags, drive levels and
+drive windows are checked in addition to final data.
+
+For each conversation, each wire and each pulse length, six sites are at
+least six clocks from an edge on the clean wire and six are near transitions.
+The same raw trace determines sites for every design. The 1,940 bypass
+traces match the production control byte for byte. All clean runs pass.
+Filtering reduces the smallest clean reply margin from 28 to 25 clocks.
+It adds 22 flops and 1,386 µm² of mapped logic. The [timing estimate](../evidence/filter-timing.json)
+has negative hold slack and 32 electrical violations per corner before layout.
+
+The [initial sweep](../evidence/sensor.json) found four failures near edges
+with the filter enabled for pulses of one to three clocks. All four were SCL
+pulses just after the clock fell, with SDA falling one clock after SCL.
+The delayed clock made a data transition look like START. The
+[firmware experiment](start_guard.py) adds a five-clock wait after the
+SDA transition before testing SCL. It changes the delay field of an existing
+instruction. The program has the same length.
+
+The [guarded sweep](../evidence/start-guard.json) uses the original positions
+and a second random draw on the same conversations. Each draw passed all
+1,440 short-pulse tests. A four-clock pulse meets the filter threshold.
+On stable lines 113 of 240 original and 125 of 240 second-draw tests failed
+at this width. This is a measured limit of this setting.
+
+Run the following from the repository root. The last command uses the same
+cell library as the main mapping sweep. To reproduce OpenSTA, use the
+procedure in the [physical guide](../physical/README.md) with the filter
+netlist in a filter-g3 subdirectory and its SHA-256 in maps.json.
+
+    make sensor-stress
+    make sensor-map
+
+This is a sampled digital stress test. Longer pulses can be indistinguishable
+from valid signals. These results do not transfer to faster firmware or
+establish analog noise margins.

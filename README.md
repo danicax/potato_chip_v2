@@ -25,6 +25,8 @@ The [selection report](evidence/iteration.json) ranks 12 combinations of reactio
 
 A [separate experiment](experiments/README.md) addresses two failures that first-bit measurements missed. Advancing the shifter after capture fixes setup on subsequent SPI bits at six clocks per bit. Holding a reply on one request input eliminates a false abort on a legal two-wire handshake. The experiment adds 0.34% mapped logic area and still needs physical validation.
 
+The [48 MHz sensor experiment](experiments/README.md#input-filtering-on-a-real-48-mhz-sensor) combines generic input filtering with a delayed firmware check for START. All 2,880 receiver glitches lasting one to three clocks passed across two draws. Four-clock pulses still disrupt some transactions. This option is separate from the layout candidate.
+
 ## Reproduce
 
 Install Python 3.9+, a C++ compiler, make, Verilator, Icarus Verilog and Yosys with ABC. Place an OSS CAD Suite installation or symlink at `.tools/oss-cad-suite` for the pinned S13 harness. The new tests also use these tools on PATH. No checkout of V1, remote service or Python package installation is needed for the basic tests.
@@ -36,6 +38,7 @@ make verify      # rebuild RTL evidence, stress results and bounded proofs in bu
 make shortlist   # rerun 1,920 frames using the checked archived qualification
 make protocols   # full SPI modes, interrupted transfers and closed-loop handshakes
 make events      # separate event experiment, equivalence check and cell mapping
+make sensor-stress # test clean traffic, receiver noise and a firmware timing guard
 make dashboard   # render docs/report.html from checked evidence
 ```
 

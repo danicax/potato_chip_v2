@@ -1,0 +1,11 @@
+{
+  "logic_um2": 349024.07,
+  "macros": 3,
+  "estimated_total_um2": 497489.567,
+  "flops": 3104,
+  "standard_cells": 23788,
+  "library_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+  "rtl_sha256": "bd71784d630ea32d5a9635514a4806adef9e2aae793651119e317a5b1526074e",
+  "mapper_sha256": "afa138c7c0e0150380d2c9ecc82eb7c3876e5736d21ff899fdbfaba72cc63745",
+  "netlist_sha256": "2cbcfda6f23ab1c08d1350aa1ce0dc5f38e511ab737ace60adeef05a108f9bc7"
+}

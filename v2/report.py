@@ -138,6 +138,62 @@ def experiment_tables():
     return a,e
 
 
+def sensor_tables():
+    s=read("sensor")
+    check_sources(s["sources"])
+    m=read("filter-map")
+    sta=read("filter-timing")
+    raw=sta["rows"]["filter-g3"]
+    from experiments.sensor import filtered
+    need(m["mapper_sha256"]==digest(ROOT/"experiments/filter_map.py")
+         and m["rtl_sha256"]==s["rtl_sha256"]==sha256(filtered(fixed_rtl("extended",3)).encode()).hexdigest()
+         and m["netlist_sha256"]==raw["netlist_sha256"] and m["macros"]==3
+         and m["library_sha256"]==read("physical")["library_sha256"]
+         and sta["constraints_sha256"]==digest(ROOT/"physical/mapped.tcl")
+         and set(raw["corners"])==set(read("physical-windows")["corners"]),"sensor experiment provenance")
+    need(s["hz"]==48_000_000 and len(s["cases"])==len({x["name"] for x in s["cases"]})==20
+         and s["bypass_identical"]==1940 and len(s["counts"])==18,"sensor coverage")
+    c=s["counts"]
+    scores=[]
+    for key,title in (("extended","Extended"),("filter","Filtered experiment")):
+        need(c[key+"/clean/0"]=={"total":20,"failed":0},"clean sensor regression")
+        for location,label in (("stable","Stable"),("edge","Near edge")):
+            row=[title,label]
+            for width in range(1,5):
+                r=c[f"{key}/{location}/{width}"]
+                need(r["total"]==240 and 0<=r["failed"]<=r["total"],"incomplete sensor sweep")
+                row.append(str(r["failed"])+" / "+str(r["total"]))
+            scores.append(row)
+    guard=read("start-guard")
+    check_sources(guard["sources"])
+    original={x["name"]:x["sites_sha256"] for x in s["cases"]}
+    need(guard["hz"]==s["hz"] and guard["rtl_sha256"]==m["rtl_sha256"] and guard["delay"]==5
+         and len(guard["manifest"])==40 and len(guard["counts"])==18,"guard coverage")
+    for sample,label in (("original","Guarded"),("holdout","Guarded · second draw")):
+        sites={x["case"]:x["sites_sha256"] for x in guard["manifest"] if x["sample"]==sample}
+        need(set(sites)==set(original) and (sites==original if sample=="original" else
+             all(sites[k]!=original[k] for k in sites)),"wrong guard stimulus")
+        need(guard["counts"][sample+"/clean/0"]=={"failed":0,"total":20},"guard clean regression")
+        for location,place in (("stable","Stable"),("edge","Near edge")):
+            row=[label,place]
+            for width in range(1,5):
+                r=guard["counts"][f"{sample}/{location}/{width}"]
+                need(r["total"]==240 and 0<=r["failed"]<=240 and
+                     (width==4 or r["failed"]==0),"short glitch guard regression")
+                row.append(str(r["failed"])+" / "+str(r["total"]))
+            scores.append(row)
+    times=raw["corners"].values()
+    a='<h2>Next experiment · four-sample input filter</h2><p>One image bit enables filtering on all seven pins after synchronization. Leaving it off preserved every captured byte across 1,940 sensor runs.</p>'
+    a+=table(["Build","Groups","Logic µm²","Setup ns","Hold ns","Electrical violations per corner"],[
+        ["Filtered",3,f'{m["logic_um2"]:,.0f}',f'{min(x["setup_ns"] for x in times):+.3f}',
+         f'{min(x["hold_ns"] for x in times):+.3f}',max(x["electrical_violations"] for x in times)]])
+    e='<h2>48 MHz sensor stress · failures by glitch width</h2>'
+    e+='<p>All runs passed 20 clean sensor scripts. Guarded adds a firmware delay to the filtered build before confirming START. The smallest remaining drive margin fell from {} clocks to {} with the filter enabled. Each cell counts failed conversations out of 240. A four-clock pulse reaches the filter threshold.</p>'.format(
+        s["minimum_clean_margin"]["extended"],s["minimum_clean_margin"]["filter"])
+    e+=table(["Build","Injection","1 clock","2 clocks","3 clocks","4 clocks"],scores)
+    return a,e
+
+
 def render():
     net=validate()
     q=read("qualification")
@@ -187,8 +243,9 @@ def render():
     e+='<h2>Bounded properties</h2>'+table(["Property","Depth in clocks","Deliberate fault"],
         [[k.title(),v["depth"],"Detected"] for k,v in f["checks"].items()])
     arch,tests=experiment_tables()
-    a+=arch
-    e+=tests
+    filter_arch,filter_tests=sensor_tables()
+    a+=arch+filter_arch
+    e+=filter_tests+tests
     links=" · ".join(f'<a href="../evidence/{p.name}">{escape(p.stem)}</a>' for p in sorted(EVIDENCE.glob("*.json")))
     return (ROOT/"docs/template.html").read_text().replace("{{designs}}",a).replace("{{evals}}",e).replace(
         "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",net["rtl_sha256"][:12])
