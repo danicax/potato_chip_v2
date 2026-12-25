@@ -121,3 +121,19 @@ with the existing split-supply adjustment for the IHP SRAM. The generator
 specializes the assertion for 15 array stripe pairs per installed macro and
 keeps the original validated locations for those macros. The PDN code retains
 its notices and the Apache 2.0 license in this directory.
+
+## Verify the final gate netlist
+
+After the route audit and pin analysis, run the following on the host with
+the same cell models used for the mapped gate matrix. Keep the final
+functional netlist, route audit and extracted windows from a single run.
+
+    python3 -B -m physical.review route/check/route.json \
+      route/runs/wokwi/final/nl/tt_um_lanes.nl.v \
+      route-launches/windows.json build/route-review.json
+
+The review checks netlist and constraint hashes, all pin domains and all
+three corners. It replays the same 568 frames used in the gate matrix with
+behavioral SRAM. The pin summary retains negative turn-on bounds for review.
+A successful digital replay provides no delay or pad model. An independent
+clean rebuild and resolution of any negative margins remain separate gates.

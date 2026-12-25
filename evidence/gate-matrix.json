@@ -1,0 +1,39 @@
+{
+  "results": {
+    "extended": {
+      "netlist_sha256": "55668df11420c0f74180cfa041d74688e8bb8cbd3168009a317dc3cc06df172f",
+      "clocks": 133693,
+      "frames": 568,
+      "level": "zero-delay mapped gates, behavioral SRAM",
+      "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+    },
+    "events": {
+      "netlist_sha256": "33286666c2c1dac9089d5e6f53244a13655bfe5924ec925e5fa5f46a3310befe",
+      "clocks": 133693,
+      "frames": 568,
+      "level": "zero-delay mapped gates, behavioral SRAM",
+      "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+    },
+    "filter": {
+      "netlist_sha256": "2cbcfda6f23ab1c08d1350aa1ce0dc5f38e511ab737ace60adeef05a108f9bc7",
+      "clocks": 133693,
+      "frames": 568,
+      "level": "zero-delay mapped gates, behavioral SRAM",
+      "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+    }
+  },
+  "sources": {
+    "v2/gate_matrix.py": "50396d42a65fb7add6db11ef4148201741c2530ff9feb3608b49601e836da5b3",
+    "v2/challenge.py": "11b5d006173a82fed4fb3577c28ba6c0d1e6f5063e0b75630c37939f2518ee8f",
+    "tests/gatecheck.sv": "559b4a409bf364ecb824c992b9c7c49fa098f743ad7201b1fd862dfd1863273b",
+    "v2/pin_judge.py": "51d51b222cc74522bdb73ff1e5491a12e03e37328d5ebba0a2e009a3ee0f146d",
+    "v2/bench.py": "4e59a6d4698e5df85b88292276434ebba9db7c027afbde537956b6f59f036b93",
+    "examples/tidal.json": "93fb163416b45cd7dbc3fec162b0719a6f4f8c1f858ee01b4e0b8dd23b6614ea",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd"
+  },
+  "experimental_options_enabled": false,
+  "cell_models": {
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735"
+  }
+}

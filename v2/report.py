@@ -68,6 +68,7 @@ def validate():
     need(c["rtl_sha256"]==net["rtl_sha256"] and c["profile_sha256"]==digest(ROOT/"examples/tidal.json")
          and c["independent_frames"]==8 and c["variable_frames"]==512 and c["gates"]["frames"]==84,"new protocol coverage")
     protocol_checks(net)
+    gate_checks(net)
     return net
 
 
@@ -194,6 +195,20 @@ def sensor_tables():
     return a,e
 
 
+def gate_checks(net):
+    from . import gate_matrix
+    matrix=read("gate-matrix")
+    need(matrix["sources"]==gate_matrix.sources() and matrix["experimental_options_enabled"] is False,
+         "wrong gate replay sources or profile")
+    hashes={"extended":net["netlist_sha256"],"events":read("events")["map"]["netlist_sha256"],
+            "filter":read("filter-map")["netlist_sha256"]}
+    need(set(matrix["results"])==set(hashes) and len(set(hashes.values()))==3,"incomplete gate matrix")
+    stim=sha256(b"".join(w.stream for w in gate_matrix.inputs())).hexdigest()
+    for name,r in matrix["results"].items():
+        need(r["netlist_sha256"]==hashes[name] and r["stimulus_sha256"]==stim
+             and r["frames"]==568 and r["clocks"]==133693,"wrong gate matrix data for "+name)
+
+
 def render():
     net=validate()
     q=read("qualification")
@@ -229,7 +244,7 @@ def render():
         ["Host scheduling","Passed","4 records delivered and loss detected on clock 25"],
         ["Unfamiliar 13-bit frame","Passed","8 independent vectors, unchanged hardware"],
         ["Variable-length frames","Passed","512 transactions over 128 length pairs"],
-        ["Gate replay","Passed",str(c["gates"]["frames"])+" zero-delay frames"],
+        ["Mapped gate replay","Passed","568 frames × 3 netlists, common modes at zero delay"],
         ["Physical signoff","Open","Routed timing and output-enable ordering required"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'
     e+=table(["Workload","V1","V1 optimized","V2 Extended"],[[j.title(),b["summary"][j]["worst_correct"],

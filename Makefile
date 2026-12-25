@@ -59,3 +59,8 @@ sensor-stress:
 	$(PY) -m experiments.start_guard
 sensor-map:
 	$(PY) -m experiments.filter_map
+
+# Use the three fresh maps from "make map events sensor-map".
+.PHONY: gate-matrix
+gate-matrix:
+	$(PY) -m v2.gate_matrix

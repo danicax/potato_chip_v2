@@ -27,3 +27,19 @@ A four-sample **external** filter reduces the 150-clock isolated failures to eig
 Run `make check` for source provenance, tests and archived reports. Run `make verify` to generate new measurements in the ignored build folder and `make cycle` for the mapped replay. The Linux flow adds actual extracted timing, power connectivity and precheck. Follow [the physical instructions](../physical/README.md). Hardware revision, netlist hashes, process corner, masks, unsupported images and expected failures are kept separate.
 
 Codex implemented the integrated design and harnesses. Independent workers checked loader behavior, application compatibility, noise, formal properties and mapping. Claude Code supplied the pin judge and 12 damaged trace controls, the 13-bit challenge and its expected bytes. A fresh protocol by an external programmer and an independent routed rebuild remain useful before submission.
+
+## Full gate replay
+
+Run `make map events sensor-map` and then `make gate-matrix`. The matrix
+uses the same input bytes for Extended, Events and the filter experiment.
+It drives 135 complete program loads per design, including eight independent
+vectors, 48 firmware and rule vectors and 512 transactions covering all
+128 receive/transmit width pairs. It checks 133,693 clocks per netlist with
+Icarus, four-state cell models and behavioral SRAM. Comparison includes
+output enables, every driven value, host responses after startup and the
+independent pin judge. The archived cell library hashes identify the models.
+
+The [measured matrix](../evidence/gate-matrix.json) keeps experimental options
+off. This tests common-mode compatibility. The new options are exercised by
+the [separate RTL experiments](../experiments/README.md). Cell and interconnect
+delays are absent from these functional replays.
