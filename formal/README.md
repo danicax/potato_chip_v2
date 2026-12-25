@@ -22,3 +22,38 @@ Only harness counters and scoreboards have initial values. The DUT must reset
 its own state. The bounds and frame shapes above limit the claim. These checks
 do not establish whole-chip timing, arbitrary firmware behavior, asynchronous
 pad tolerance or unbounded liveness.
+
+## Integrated clocked properties
+
+Run `make integrated` for [the top-level checks](integrated.svh) and
+`make registered-proof` for [the port-bank checks](release.sv). Yosys
+runs a base case and temporal induction. Proof depth here is an induction
+parameter. A successful induction step extends the invariant to arbitrarily
+many clock edges under the stated assumptions.
+
+The [integrated run](../evidence/integrated.json) inserts the same six
+assertions inside each complete Extended G3 top-level RTL design. It keeps
+the loader, processors and pin controls. The first clock requires reset.
+Three SRAM black boxes are replaced by unrestricted read values each
+cycle, so the properties cannot depend on a particular program or a
+correct SRAM model. The assertions check the following invariants.
+
+1. Running and loading an image are mutually exclusive.
+2. After clear the chip stops and turns off every output enable.
+3. A stopped chip never drives the bidirectional pins.
+4. An enabled engine-owned pin carries the engine's reply bit.
+5. Output enables on engine-owned pins match the engine's drive request.
+6. Data sampled on either side of a driven-to-disabled transition agrees.
+
+A stuck enable on pin 7 must produce a counterexample in each build.
+A second proof uses the registered port bank and reaction engine with
+a static symbolic profile, arbitrary synchronized inputs and firmware
+responses. It models legal firmware float semantics and prohibits loading
+while running. Four assertions check clear, drive, reply and release.
+Both a bad clear and a wrong next reply must fail.
+
+These are digital, single-clock safety properties. They say nothing about
+arbitrary firmware correctness, SRAM data integrity, electrical timing,
+between-edge hazards or analog pins. Both top levels pass these assertions.
+The [delay-aware study](../physical/release.md) explains why the original
+design still fails a forced-release test.

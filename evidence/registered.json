@@ -1,0 +1,518 @@
+{
+  "proof": {
+    "inputs": {
+      "experiments/registered.py": "5b7d8fee15ab484ccb3cae11db85eeec0f1e0cda9eb0cc6cae512998f098b6ff",
+      "experiments/registered_ports.sv": "26f35c817dfcfcc5e4d531dae7d65e0efd57fffc2ec929455a4c2957d0ae5a27",
+      "formal/release.sv": "dadad9851727b65ede04a1899a588a7a2469b36679302091593bf809be05f133",
+      "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+      "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+      "v2/physical.py": "78d4f90961be9da780f42f09b0c4ec3b7ca4a62cdb318d4aba8ebd80a47980be",
+      "physical/release.py": "ef8dea81bd7fbb6de94b179d1b59ea4e145cd0266c6a6303f330b3c1aaec091e",
+      "physical/timing.py": "fbe66d49af645ea442b4f7b16f464942eb97f8d6b2ebefd83a3d08a9b927b98d",
+      "physical/sta.sh": "c0748791c9d1efcb440ff0fe3c6a9ec3fdbaa8d5d247c15ea6a5c853bb5bba67"
+    },
+    "assertions": 4,
+    "solver": "Yosys 0.65+11 (git sha1 b423cc3bd-dirty, aarch64-apple-darwin23.5-clang++ 18.1.8 -fPIC -O3)",
+    "runs": {
+      "clear_fault": {
+        "result": "counterexample",
+        "bank_sha256": "d8f82b19bcffe190d0709764d28395ddd6656f4da7dacbe07c45315f51587b1a"
+      },
+      "reply_fault": {
+        "result": "counterexample",
+        "bank_sha256": "06248ad994037941479c1a8c29634ab1e32ab1dc368b09c391d5a5d4ca85486e"
+      },
+      "clean": {
+        "result": "proved by induction",
+        "bank_sha256": "26f35c817dfcfcc5e4d531dae7d65e0efd57fffc2ec929455a4c2957d0ae5a27"
+      }
+    },
+    "scope": "static profile, synchronized reaction unit and registered port bank"
+  },
+  "area": {
+    "logic_um2": 349154.933,
+    "macros": 3,
+    "estimated_total_um2": 497620.431,
+    "flops": 3082,
+    "standard_cells": 23618
+  },
+  "gates": {
+    "netlist_sha256": "602687143dbd75200b8c23a77eaa81a02b04247f4e6b05b69324a99e729d793d",
+    "clocks": 133693,
+    "frames": 568,
+    "level": "zero-delay registered candidate, behavioral SRAM",
+    "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+  },
+  "stops": {
+    "cases": 112,
+    "clocks": 29736,
+    "netlist_sha256": "602687143dbd75200b8c23a77eaa81a02b04247f4e6b05b69324a99e729d793d",
+    "stimulus_sha256": "ca942ec8143e5386ffbf76e3b4f0db86b99893431dcdcd95595258100c328252"
+  },
+  "direct_q": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "rtl_sha256": "3332c57420fd280a26d8e24995bfc7e59905dab50a890524cf4c9da5e1ae97fd",
+  "netlist_sha256": "602687143dbd75200b8c23a77eaa81a02b04247f4e6b05b69324a99e729d793d",
+  "library_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+  "timing": {
+    "level": "mapped gates, ideal clock, no routing",
+    "constraints_sha256": "45f5abc5d82cf717729f1234872b20dc9aadc3b9a81b2833cb1eea43d83c98d1",
+    "sta": "3.1.0",
+    "rows": {
+      "registered-g3": {
+        "netlist_sha256": "602687143dbd75200b8c23a77eaa81a02b04247f4e6b05b69324a99e729d793d",
+        "corners": {
+          "slow_1p08V_125C": {
+            "setup_ns": 6.56835,
+            "hold_ns": -0.63156,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": -58.94565,
+            "electrical_violations": 16,
+            "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+            "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+            "log_sha256": "78a3a269fccba0fb94ccf0e2f9d19717bf9744b854b35bc122fceb866cd7996a"
+          },
+          "typ_1p20V_25C": {
+            "setup_ns": 11.08254,
+            "hold_ns": -0.47458,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": -50.15855,
+            "electrical_violations": 16,
+            "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+            "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+            "log_sha256": "0ef2b87d7fb67850007f9dfca9edbd67b32c439ef5e9e8d105fbf30276e9265b"
+          },
+          "fast_1p32V_m40C": {
+            "setup_ns": 11.47361,
+            "hold_ns": -0.42907,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": -159.86189,
+            "electrical_violations": 16,
+            "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+            "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+            "log_sha256": "e445ef8a282d2dc7c05646981011701ebbf9ee6ab0888a9fa5bc6f7ee144fc34"
+          }
+        }
+      }
+    }
+  },
+  "windows": {
+    "level": "mapped gates, ideal clock",
+    "variant": "registered-g3",
+    "constraints_sha256": "45f5abc5d82cf717729f1234872b20dc9aadc3b9a81b2833cb1eea43d83c98d1",
+    "netlist_sha256": "602687143dbd75200b8c23a77eaa81a02b04247f4e6b05b69324a99e729d793d",
+    "checker_sha256": "dcd4d56b2089ff9efd71b314c65f95da840017a051a1e51206bbe79a03641869",
+    "corners": {
+      "slow_1p08V_125C": {
+        "log_sha256": "32d3943387bfb8b819545af55552896f392e709f5e02810c9e0316db30e23e69",
+        "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+        "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+        "pins": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.5088063,
+              "off": 1.957814,
+              "early": 0.3405165,
+              "late": 0.3938291
+            },
+            "launch": {
+              "on": "_43254_",
+              "off": "_43388_",
+              "early": "_43241_",
+              "late": "_43241_"
+            },
+            "turn_on_ns": 0.1149772,
+            "release_same_edge_ns": -1.6172975,
+            "release_if_held_one_cycle_ns": 18.9657025
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.5122229,
+              "off": 1.957814,
+              "early": 0.3393809,
+              "late": 0.393374
+            },
+            "launch": {
+              "on": "_43253_",
+              "off": "_43388_",
+              "early": "_43242_",
+              "late": "_43242_"
+            },
+            "turn_on_ns": 0.1188489,
+            "release_same_edge_ns": -1.6184331,
+            "release_if_held_one_cycle_ns": 18.9645669
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.5122229,
+              "off": 1.957814,
+              "early": 0.349521,
+              "late": 0.4103727
+            },
+            "launch": {
+              "on": "_43252_",
+              "off": "_43388_",
+              "early": "_43243_",
+              "late": "_43243_"
+            },
+            "turn_on_ns": 0.1018502,
+            "release_same_edge_ns": -1.608293,
+            "release_if_held_one_cycle_ns": 18.974707
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.5079923,
+              "off": 1.957814,
+              "early": 0.3406477,
+              "late": 0.3961883
+            },
+            "launch": {
+              "on": "_43251_",
+              "off": "_43388_",
+              "early": "_43244_",
+              "late": "_43244_"
+            },
+            "turn_on_ns": 0.111804,
+            "release_same_edge_ns": -1.6171663,
+            "release_if_held_one_cycle_ns": 18.9658337
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.5099844,
+              "off": 1.9543998,
+              "early": 0.3479021,
+              "late": 0.4059184
+            },
+            "launch": {
+              "on": "_43250_",
+              "off": "_43388_",
+              "early": "_43245_",
+              "late": "_43245_"
+            },
+            "turn_on_ns": 0.104066,
+            "release_same_edge_ns": -1.6064977,
+            "release_if_held_one_cycle_ns": 18.9765023
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.5101937,
+              "off": 1.9642047,
+              "early": 0.3401668,
+              "late": 0.3942245
+            },
+            "launch": {
+              "on": "_43249_",
+              "off": "_43388_",
+              "early": "_43246_",
+              "late": "_43246_"
+            },
+            "turn_on_ns": 0.1159692,
+            "release_same_edge_ns": -1.6240379,
+            "release_if_held_one_cycle_ns": 18.9589621
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.5064511,
+              "off": 1.9535949,
+              "early": 0.3563631,
+              "late": 0.418038
+            },
+            "launch": {
+              "on": "_43248_",
+              "off": "_43388_",
+              "early": "_43247_",
+              "late": "_43247_"
+            },
+            "turn_on_ns": 0.0884131,
+            "release_same_edge_ns": -1.5972318,
+            "release_if_held_one_cycle_ns": 18.9857682
+          }
+        ],
+        "by_launch": {}
+      },
+      "typ_1p20V_25C": {
+        "log_sha256": "02e5ca7118f3a779da36f451c434c9278a1eb86e679ac28b9e56d92ce23c01fd",
+        "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+        "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+        "pins": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.3370446,
+              "off": 1.2810038,
+              "early": 0.2290744,
+              "late": 0.2686348
+            },
+            "launch": {
+              "on": "_43254_",
+              "off": "_43388_",
+              "early": "_43241_",
+              "late": "_43241_"
+            },
+            "turn_on_ns": 0.0684098,
+            "release_same_edge_ns": -1.0519294,
+            "release_if_held_one_cycle_ns": 19.5310706
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.3390922,
+              "off": 1.2810038,
+              "early": 0.2284559,
+              "late": 0.2686193
+            },
+            "launch": {
+              "on": "_43253_",
+              "off": "_43388_",
+              "early": "_43242_",
+              "late": "_43242_"
+            },
+            "turn_on_ns": 0.0704729,
+            "release_same_edge_ns": -1.0525479,
+            "release_if_held_one_cycle_ns": 19.5304521
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.3390922,
+              "off": 1.2810038,
+              "early": 0.2350203,
+              "late": 0.2800412
+            },
+            "launch": {
+              "on": "_43252_",
+              "off": "_43388_",
+              "early": "_43243_",
+              "late": "_43243_"
+            },
+            "turn_on_ns": 0.059051,
+            "release_same_edge_ns": -1.0459835,
+            "release_if_held_one_cycle_ns": 19.5370165
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.3365043,
+              "off": 1.2810038,
+              "early": 0.2292853,
+              "late": 0.2703866
+            },
+            "launch": {
+              "on": "_43251_",
+              "off": "_43388_",
+              "early": "_43244_",
+              "late": "_43244_"
+            },
+            "turn_on_ns": 0.0661177,
+            "release_same_edge_ns": -1.0517185,
+            "release_if_held_one_cycle_ns": 19.5312815
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.337489,
+              "off": 1.2791555,
+              "early": 0.2338803,
+              "late": 0.2769889
+            },
+            "launch": {
+              "on": "_43250_",
+              "off": "_43388_",
+              "early": "_43245_",
+              "late": "_43245_"
+            },
+            "turn_on_ns": 0.0605001,
+            "release_same_edge_ns": -1.0452752,
+            "release_if_held_one_cycle_ns": 19.5377248
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.3378483,
+              "off": 1.2830538,
+              "early": 0.2289407,
+              "late": 0.2689995
+            },
+            "launch": {
+              "on": "_43249_",
+              "off": "_43388_",
+              "early": "_43246_",
+              "late": "_43246_"
+            },
+            "turn_on_ns": 0.0688488,
+            "release_same_edge_ns": -1.0541131,
+            "release_if_held_one_cycle_ns": 19.5288869
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.3353889,
+              "off": 1.2784728,
+              "early": 0.2392598,
+              "late": 0.285092
+            },
+            "launch": {
+              "on": "_43248_",
+              "off": "_43388_",
+              "early": "_43247_",
+              "late": "_43247_"
+            },
+            "turn_on_ns": 0.0502969,
+            "release_same_edge_ns": -1.039213,
+            "release_if_held_one_cycle_ns": 19.543787
+          }
+        ],
+        "by_launch": {}
+      },
+      "fast_1p32V_m40C": {
+        "log_sha256": "9aa5a29d4edb2e1b44998b4eec7d54d60fffdeb70b049226fe632548d2e960d6",
+        "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+        "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+        "pins": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.2325895,
+              "off": 0.8662823,
+              "early": 0.1620127,
+              "late": 0.1876747
+            },
+            "launch": {
+              "on": "_43254_",
+              "off": "_43388_",
+              "early": "_43241_",
+              "late": "_43241_"
+            },
+            "turn_on_ns": 0.0449148,
+            "release_same_edge_ns": -0.7042696,
+            "release_if_held_one_cycle_ns": 19.8787304
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.2337294,
+              "off": 0.8662823,
+              "early": 0.1616438,
+              "late": 0.1879075
+            },
+            "launch": {
+              "on": "_43253_",
+              "off": "_43388_",
+              "early": "_43242_",
+              "late": "_43242_"
+            },
+            "turn_on_ns": 0.0458219,
+            "release_same_edge_ns": -0.7046385,
+            "release_if_held_one_cycle_ns": 19.8783615
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.2337294,
+              "off": 0.8662823,
+              "early": 0.1663772,
+              "late": 0.1956093
+            },
+            "launch": {
+              "on": "_43252_",
+              "off": "_43388_",
+              "early": "_43243_",
+              "late": "_43243_"
+            },
+            "turn_on_ns": 0.0381201,
+            "release_same_edge_ns": -0.6999051,
+            "release_if_held_one_cycle_ns": 19.8830949
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.232274,
+              "off": 0.8662823,
+              "early": 0.1622476,
+              "late": 0.1889728
+            },
+            "launch": {
+              "on": "_43251_",
+              "off": "_43388_",
+              "early": "_43244_",
+              "late": "_43244_"
+            },
+            "turn_on_ns": 0.0433012,
+            "release_same_edge_ns": -0.7040347,
+            "release_if_held_one_cycle_ns": 19.8789653
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.2326068,
+              "off": 0.8656482,
+              "early": 0.1655488,
+              "late": 0.1934201
+            },
+            "launch": {
+              "on": "_43250_",
+              "off": "_43388_",
+              "early": "_43245_",
+              "late": "_43245_"
+            },
+            "turn_on_ns": 0.0391867,
+            "release_same_edge_ns": -0.7000994,
+            "release_if_held_one_cycle_ns": 19.8829006
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.232815,
+              "off": 0.8660901,
+              "early": 0.1619878,
+              "late": 0.1880331
+            },
+            "launch": {
+              "on": "_43249_",
+              "off": "_43388_",
+              "early": "_43246_",
+              "late": "_43246_"
+            },
+            "turn_on_ns": 0.0447819,
+            "release_same_edge_ns": -0.7041023,
+            "release_if_held_one_cycle_ns": 19.8788977
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.2313647,
+              "off": 0.8648339,
+              "early": 0.1693361,
+              "late": 0.1988034
+            },
+            "launch": {
+              "on": "_43248_",
+              "off": "_43388_",
+              "early": "_43247_",
+              "late": "_43247_"
+            },
+            "turn_on_ns": 0.0325613,
+            "release_same_edge_ns": -0.6954978,
+            "release_if_held_one_cycle_ns": 19.8875022
+          }
+        ],
+        "by_launch": {}
+      }
+    }
+  },
+  "routed": false
+}

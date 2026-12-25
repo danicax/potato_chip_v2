@@ -64,3 +64,18 @@ sensor-map:
 .PHONY: gate-matrix
 gate-matrix:
 	$(PY) -m v2.gate_matrix
+
+.PHONY: integrated registered-proof registered-map registered-gates registered-report release
+integrated:
+	$(PY) -m formal.integrated
+registered-proof:
+	$(PY) -m experiments.registered prove
+registered-map:
+	$(PY) -m experiments.registered map
+registered-gates: registered-map
+	$(PY) -m experiments.registered gates
+registered-report:
+	$(PY) -m experiments.registered collect
+release:
+	@test -n "$(FINAL)" || { echo "Set FINAL to the repaired runs/wokwi/final directory"; exit 2; }
+	$(PY) -m physical.release "$(FINAL)"

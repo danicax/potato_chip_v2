@@ -69,7 +69,13 @@ def validate():
          and c["independent_frames"]==8 and c["variable_frames"]==512 and c["gates"]["frames"]==84,"new protocol coverage")
     protocol_checks(net)
     gate_checks(net)
-    from physical import collect
+    from physical import collect, loads, release
+    from formal import integrated
+    from experiments import registered
+    loads.validate(read("loads"))
+    release.validate(read("release"))
+    integrated.validate(read("integrated"))
+    registered.validate(read("registered"))
     collect.validate(read("route"),read("route-windows"))
     return net
 
@@ -211,6 +217,38 @@ def gate_checks(net):
              and r["frames"]==568 and r["clocks"]==133693,"wrong gate matrix data for "+name)
 
 
+def release_tables():
+    summary=read("release")["summary"]
+    reg=read("registered")
+    times=reg["timing"]["rows"]["registered-g3"]["corners"]
+    base=next(r for r in read("physical")["rows"] if r["architecture"]=="extended" and r["groups"]==3)
+    a='<h2>Registered reply candidate</h2><p>The routed design switches between firmware and the reply engine at the data pin. The candidate selects the next value before the register. All seven mapped data pins have one flip-flop each and no output mux.</p>'
+    a+=table(["Build","Logic µm²","Flip-flops","Gate frames","Release assessment"],[
+        ["Routed RTL · mapped area",f'{base["logic_um2"]:,.0f}',f'{base["flops"]:,}',read("route")["repaired"]["gates"]["frames"],"Pulse in timing replay"],
+        ["Registered · pre-layout",f'{reg["area"]["logic_um2"]:,.0f}',f'{reg["area"]["flops"]:,}',
+         reg["gates"]["frames"],"Clocked proof passed · layout open"]])
+    a+=table(["Registered corner","Setup ns","Hold ns","Slew violations","Data before enable ns"],[
+        [c.split("_")[0].title(),f'{m["setup_ns"]:+.3f}',f'{m["hold_ns"]:+.3f}',m["electrical_violations"],
+         f'{min(p["turn_on_ns"] for p in reg["windows"]["corners"][c]["pins"]):+.4f}'] for c,m in times.items()])
+    a+='<p>Pre-layout timing uses an ideal clock. The candidate needs hold and SRAM write-mask repairs before physical acceptance.</p>'
+    e='<h2>Between-clock release test</h2><p>All 112 transitions passed at clock edges. The extracted output paths tell a different story between edges. This is a digital delay simulation with no external pad model.</p>'
+    e+=table(["Affected pins","Conditions","Pulses / timed cases","Longest dip"],[
+        [", ".join(map(str,summary["affected_pins"])),"High reply during STOP, reset or disable",
+         f'{summary["failed"]} / {summary["simulations"]:,}',f'{summary["peak_width_ps"]} ps']])
+    e+='<p>Normal deselection and low-bit releases showed no pulses in this sweep. The registered trial passed all 112 sampled releases. It has no routed delay file yet.</p>'
+    e+='<h2>Clocked proofs by induction</h2><p>One initial reset, one clock and arbitrary SRAM reads. The integrated checks cover the loader, pin control, data and enable behavior on clock edges.</p>'
+    e+=table(["Scope","Assertions","Result","Deliberate fault"],[
+        ["Routed RTL · complete top",6,"Proved","Stuck enable detected"],
+        ["Registered RTL · complete top",6,"Proved","Stuck enable detected"],
+        ["Registered engine and port bank · fixed profile",4,"Proved","Bad clear and inverted reply detected"]])
+    e+='<h2>Port load and relative skew</h2><p>Each row uses three extracted corners. Positive headroom measures how much later the data may arrive relative to output enable. This excludes pads, board wiring and any release pulse. The two highest loads are stress controls.</p>'
+    e+=table(["Data fF","Enable fF","Worst corner","Pin","Turn-on ps","Passing skew tests (ps)"],[
+        [r["data_ff"],r["enable_ff"],r["corner"].split("_")[0].title(),r["pin"],
+         f'{1000*r["turn_on_ns"]:+.1f}',", ".join(map(str,r["passing_skew_ps"])) or "None"]
+        for r in read("loads")["summary"]])
+    return a,e
+
+
 def route_tables():
     r=read("route")
     a='<h2>Routed Extended · 48 MHz</h2><p>Same 8 × 4 footprint and firmware. The repair adds seven buffers and 36 delay cells. Timing includes the extracted wiring. Margins below are in ns.</p>'
@@ -228,7 +266,7 @@ def route_tables():
             *[counts["design__max_"+x+"_violation__count"] for x in ("slew","cap","fanout")]])
     a+=table(["Layout","Corner","Setup","Hold","Data before enable","Held release"],timing)
     e+=table(["Layout","Precheck","Gate frames","Routing errors","LVS errors","Antenna","Slew","Cap","Fanout"],checks)
-    e+='<p>All 114,658 functional terminals match after treating the added buffers and delay cells as wires. No independent layout rebuild, analog board test or silicon measurement is included.</p>'
+    e+='<p>All 114,658 functional terminals match after treating the added buffers and delay cells as wires. The routed checkpoint has an unresolved release pulse. Pad, board and silicon measurements remain open.</p>'
     return a,e
 
 
@@ -268,7 +306,10 @@ def render():
         ["Unfamiliar 13-bit frame","Passed","8 independent vectors, unchanged hardware"],
         ["Variable-length frames","Passed","512 transactions over 128 length pairs"],
         ["Mapped gate replay","Passed","568 frames × 3 netlists, common modes at zero delay"],
-        ["Repaired layout","Passed","Three extracted corners, electrical limits, LVS, precheck and gate replay"],
+        ["Repaired layout · static checks","Passed","Three extracted corners, electrical limits, LVS, precheck and gate replay"],
+        ["High reply on forced release","Failed","168 simulated dips in 1,008 timed releases on the routed design"],
+        ["Integrated formal checks","Proved","Six clocked properties on each top level with arbitrary SRAM reads"],
+        ["Registered reply trial","Open","Passes clocked proofs and mapped gate replay. Needs a new layout"],
         ["Independent confirmation","Open","Repeat layout build and validate external pad and board timing"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'
     e+=table(["Workload","V1","V1 optimized","V2 Extended"],[[j.title(),b["summary"][j]["worst_correct"],
@@ -284,8 +325,9 @@ def render():
     arch,tests=experiment_tables()
     filter_arch,filter_tests=sensor_tables()
     route_arch,route_tests=route_tables()
-    a+=route_arch+arch+filter_arch
-    e+=route_tests+filter_tests+tests
+    reply_arch,reply_tests=release_tables()
+    a+=route_arch+reply_arch+arch+filter_arch
+    e+=reply_tests+route_tests+filter_tests+tests
     links=" · ".join(f'<a href="../evidence/{p.name}">{escape(p.stem)}</a>' for p in sorted(EVIDENCE.glob("*.json")))
     return (ROOT/"docs/template.html").read_text().replace("{{designs}}",a).replace("{{evals}}",e).replace(
         "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",net["rtl_sha256"][:12])

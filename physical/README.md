@@ -1,5 +1,7 @@
 # Physical experiments at 48 MHz
 
+**Release warning.** The [timed release test](release.md) found a short low pulse on some high replies during forced release. The static results below remain conditional on data stability.
+
 The independent variable is the complete production design, including the image and
 record interface, one real SRAM macro per group, queues and the seven protocol pins.
 The four V2 variants each have a one-, two- and three-group configuration. The

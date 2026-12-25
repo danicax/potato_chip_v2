@@ -1,0 +1,21 @@
+{
+  "script_sha256": "366c6b1d5e169cbba1bfe46f6d2043681ef8e28f0313e550a66443d59f5ec270",
+  "harness_sha256": "07240de8d702de596476e5d747cc0f5da412ca36ee3a57f2c778b457d0e18f81",
+  "solver": "Yosys 0.65+11 (git sha1 b423cc3bd-dirty, aarch64-apple-darwin23.5-clang++ 18.1.8 -fPIC -O3)",
+  "scope": "Single clock, first edge reset, three arbitrary SRAM read ports",
+  "assertions": 6,
+  "runs": {
+    "routed_rtl": {
+      "rtl_sha256": "c88e18fbce212405e4072ca629600311969ce07774bd537f48bbc958c9aa1a87",
+      "induction_length": 1,
+      "induction_proved": true,
+      "stuck_enable_rejected": true
+    },
+    "registered_rtl": {
+      "rtl_sha256": "3332c57420fd280a26d8e24995bfc7e59905dab50a890524cf4c9da5e1ae97fd",
+      "induction_length": 1,
+      "induction_proved": true,
+      "stuck_enable_rejected": true
+    }
+  }
+}

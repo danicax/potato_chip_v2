@@ -1,5 +1,7 @@
 # Extended G3 layout repair
 
+**Release warning.** The [timed release test](../release.md) found a short low pulse on some high replies during forced release. The static results below remain conditional on data stability.
+
 The first route passed its logical and geometry checks. At 48 MHz it had
 positive worst setup and hold slack, yet **failed the electrical gate**.
 The slow corner showed ten slew violations on write mask bits 11–15 of

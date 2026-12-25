@@ -2,6 +2,8 @@
 
 A programmable protocol emulator for the Jane Street ASIC competition. A small event engine handles the response that must reach the wire immediately. A programmable processor handles the rest. Both are loaded through the production host port.
 
+**Forced-release hazard found.** The routed checkpoint can briefly drive a high reply low on STOP, reset or disable in [extracted timing simulation](physical/release.md). Hold submission until the replacement is physically verified. The [registered candidate](experiments/registered.py) passes the clocked proofs, 568 mapped gate frames and 112 release checks. It still needs a layout and timing repairs.
+
 **Routed checkpoint at 48 MHz.** Extended with three groups passed all 209 required single-protocol cases. The [repaired layout](physical/eco/README.md) passed all ten Tiny Tapeout prechecks, LVS, antenna, power-grid checks and three-corner extracted timing. The smallest setup and hold margins are **+0.090 ns** and **+0.038 ns**. The final netlist passed 568 zero-delay frames. Independent layout reproduction, external board timing and silicon validation remain open.
 
 [Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
@@ -29,7 +31,7 @@ The [48 MHz sensor experiment](experiments/README.md#input-filtering-on-a-real-4
 
 ## Physical decision
 
-The first route met the clock but failed ten slew, four capacitance and one fanout limit. The repair added seven buffers and 36 delay cells. The worst data-before-enable bound improved from −2.255 ns to +0.349 ns at the digital boundary. Release assumes that data holds for one clock. [The paired reports](evidence/route.json) tie each measurement to the exact RTL, netlist, GDS and checks. The repair script requires the recorded placement. A fresh route must be checked independently.
+The first route met the clock but failed ten slew, four capacitance and one fanout limit. The repair added seven buffers and 36 delay cells. The worst data-before-enable bound improved from −2.255 ns to +0.349 ns at the digital boundary. The one-clock release assumption fails in some forced-release simulations. [The paired reports](evidence/route.json) tie each measurement to the exact RTL, netlist, GDS and checks. The repair script requires the recorded placement. A fresh route must be checked independently.
 
 ## Reproduce
 
@@ -38,6 +40,8 @@ Install Python 3.9+, a C++ compiler, make, Verilator, Icarus Verilog and Yosys w
 ```sh
 make check       # unit and integration tests plus archived evidence audit
 make images      # three binary programs with timing and resource reports
+make integrated  # prove six clocked invariants on both complete RTL designs
+make registered-proof  # prove four properties of the proposed port bank
 make verify      # rebuild RTL evidence, stress results and bounded proofs in build/
 make shortlist   # rerun 1,920 frames using the checked archived qualification
 make protocols   # full SPI modes, interrupted transfers and closed-loop handshakes
