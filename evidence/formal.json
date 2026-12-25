@@ -1,0 +1,74 @@
+{
+  "complete": true,
+  "level": "bounded SAT, extended reaction unit only",
+  "variant": 3,
+  "solver": "Yosys 0.65+11 (git sha1 b423cc3bd-dirty, aarch64-apple-darwin23.5-clang++ 18.1.8 -fPIC -O3)",
+  "rtl_sha256": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+  "harness_sha256": "7c92a4f3138895614d9ef015a81c9dd7974e7c033ce55d36dfee5151bb260f88",
+  "script_sha256": "bb6993ccad213f172570cab2ea45b17223b4f35910b4af5b2d80b9578ef99e8a",
+  "checks": {
+    "ownership": {
+      "depth": 12,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "assign owned = active ?",
+        "assign owned = !active ?"
+      ]
+    },
+    "echo": {
+      "depth": 36,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "^ action[7:0];",
+        "^ action[7:0] ^ 8'h01;"
+      ]
+    },
+    "cancel": {
+      "depth": 15,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "selected && !discard && !idle_limit",
+        "selected && !idle_limit"
+      ]
+    },
+    "mirror": {
+      "depth": 62,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "bytes[{~addr[2:0],store_high}]",
+        "bytes[{~addr[2:0],~store_high}]"
+      ]
+    },
+    "preload": {
+      "depth": 12,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "TABLE && &initialized",
+        "TABLE && |initialized"
+      ]
+    },
+    "filter_single": {
+      "depth": 22,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "if (sample == raw) stable <= raw;",
+        "stable <= raw;"
+      ]
+    },
+    "timeout_guard": {
+      "depth": 14,
+      "bounded": true,
+      "mutation_rejected": true,
+      "mutation": [
+        "age == timeout - 1'b1",
+        "age == timeout"
+      ]
+    }
+  }
+}

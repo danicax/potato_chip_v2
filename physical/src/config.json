@@ -1,0 +1,107 @@
+{
+  "PL_TARGET_DENSITY_PCT": 40,
+  "CLOCK_PERIOD": 16.666,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.045,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.04,
+  "RUN_LINTER": 1,
+  "LINTER_INCLUDE_PDK_MODELS": 1,
+  "CLOCK_PORT": "clk",
+  "meta": {
+    "flow": "Classic",
+    "substituting_steps": {
+      "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes"
+    }
+  },
+  "MACROS": {
+    "RM_IHPSG13_1P_256x32_c2_bm_bist": {
+      "instances": {
+        "sram0": {
+          "location": [
+            205.68,
+            117.18
+          ],
+          "orientation": "FS"
+        },
+        "sram1": {
+          "location": [
+            655.28,
+            117.18
+          ],
+          "orientation": "FS"
+        },
+        "sram2": {
+          "location": [
+            1104.88,
+            117.18
+          ],
+          "orientation": "FS"
+        }
+      },
+      "gds": [
+        "pdk_dir::libs.ref/sg13cmos5l_sram/gds/RM_IHPSG13_1P_256x32_c2_bm_bist.gds"
+      ],
+      "lef": [
+        "pdk_dir::libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_1P_256x32_c2_bm_bist.lef"
+      ],
+      "lib": {
+        "*_typ_*": [
+          "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib"
+        ],
+        "*_fast_*": [
+          "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_fast_1p32V_m55C.lib"
+        ],
+        "*_slow_*": [
+          "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x32_c2_bm_bist_slow_1p08V_125C.lib"
+        ]
+      }
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "sram0 VPWR VGND VDD! VSS!",
+    "sram0 VPWR VGND VDDARRAY! VSS!",
+    "sram1 VPWR VGND VDD! VSS!",
+    "sram1 VPWR VGND VDDARRAY! VSS!",
+    "sram2 VPWR VGND VDD! VSS!",
+    "sram2 VPWR VGND VDDARRAY! VSS!"
+  ],
+  "PDN_CFG": "dir::pdn_cfg.tcl",
+  "EXTEND_STRIPES_SRAM_ARRAY_EVERY_OTHER": true,
+  "ERROR_ON_PDN_VIOLATIONS": 0,
+  "RUN_MAGIC_DRC": 0,
+  "ERROR_ON_ILLEGAL_OVERLAPS": 0,
+  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_DRC": 0,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+  "FP_SIZING": "absolute",
+  "GRT_ALLOW_CONGESTION": 1,
+  "IO_PIN_H_LENGTH": 2,
+  "IO_PIN_V_LENGTH": 2,
+  "PDN_VPITCH": 44.96,
+  "PDN_VWIDTH": 2.1,
+  "PDN_VSPACING": 3.52,
+  "PDN_VOFFSET": 6.15,
+  "RUN_CTS": 1,
+  "PDN_MULTILAYER": 0,
+  "MAGIC_DEF_LABELS": 0,
+  "MAGIC_WRITE_LEF_PINONLY": 1,
+  "MAX_FANOUT_CONSTRAINT": 6,
+  "RUN_POST_GRT_DESIGN_REPAIR": 1,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 48,
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 250,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 230,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 35,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+  "PL_TIMING_DRIVEN": true,
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 95,
+  "CTS_SINK_CLUSTERING_SIZE": 6,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 1.15,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 1.25,
+  "GRT_ADJUSTMENT": 0.05,
+  "SIGNOFF_SDC_FILE": "dir::signoff.sdc"
+}

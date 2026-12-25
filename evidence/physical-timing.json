@@ -1,0 +1,532 @@
+{
+  "level": "mapped gates, ideal clock, no routing",
+  "constraints_sha256": "45f5abc5d82cf717729f1234872b20dc9aadc3b9a81b2833cb1eea43d83c98d1",
+  "sta": "3.1.0",
+  "rows": {
+    "s13-g1": {
+      "netlist_sha256": "d8932fd4f78fc1709cd503d05360f4a581f43edbb13a57ed85a77909373ad00e",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 8.04211,
+          "hold_ns": -0.69005,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -25.95117,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "a76fc6b1758375cbaf2a916146196330ed12bb9413e22a9407dc0e5ea3f0e451"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.86251,
+          "hold_ns": -0.53072,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -21.34889,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "45a52c140c534179a9080812c44c072fa2971cd7a513e7d9b2dbae0f007591f8"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.31781,
+          "hold_ns": -0.46184,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -63.97303,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "609764d21fa4d932db26507f49b07a3175a0c209eb19c511cb2ebcc192b356cd"
+        }
+      }
+    },
+    "fused-g1": {
+      "netlist_sha256": "c47af259f701f00fd97a1781b944619ccc089d735c1cb654e1a170a5f0881e93",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.94258,
+          "hold_ns": -0.68081,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -25.33361,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "d928de3d58448580e3ffd10407c2561620937386b1faf1f7d5aaf6fa4c32a224"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.77738,
+          "hold_ns": -0.5415,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -20.95102,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "f71fc71c32e2b32ae1f3c61e142fa8aaf8da1f19902d6bb1ae16b3eb23e29bc0"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.25628,
+          "hold_ns": -0.4701,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -74.30945,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "85aabfcc50d650f1b053c1a6b43de2b6b59d5d1c3ee828b513b1bb1c65606a8f"
+        }
+      }
+    },
+    "lean-g1": {
+      "netlist_sha256": "d14156258e051f0252b391d55a8b6075851d95d014a95cfab3bb5dc9ff631d70",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 8.5668,
+          "hold_ns": -0.72034,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -25.61217,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "b9dcfb33c750c6ae3e70a847d6a313715bc62e7dc0a894fbaf409fad721b9272"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.8281,
+          "hold_ns": -0.56157,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -21.18004,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "ceea549d4106230bb97acb62eefa88635820305b8ffb5a0c3ffac3c2b6405f37"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.30273,
+          "hold_ns": -0.48075,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -70.17613,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "7653c840506db5977f77906ce3e4e3983192a1dc078e7b670f46413acb90b55a"
+        }
+      }
+    },
+    "mirror-g1": {
+      "netlist_sha256": "ceecd33beed49d6b4929fdc0d5814543718e371656cb0cd015f5f030a7d984f2",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.67266,
+          "hold_ns": -0.66495,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -19.37099,
+          "electrical_violations": 16,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "28751055fbe8abab42b7692f92e46790e0f61ab463c891e6d76d1cf3b4ac8a02"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.54354,
+          "hold_ns": -0.51411,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -16.43011,
+          "electrical_violations": 16,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "61ac42e765034f39178d8ad794aa99a5354d8ae2ef34ae58d6ad0ce080b10f24"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.10573,
+          "hold_ns": -0.45341,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -72.01129,
+          "electrical_violations": 16,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "1252da76891fdfa8548abb1f8918f998e2fdc9652a06526e0d931afff283465c"
+        }
+      }
+    },
+    "extended-g1": {
+      "netlist_sha256": "5860bafb9c62f8ccf7e6d8026a8fb7bc705a5d964736630c542584b9d85ca789",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 6.97979,
+          "hold_ns": -0.67162,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -20.16936,
+          "electrical_violations": 16,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "d691ed7bf6d6bbcffb03af914de46fbce7403031a1d999a640db4b4a200cce5f"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.92793,
+          "hold_ns": -0.52932,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -17.04378,
+          "electrical_violations": 16,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "b5ec9f5bf23b6586a2ff3e91de6de3ffcf4d9dcfbbac0939cd9f7a3379af909e"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.35925,
+          "hold_ns": -0.46064,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -73.32127,
+          "electrical_violations": 16,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "235043a67e674f82149fb081043012924154667abbf8ce90308981d8f03c6fea"
+        }
+      }
+    },
+    "s13-g2": {
+      "netlist_sha256": "5b835d8b84aef186621c15776518bec78fdb586bd5f8ae343397d32c161a53bb",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.72977,
+          "hold_ns": -0.66915,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -53.89238,
+          "electrical_violations": 32,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "40bda86249b95422ff8d7b81f119a6b0b001712d902af81249815da4cdd91045"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.1846,
+          "hold_ns": -0.52461,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -43.30619,
+          "electrical_violations": 32,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "0438eb3e90d6afc741e560eab86d5a782a37d71fe3fab11bcf6f28f65723728a"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.52691,
+          "hold_ns": -0.45919,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -107.66386,
+          "electrical_violations": 32,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "ebdc9b85699d1d5e76f6018188836a143d9c316c6ba4d5867b9fe17724d04559"
+        }
+      }
+    },
+    "fused-g2": {
+      "netlist_sha256": "c75eb01c6898a5f017b277ca8efcca26d53abf771069623df4d77ea93efe85bf",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 8.27307,
+          "hold_ns": -0.68628,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -49.52001,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "5284e0d60aa94f32801c4143031610f6937437140a4eded3598eeaa61802e0d6"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.1462,
+          "hold_ns": -0.5404,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -40.5818,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "f48d99db1ef4ebf45658ea0f392fe16844956b56000e38128c7a676f502644f3"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.50375,
+          "hold_ns": -0.46826,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -115.59209,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "72e0c66b49f2b9305db2a3a790698a333c673a51b84c604c3d5302770776ca63"
+        }
+      }
+    },
+    "lean-g2": {
+      "netlist_sha256": "cc8b6b5a9dee4e43ebc918b5def52650d53cc90e59bb5e67121e0cdbbc8253b1",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 8.08741,
+          "hold_ns": -0.70529,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -49.44437,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "76c41dbfa7c65cdd890155adfc760f51784c59c89bc07391f1e2f4eea8f1c9ad"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.26487,
+          "hold_ns": -0.55256,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -40.55433,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "3ffaf9cac35a8de9fd788645360ca70d81dc30d6fe6c3917d79c18c937fe9861"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.57889,
+          "hold_ns": -0.47582,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -114.68835,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "17f299f1e9dc408a6635f2e036c84615bbe2ca78b587781f7a1a2aaf69546976"
+        }
+      }
+    },
+    "mirror-g2": {
+      "netlist_sha256": "ecc76b08cff1630749bae993246dfb48faf684b259d4030ff18106583d93eafb",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.78787,
+          "hold_ns": -0.70498,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -40.87351,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "2f2f7973e95b3a7368287da46b8cd1a0c14bf812ac27aabe8ceb813d43bb66bc"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.08825,
+          "hold_ns": -0.55054,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -35.07142,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "94479ec8f4743201b8947b5ec11efb63d5a08ca7015cc7579974f309914b46d6"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.46169,
+          "hold_ns": -0.4737,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -121.04971,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "2f3b192cee6ae09c596a649f68b2e054b61bd07f503c581bf15659b1c4756292"
+        }
+      }
+    },
+    "extended-g2": {
+      "netlist_sha256": "030da31852cae7b783ab5df55ce0c0b94d0e254c268fbdd3089051343b174af9",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.21307,
+          "hold_ns": -0.68618,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -41.45156,
+          "electrical_violations": 32,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "e78265e198719a36e4b1696c11d388f38ddb3223a33f45c1f80d4d7c12ecdc40"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.91019,
+          "hold_ns": -0.53989,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -34.69706,
+          "electrical_violations": 32,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "521bb676c1e6445f5a0d5eabb34711b95a7ee6bf50925814f51bdc833f824f39"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.34989,
+          "hold_ns": -0.46736,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -117.07013,
+          "electrical_violations": 32,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "42d92e0d3ad847b7ab43a67f6ef8171a828191d0d64045ff1a0730e5e10908c9"
+        }
+      }
+    },
+    "s13-g3": {
+      "netlist_sha256": "d73fab652d456b9b4a78da1aa24601356621749b2759fb7112293401a2603849",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.89725,
+          "hold_ns": -0.67142,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -74.27588,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "6e729944f56fb08413996c9c36287b30e0e3f38aab7d97a2ce601bc6b49fdfc3"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.18568,
+          "hold_ns": -0.5306,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -60.63086,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "483a5c90703d95080bad49a069918121f03a8c9c57a0d56e36e33d1368bd5dea"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.54204,
+          "hold_ns": -0.46169,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -155.18958,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "5f86216b8c13f5296f02dc1eb736b0ea6379c037c76e5797602394308d271d7b"
+        }
+      }
+    },
+    "fused-g3": {
+      "netlist_sha256": "1910c6c232ccc5cbaf1a8686b12405b3f64df203e5efc8248d9c873d4f25ae86",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.51228,
+          "hold_ns": -0.66431,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -72.1796,
+          "electrical_violations": 16,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "ac125a773c8b0da77e3398bccca529ecf9075a2f9a98f9c00fefecada2b1b75a"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.0485,
+          "hold_ns": -0.53095,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -59.16925,
+          "electrical_violations": 16,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "22dc70e87dc24f68173b0d066a21870c650c5cda4be9ac233407626c0877b730"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.44952,
+          "hold_ns": -0.46353,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -160.71774,
+          "electrical_violations": 16,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "3479883dda8787b179bc364010866b2df38df24d9420684fadf859df1a5bde91"
+        }
+      }
+    },
+    "lean-g3": {
+      "netlist_sha256": "d0fcc919cba0116644ff5473062ca7aede0019ba1a8c201d97c22d227978ac7c",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.7311,
+          "hold_ns": -0.65685,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -73.21394,
+          "electrical_violations": 32,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "eefed98e454639e31d27f9e308b0e64f981b170d8c71e852b4265b9d4f2268db"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.96415,
+          "hold_ns": -0.52209,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -59.90149,
+          "electrical_violations": 32,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "c714cf532f09f63f3ba80ddd93a9e13cd1cc58fc170b731757f19d185252e222"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.38457,
+          "hold_ns": -0.45756,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -158.95744,
+          "electrical_violations": 32,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "0fd930e4686ce9f2a1225843b959258160413fa1b964c488769e5964ab7a8263"
+        }
+      }
+    },
+    "mirror-g3": {
+      "netlist_sha256": "19af034cb594208ca9c516e05846fcf3d3e1d679bab3441487f7a6f0fc2f366a",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 6.9578,
+          "hold_ns": -0.63156,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -59.29057,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "665a828d836fd2fcd6c2a1f13ff29098021530aa348766c3e1674833a739f44c"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 10.64708,
+          "hold_ns": -0.48953,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -50.97141,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "f8701b3b572a5e34a71bfdcc6855e2104f863222b642b5981c574d1ae978e515"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.18153,
+          "hold_ns": -0.43748,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -162.67789,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "ddd786734d006e5677e35ab3cc2cdcd152d4c5812f1f998374a63e3d0e04f6a3"
+        }
+      }
+    },
+    "extended-g3": {
+      "netlist_sha256": "55668df11420c0f74180cfa041d74688e8bb8cbd3168009a317dc3cc06df172f",
+      "corners": {
+        "slow_1p08V_125C": {
+          "setup_ns": 7.79921,
+          "hold_ns": -0.68709,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -61.75013,
+          "electrical_violations": 0,
+          "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+          "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+          "log_sha256": "c2bd4776d31d02524087bb8deb38c5fe123a5f8e671921f3205469b52b78e065"
+        },
+        "typ_1p20V_25C": {
+          "setup_ns": 11.15654,
+          "hold_ns": -0.53916,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -52.46882,
+          "electrical_violations": 0,
+          "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+          "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+          "log_sha256": "81a984a7a49f38faf8db6c5e506302b351243d0c9d2ab4018cd5f051b1b2fb2d"
+        },
+        "fast_1p32V_m40C": {
+          "setup_ns": 11.49792,
+          "hold_ns": -0.46671,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -163.32808,
+          "electrical_violations": 0,
+          "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+          "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+          "log_sha256": "a604867ada882fa9946d28d689fbfe2d2659093536f65fe6e6ba725b71ae3585"
+        }
+      }
+    }
+  }
+}

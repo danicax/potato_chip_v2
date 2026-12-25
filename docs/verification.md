@@ -1,0 +1,29 @@
+# Verification record
+
+The comparison uses a frozen S13 workload and an integrated V2 top. A successful regression means the recorded conditions passed. It does not imply arbitrary firmware safety, absence of metastability, analog tolerance, or post-fabrication operation.
+
+| Check | Results | Limits |
+|---|---|---|
+| [Application replay](../evidence/qualification.json) | 209 mandatory passes, 104 optional passes, 7 explicit-alarm passes. The three-group build checked 9,159,641 clocks and 2,234,284 reads. | Seven contradictory original alarm cases remain separate. The hardware runs in V1 compatibility mode. |
+| [Matched V1/V2 pins](../evidence/baseline.json) | Both the byte XOR and the one-bit strobe measured three clocks on V2, four on early-decision V1 and six on ordinary V1. | Both use similar clocked signaling. Two standard protocol families still need independent comparisons. |
+| [Reaction sweep](../evidence/turnaround.json) | 24,104 frames across four architectures. Extended and Mirror each pass 5,120 four-clock transactions on five local programs. | Mixed firmware lookups take as many as ten clocks. The deadline applies to the first reply bit. |
+| [After-freeze challenge](../evidence/challenge.json) | Eight independent command vectors, 512 varying frame trials and 84 mapped-gate frames over 15,252 clocks. | Behavioral SRAM, zero-delay gate simulation and whole-clock wire delay experiments. |
+| [Host contention](../evidence/host.json) | 68 schedules on each chip. With a write on every clock 5–25, the fifth record is lost at clock 25. Freeing clock 24 for a pop avoids loss. | A single bus schedule is used for both scoring and simulation. The earlier prototype runner that combined simultaneous reads and writes is excluded. |
+| [Formal checks](../formal/README.md) | Seven bounded properties, each detecting a corresponding deliberate mutation. | Depth 12–62 clocks on the reaction unit. No unbounded proof of the entire processor. |
+| [Physical](../physical/README.md) | 15 full-chip maps, 45 timing corners, 336 launch-path checks. | The three-group Extended map has +7.799 ns worst setup and −0.687 ns worst hold. Conservative fast-path turn-on slack reaches −0.365 ns. These are pre-route estimates. |
+
+## Measured limitations
+
+A reset test found a high output could fall at the same edge that disabled its driver. The wrapper now holds the driven value across release. The four-state tests cover normal exit, host clear, reset and deselection. Physical data-before-enable ordering still needs independent verification.
+
+The three-clock fast path assumes no extra wire delays. The delay sweep shows adding a clock on both paths loses every four-clock reply. With the two-sample filter, two clocks of delay each way and one clock of input skew, a 12-clock gap alone still failed with a 16-clock bit period. A 24-clock period passed that sampled trial. The image tool checks the first and subsequent setup margins separately.
+
+The [I²C stress experiment](../evidence/noise.json) replays 11,844 conversations using the historical 60 MHz peer. The raw design passes all 465 clean scripts at both 22 and 150 clocks per bit. For isolated spikes it fails 985 of 2,174 trials at 22 clocks and 1,538 of 2,440 at 150. The larger denominator belongs to the 150-clock experiment. The two initial draws use different seeds.
+
+A four-sample **external** filter reduces the 150-clock isolated failures to eight. It breaks all 465 clean 22-clock cases by delaying acknowledgments. The chip's optional reaction filter does not filter the legacy I²C lane inputs. No such external filter is included in the selected chip. Fault-free internal status alone is insufficient to judge the bus.
+
+## Reproducing and reviewing changes
+
+Run `make check` for source provenance, tests and archived reports. Run `make verify` to generate new measurements in the ignored build folder and `make cycle` for the mapped replay. The Linux flow adds actual extracted timing, power connectivity and precheck. Follow [the physical instructions](../physical/README.md). Hardware revision, netlist hashes, process corner, masks, unsupported images and expected failures are kept separate.
+
+Codex implemented the integrated design and harnesses. Independent workers checked loader behavior, application compatibility, noise, formal properties and mapping. Claude Code supplied the pin judge and 12 damaged trace controls, the 13-bit challenge and its expected bytes. A fresh protocol by an external programmer and an independent routed rebuild remain useful before submission.

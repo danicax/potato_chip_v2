@@ -1,0 +1,41 @@
+# Potato Chip V2
+
+A programmable protocol emulator for the Jane Street ASIC competition. A small event engine handles the response that must reach the wire immediately. A programmable processor handles the rest. Both are loaded through the production host port.
+
+**Experimental checkpoint.** The complete three-group RTL passed the single-protocol qualification suite. Physical signoff is open. The design has no silicon measurements.
+
+[Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
+
+## First measurements
+
+| Design | Echo | XOR | Running sum | Register | Table | Mixed lookup | Logic µm² |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fused | 6 | 6 | 6 | 10 | 10 | — | 332,193 |
+| Lean | 3 | 3 | 3 | 3 | 10 | 10 | 331,532 |
+| Mirror | 3 | 3 | 3 | 3 | 3 | 10 | 344,044 |
+| Extended | 3 | 3 | 3 | 3 | 3 | 10 | 347,638 |
+
+Worst observed clocks from the final external command sample to the first driven reply, with four scheduled lanes in the responding group. These are digital pin tests. Ordinary bits are eight clocks apart. A four-clock first capture leaves one setup clock on the three-clock path. The mixed program uses a real SRAM read on a subset of commands.
+
+The integration candidate is **Extended with three groups**. Extended is the only variant here with arbitrary input pin assignments, 1–16 command bits, 1–8 response bits, selectable edges, bit order, open drain and filtering. A separate 13-bit protocol written after the hardware freeze exercised those features. One, two and three groups currently preserve 124, 159 and 209 of the 209 required application passes. Concurrent protocols are optional.
+
+## Reproduce
+
+Install Python 3.9+, a C++ compiler, make, Verilator, Icarus Verilog and Yosys with ABC. Place an OSS CAD Suite installation or symlink at `.tools/oss-cad-suite` for the pinned S13 harness. The new tests also use these tools on PATH. No checkout of V1, remote service or Python package installation is needed for the basic tests.
+
+```sh
+make check       # unit and integration tests plus archived evidence audit
+make images      # three binary programs with timing and resource reports
+make verify      # rebuild RTL evidence, stress results and bounded proofs in build/
+make dashboard   # render docs/report.html from checked evidence
+```
+
+Open [the local dashboard](docs/report.html) in a browser. Its two tabs work without a server. GitHub displays the HTML source in the repository viewer.
+
+For the full mapped cycle, supply the IHP cell models and library described in [physical](physical/README.md) and run `make cycle`. The gate replay also needs `.tools/sg13cmos5l_stdcell.v` and `.tools/sg13cmos5l_udp.v`. Rebuilding the physical trial requires the prepared IHP Linux environment. Run `make bundle` into a fresh output directory.
+
+## Repository boundary
+
+V2 RTL, tools and experiments live under [v2](v2). [reference.lock.json](reference.lock.json) pins the imported V1 implementation, workload generators and earlier isolated experiments to their origin and byte hashes. Their historical results describe that earlier work. V2 results live in [evidence](evidence). Imported modules are retained for direct dependencies and context. Commands in the historical documentation may rely on the larger original repository.
+
+The user-facing timing target is 48 MHz. The separate noise experiments use the historical 60 MHz traffic generator. No passing precheck, post-route timing or submission readiness is implied by a successful software regression.

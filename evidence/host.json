@@ -1,0 +1,219 @@
+[
+  {
+    "level": "RTL",
+    "target": "v1",
+    "seed": 244,
+    "random_trials": 64,
+    "random_losses": 43,
+    "cycles": 4148,
+    "directed": {
+      "blocked": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "first_loss": 25
+      },
+      "free": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            25,
+            5
+          ]
+        ],
+        "first_loss": null
+      },
+      "pop_on_issue": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "first_loss": 25
+      },
+      "pop_before_issue": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            25,
+            5
+          ]
+        ],
+        "first_loss": null
+      }
+    },
+    "sources": {
+      "chip/rtl/tt_lanes.sv": "30c9e1d8d0e28622800fb16f89f6f38927aadb6ea778e67dce44b4d34af60139",
+      "chip/rtl/lane_group.sv": "b0dce8496e11a20062f56ef6a303840df91587e4f3d1731fd66684f942886936",
+      "chip/tests/bench.sv": "4ebe1a373260582afee5ceab977669b3416db74089f94fc3b8a73aa24ca63e03",
+      "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd"
+    }
+  },
+  {
+    "level": "RTL",
+    "target": "v2",
+    "seed": 244,
+    "random_trials": 64,
+    "random_losses": 43,
+    "cycles": 4148,
+    "directed": {
+      "blocked": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "first_loss": 25
+      },
+      "free": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            25,
+            5
+          ]
+        ],
+        "first_loss": null
+      },
+      "pop_on_issue": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "first_loss": 25
+      },
+      "pop_before_issue": {
+        "records": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            25,
+            5
+          ]
+        ],
+        "first_loss": null
+      }
+    },
+    "sources": {
+      "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+      "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+      "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+      "chip/tests/bench.sv": "4ebe1a373260582afee5ceab977669b3416db74089f94fc3b8a73aa24ca63e03",
+      "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd"
+    }
+  }
+]

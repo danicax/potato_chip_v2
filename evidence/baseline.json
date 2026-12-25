@@ -1,0 +1,4349 @@
+{
+  "level": "S13 RTL",
+  "hz": 48000000,
+  "clocks_per_bit": 8,
+  "active_lanes": 1,
+  "origin": "Final command rise = 0. Output samples precede each edge. Z means undriven.",
+  "inputs": "DI=0 CK=1 CS_n=2 DO=3. Recreate with v2.baseline.stimulus.",
+  "sources": {
+    "chip/rtl/tt_lanes.sv": "30c9e1d8d0e28622800fb16f89f6f38927aadb6ea778e67dce44b4d34af60139",
+    "chip/rtl/lane_group.sv": "b0dce8496e11a20062f56ef6a303840df91587e4f3d1731fd66684f942886936",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+    "chip/tests/bench.sv": "4ebe1a373260582afee5ceab977669b3416db74089f94fc3b8a73aa24ca63e03",
+    "v2/baseline.py": "cb2a265cc6836da539c31e4ac54ff629d04b06e318f4a4357f754197e135b315",
+    "v2/pin_judge.py": "51d51b222cc74522bdb73ff1e5491a12e03e37328d5ebba0a2e009a3ee0f146d"
+  },
+  "summary": {
+    "strobe": {
+      "by_gap": {
+        "4": 0,
+        "6": 0,
+        "8": 2,
+        "12": 2
+      },
+      "cases_per_gap": 2,
+      "worst_drive": 6,
+      "worst_correct": 6,
+      "image_bytes": 53
+    },
+    "strobe_early": {
+      "by_gap": {
+        "4": 0,
+        "6": 2,
+        "8": 2,
+        "12": 2
+      },
+      "cases_per_gap": 2,
+      "worst_drive": 4,
+      "worst_correct": 4,
+      "image_bytes": 57
+    },
+    "xor": {
+      "by_gap": {
+        "4": 0,
+        "6": 0,
+        "8": 8,
+        "12": 8
+      },
+      "cases_per_gap": 8,
+      "worst_drive": 6,
+      "worst_correct": 6,
+      "image_bytes": 341
+    },
+    "xor_early": {
+      "by_gap": {
+        "4": 0,
+        "6": 8,
+        "8": 8,
+        "12": 8
+      },
+      "cases_per_gap": 8,
+      "worst_drive": 4,
+      "worst_correct": 4,
+      "image_bytes": 373
+    }
+  },
+  "rows": [
+    {
+      "job": "strobe",
+      "value": 0,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: output never enabled",
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          16,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 1,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: output never enabled",
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          16,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 0,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 25",
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          18,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 1,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 25",
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          18,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 0,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          20,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 1,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          20,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 0,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          24,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe",
+      "value": 1,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          24,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 0,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 23",
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          16,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 1,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 23",
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          16,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 0,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          18,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 1,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          18,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 0,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          20,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 1,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          20,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 0,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          24,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "strobe_early",
+      "value": 1,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -20,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          24,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 0,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          64,
+          "1"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 1,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 83,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 127,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          32,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 128,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          64,
+          "1"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 165,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 211,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 255,
+      "gap": 4,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "enable: bit 0 undriven at cycle 80",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          32,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 0,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          11,
+          "0"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          26,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          50,
+          "0"
+        ],
+        [
+          58,
+          "1"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 1,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          11,
+          "0"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          26,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          50,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 83,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          34,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 127,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          18,
+          "0"
+        ],
+        [
+          26,
+          "1"
+        ],
+        [
+          42,
+          "0"
+        ],
+        [
+          50,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 128,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          26,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          50,
+          "0"
+        ],
+        [
+          58,
+          "1"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 165,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 211,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          11,
+          "1"
+        ],
+        [
+          34,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 255,
+      "gap": 6,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": "setup: bit 0 not stable at cycle 81",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          11,
+          "1"
+        ],
+        [
+          18,
+          "0"
+        ],
+        [
+          26,
+          "1"
+        ],
+        [
+          42,
+          "0"
+        ],
+        [
+          50,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 0,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          12,
+          "0"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          28,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          52,
+          "0"
+        ],
+        [
+          60,
+          "1"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 1,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          12,
+          "0"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          28,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          52,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 83,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          36,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 127,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          20,
+          "0"
+        ],
+        [
+          28,
+          "1"
+        ],
+        [
+          44,
+          "0"
+        ],
+        [
+          52,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 128,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          28,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          52,
+          "0"
+        ],
+        [
+          60,
+          "1"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 165,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 211,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          12,
+          "1"
+        ],
+        [
+          36,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 255,
+      "gap": 8,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          12,
+          "1"
+        ],
+        [
+          20,
+          "0"
+        ],
+        [
+          28,
+          "1"
+        ],
+        [
+          44,
+          "0"
+        ],
+        [
+          52,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 0,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          64,
+          "1"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 1,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 83,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 127,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          32,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 128,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          64,
+          "1"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 165,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 211,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor",
+      "value": 255,
+      "gap": 12,
+      "first_drive": 6,
+      "first_correct": 6,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          6,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          32,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 0,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          9,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          40,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 1,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          9,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          40,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 83,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          40,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 127,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 128,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          40,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 165,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 211,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          9,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          40,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 255,
+      "gap": 4,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": "setup: bit 0 not stable at cycle 79",
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          9,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          68,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 0,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          10,
+          "0"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          26,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          50,
+          "0"
+        ],
+        [
+          58,
+          "1"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 1,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          10,
+          "0"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          26,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          50,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 83,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          34,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 127,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          18,
+          "0"
+        ],
+        [
+          26,
+          "1"
+        ],
+        [
+          42,
+          "0"
+        ],
+        [
+          50,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 128,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          26,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          50,
+          "0"
+        ],
+        [
+          58,
+          "1"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 165,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 211,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          10,
+          "1"
+        ],
+        [
+          34,
+          "0"
+        ],
+        [
+          42,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 255,
+      "gap": 6,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          10,
+          "1"
+        ],
+        [
+          18,
+          "0"
+        ],
+        [
+          26,
+          "1"
+        ],
+        [
+          42,
+          "0"
+        ],
+        [
+          50,
+          "1"
+        ],
+        [
+          58,
+          "0"
+        ],
+        [
+          70,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 0,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          12,
+          "0"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          28,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          52,
+          "0"
+        ],
+        [
+          60,
+          "1"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 1,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          12,
+          "0"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          28,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          52,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 83,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          36,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 127,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          20,
+          "0"
+        ],
+        [
+          28,
+          "1"
+        ],
+        [
+          44,
+          "0"
+        ],
+        [
+          52,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 128,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          28,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          52,
+          "0"
+        ],
+        [
+          60,
+          "1"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 165,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 211,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          12,
+          "1"
+        ],
+        [
+          36,
+          "0"
+        ],
+        [
+          44,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 255,
+      "gap": 8,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          12,
+          "1"
+        ],
+        [
+          20,
+          "0"
+        ],
+        [
+          28,
+          "1"
+        ],
+        [
+          44,
+          "0"
+        ],
+        [
+          52,
+          "1"
+        ],
+        [
+          60,
+          "0"
+        ],
+        [
+          72,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 0,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          64,
+          "1"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 1,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          16,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 83,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 127,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          32,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 128,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          24,
+          "1"
+        ],
+        [
+          32,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          56,
+          "0"
+        ],
+        [
+          64,
+          "1"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 165,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 211,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          40,
+          "0"
+        ],
+        [
+          48,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    },
+    {
+      "job": "xor_early",
+      "value": 255,
+      "gap": 12,
+      "first_drive": 4,
+      "first_correct": 4,
+      "fail": null,
+      "output_changes": [
+        [
+          -76,
+          "Z"
+        ],
+        [
+          4,
+          "0"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          24,
+          "0"
+        ],
+        [
+          32,
+          "1"
+        ],
+        [
+          48,
+          "0"
+        ],
+        [
+          56,
+          "1"
+        ],
+        [
+          64,
+          "0"
+        ],
+        [
+          76,
+          "Z"
+        ]
+      ]
+    }
+  ],
+  "v2": {
+    "level": "V2 Extended RTL",
+    "active_lanes": 1,
+    "groups": 3,
+    "summary": {
+      "strobe": {
+        "by_gap": {
+          "4": 2,
+          "6": 2,
+          "8": 2,
+          "12": 2
+        },
+        "cases_per_gap": 2,
+        "worst_drive": 3,
+        "worst_correct": 3
+      },
+      "xor": {
+        "by_gap": {
+          "4": 8,
+          "6": 8,
+          "8": 8,
+          "12": 8
+        },
+        "cases_per_gap": 8,
+        "worst_drive": 3,
+        "worst_correct": 3
+      }
+    },
+    "sources": {
+      "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+      "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+      "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+      "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+      "tests/pins.cpp": "a7bdf983905db896778d411cc835e46e179df7e402554930ce4f28c99b731e52",
+      "v2/sim.py": "2bb2d8d2e43d460bd377c846e66380747d96dedc6950bcf6dcf8fc404d3a4853",
+      "v2/builder.py": "c523ba0f126cdc3218c287fdef03d41b329addc70e0964ec2cf6d85082b74390",
+      "v2/bench.py": "4e59a6d4698e5df85b88292276434ebba9db7c027afbde537956b6f59f036b93"
+    },
+    "rows": [
+      {
+        "job": "strobe",
+        "value": 0,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            11,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 1,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            11,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 0,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            13,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 1,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            13,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 0,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            15,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 1,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            15,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 0,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            19,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "strobe",
+        "value": 1,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -20,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            19,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 0,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            11,
+            "0"
+          ],
+          [
+            19,
+            "1"
+          ],
+          [
+            27,
+            "0"
+          ],
+          [
+            43,
+            "1"
+          ],
+          [
+            51,
+            "0"
+          ],
+          [
+            59,
+            "1"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 1,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            11,
+            "0"
+          ],
+          [
+            19,
+            "1"
+          ],
+          [
+            27,
+            "0"
+          ],
+          [
+            43,
+            "1"
+          ],
+          [
+            51,
+            "0"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 83,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            35,
+            "0"
+          ],
+          [
+            43,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 127,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            19,
+            "0"
+          ],
+          [
+            27,
+            "1"
+          ],
+          [
+            43,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 128,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            19,
+            "1"
+          ],
+          [
+            27,
+            "0"
+          ],
+          [
+            43,
+            "1"
+          ],
+          [
+            51,
+            "0"
+          ],
+          [
+            59,
+            "1"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 165,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 211,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            11,
+            "1"
+          ],
+          [
+            35,
+            "0"
+          ],
+          [
+            43,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 255,
+        "gap": 4,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            11,
+            "1"
+          ],
+          [
+            19,
+            "0"
+          ],
+          [
+            27,
+            "1"
+          ],
+          [
+            43,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            67,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 0,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            13,
+            "0"
+          ],
+          [
+            21,
+            "1"
+          ],
+          [
+            29,
+            "0"
+          ],
+          [
+            45,
+            "1"
+          ],
+          [
+            53,
+            "0"
+          ],
+          [
+            61,
+            "1"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 1,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            13,
+            "0"
+          ],
+          [
+            21,
+            "1"
+          ],
+          [
+            29,
+            "0"
+          ],
+          [
+            45,
+            "1"
+          ],
+          [
+            53,
+            "0"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 83,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            37,
+            "0"
+          ],
+          [
+            45,
+            "1"
+          ],
+          [
+            61,
+            "0"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 127,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            21,
+            "0"
+          ],
+          [
+            29,
+            "1"
+          ],
+          [
+            45,
+            "0"
+          ],
+          [
+            53,
+            "1"
+          ],
+          [
+            61,
+            "0"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 128,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            21,
+            "1"
+          ],
+          [
+            29,
+            "0"
+          ],
+          [
+            45,
+            "1"
+          ],
+          [
+            53,
+            "0"
+          ],
+          [
+            61,
+            "1"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 165,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 211,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            13,
+            "1"
+          ],
+          [
+            37,
+            "0"
+          ],
+          [
+            45,
+            "1"
+          ],
+          [
+            61,
+            "0"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 255,
+        "gap": 6,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            13,
+            "1"
+          ],
+          [
+            21,
+            "0"
+          ],
+          [
+            29,
+            "1"
+          ],
+          [
+            45,
+            "0"
+          ],
+          [
+            53,
+            "1"
+          ],
+          [
+            61,
+            "0"
+          ],
+          [
+            69,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 0,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            15,
+            "0"
+          ],
+          [
+            23,
+            "1"
+          ],
+          [
+            31,
+            "0"
+          ],
+          [
+            47,
+            "1"
+          ],
+          [
+            55,
+            "0"
+          ],
+          [
+            63,
+            "1"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 1,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            15,
+            "0"
+          ],
+          [
+            23,
+            "1"
+          ],
+          [
+            31,
+            "0"
+          ],
+          [
+            47,
+            "1"
+          ],
+          [
+            55,
+            "0"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 83,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            39,
+            "0"
+          ],
+          [
+            47,
+            "1"
+          ],
+          [
+            63,
+            "0"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 127,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            23,
+            "0"
+          ],
+          [
+            31,
+            "1"
+          ],
+          [
+            47,
+            "0"
+          ],
+          [
+            55,
+            "1"
+          ],
+          [
+            63,
+            "0"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 128,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            23,
+            "1"
+          ],
+          [
+            31,
+            "0"
+          ],
+          [
+            47,
+            "1"
+          ],
+          [
+            55,
+            "0"
+          ],
+          [
+            63,
+            "1"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 165,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 211,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            15,
+            "1"
+          ],
+          [
+            39,
+            "0"
+          ],
+          [
+            47,
+            "1"
+          ],
+          [
+            63,
+            "0"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 255,
+        "gap": 8,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            15,
+            "1"
+          ],
+          [
+            23,
+            "0"
+          ],
+          [
+            31,
+            "1"
+          ],
+          [
+            47,
+            "0"
+          ],
+          [
+            55,
+            "1"
+          ],
+          [
+            63,
+            "0"
+          ],
+          [
+            71,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 0,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            19,
+            "0"
+          ],
+          [
+            27,
+            "1"
+          ],
+          [
+            35,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            67,
+            "1"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 1,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            19,
+            "0"
+          ],
+          [
+            27,
+            "1"
+          ],
+          [
+            35,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 83,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            43,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            67,
+            "0"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 127,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "1"
+          ],
+          [
+            27,
+            "0"
+          ],
+          [
+            35,
+            "1"
+          ],
+          [
+            51,
+            "0"
+          ],
+          [
+            59,
+            "1"
+          ],
+          [
+            67,
+            "0"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 128,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            27,
+            "1"
+          ],
+          [
+            35,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            59,
+            "0"
+          ],
+          [
+            67,
+            "1"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 165,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 211,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            19,
+            "1"
+          ],
+          [
+            43,
+            "0"
+          ],
+          [
+            51,
+            "1"
+          ],
+          [
+            67,
+            "0"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "job": "xor",
+        "value": 255,
+        "gap": 12,
+        "first_drive": 3,
+        "first_correct": 3,
+        "fail": null,
+        "output_changes": [
+          [
+            -76,
+            "Z"
+          ],
+          [
+            3,
+            "0"
+          ],
+          [
+            19,
+            "1"
+          ],
+          [
+            27,
+            "0"
+          ],
+          [
+            35,
+            "1"
+          ],
+          [
+            51,
+            "0"
+          ],
+          [
+            59,
+            "1"
+          ],
+          [
+            67,
+            "0"
+          ],
+          [
+            75,
+            "Z"
+          ]
+        ]
+      }
+    ]
+  }
+}

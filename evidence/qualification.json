@@ -1,0 +1,2457 @@
+{
+  "complete": true,
+  "hz": 48000000,
+  "design": "V2 legacy mode",
+  "level": "Verilator two-state RTL replay, no annotated delays",
+  "rtl": {
+    "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+    "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+    "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd"
+  },
+  "model": "5615997bdcb0bdc9b63f20e45ef87fe836fc6af30552420549b965635b95426b",
+  "frozen_sha256": {
+    "combined": "3fb73539ffee2cb114382e2f82385b0c2d038369411149bf80d4d4b163746b5f",
+    "flags": "31966048acab60792e90ca462ebce004e89ff02b90678844d8ca4aa377d8aa59"
+  },
+  "groups": [
+    {
+      "groups": 1,
+      "eligible": false,
+      "counts": {
+        "required": {
+          "unsupported": 85,
+          "pass": 124
+        },
+        "optional": {
+          "unsupported": 104
+        },
+        "ambiguous": {
+          "unsupported": 7
+        },
+        "explicit": {
+          "unsupported": 7
+        }
+      },
+      "required_by_family": {
+        "sensor": {
+          "unsupported": 20
+        },
+        "inject": {
+          "unsupported": 3,
+          "pass": 68
+        },
+        "recovery": {
+          "unsupported": 12
+        },
+        "tracking": {
+          "pass": 56
+        },
+        "discovery": {
+          "unsupported": 50
+        }
+      },
+      "checked_clocks": 5193436,
+      "checked_reads": 1293648,
+      "mismatches": [],
+      "rejected_controls": [
+        "host",
+        "enable",
+        "drive",
+        "flags",
+        "truncated"
+      ]
+    },
+    {
+      "groups": 2,
+      "eligible": false,
+      "counts": {
+        "required": {
+          "pass": 159,
+          "unsupported": 50
+        },
+        "optional": {
+          "unsupported": 70,
+          "pass": 34
+        },
+        "ambiguous": {
+          "fail": 7
+        },
+        "explicit": {
+          "pass": 7
+        }
+      },
+      "required_by_family": {
+        "sensor": {
+          "pass": 20
+        },
+        "inject": {
+          "pass": 71
+        },
+        "recovery": {
+          "pass": 12
+        },
+        "tracking": {
+          "pass": 56
+        },
+        "discovery": {
+          "unsupported": 50
+        }
+      },
+      "checked_clocks": 6336717,
+      "checked_reads": 1568715,
+      "mismatches": [],
+      "rejected_controls": [
+        "host",
+        "enable",
+        "drive",
+        "flags",
+        "truncated"
+      ]
+    },
+    {
+      "groups": 3,
+      "eligible": true,
+      "counts": {
+        "required": {
+          "pass": 209
+        },
+        "optional": {
+          "pass": 104
+        },
+        "ambiguous": {
+          "fail": 7
+        },
+        "explicit": {
+          "pass": 7
+        }
+      },
+      "required_by_family": {
+        "sensor": {
+          "pass": 20
+        },
+        "inject": {
+          "pass": 71
+        },
+        "recovery": {
+          "pass": 12
+        },
+        "tracking": {
+          "pass": 56
+        },
+        "discovery": {
+          "pass": 50
+        }
+      },
+      "checked_clocks": 9159641,
+      "checked_reads": 2234284,
+      "mismatches": [],
+      "rejected_controls": [
+        "host",
+        "enable",
+        "drive",
+        "flags",
+        "truncated"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "tier": "required",
+      "name": "id-temp-480--640",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 157
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-480--1",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 157
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-480-0",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 157
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-480-1",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 157
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-480-401",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 157
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-480-2000",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 157
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-120--640",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-120--1",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-120-0",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-120-1",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-120-401",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "id-temp-120-2000",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-0",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-1",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-2",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-3",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-4",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-5",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "ambiguous",
+      "name": "foreign-6",
+      "family": "sensor",
+      "groups": 2,
+      "rule": "drive-count",
+      "detail": "drive-count: sda needs 10, saw 12"
+    },
+    {
+      "tier": "required",
+      "name": "nack-write",
+      "family": "inject",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "nack-pointer",
+      "family": "inject",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "nack-read",
+      "family": "inject",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "live-sequence",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--3-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--3-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--3-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--2-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--2-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--2-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--1-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--1-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse--1-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-0-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-0-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-0-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-1-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-1-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-1-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-2-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-2-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-2-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-3-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-3-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "sda-pulse-3-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--3-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--3-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--3-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--2-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--2-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--2-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--1-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--1-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse--1-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-0-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-0-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-0-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-1-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-1-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-1-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-2-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-2-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-2-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-3-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-3-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "scl-pulse-3-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "stuck-1-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-1-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-2-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-2-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-3-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-3-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-4-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-4-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-5-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-5-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-6-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-6-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-7-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-7-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-8-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-8-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "stuck-9-120",
+      "family": "inject",
+      "groups": 1,
+      "margin": 36
+    },
+    {
+      "tier": "required",
+      "name": "stuck-9-480",
+      "family": "inject",
+      "groups": 1,
+      "margin": 40
+    },
+    {
+      "tier": "required",
+      "name": "restart-low-8-120-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-8-120--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-8-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-8-120-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "required",
+      "name": "restart-low-8-480-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 166
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-8-480--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-8-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-8-480-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "restart-low-17-120-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-17-120--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-17-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-17-120-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "required",
+      "name": "restart-low-17-480-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 166
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-17-480--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-17-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-17-480-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "restart-low-26-120-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-26-120--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-26-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-26-120-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "required",
+      "name": "restart-low-26-480-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 166
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-26-480--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-26-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-low-26-480-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "restart-high-8-120-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-8-120--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-8-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-8-120-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "required",
+      "name": "restart-high-8-480-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 164
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-8-480--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-8-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-8-480-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "restart-high-17-120-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-17-120--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-17-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-17-120-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "required",
+      "name": "restart-high-17-480-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 164
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-17-480--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-17-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-17-480-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "restart-high-26-120-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-26-120--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-26-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-26-120-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 35
+    },
+    {
+      "tier": "required",
+      "name": "restart-high-26-480-None",
+      "family": "recovery",
+      "groups": 2,
+      "margin": 164
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-26-480--4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-26-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "restart-high-26-480-4",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--8",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--7",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--6",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--5",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--4",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--3",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--2",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10--1",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-0",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-1",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-2",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-3",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-4",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-5",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-6",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-7",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-10-8",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 5
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--8",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--7",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--6",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--5",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--4",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--3",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--2",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16--1",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-0",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-1",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-2",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-3",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-4",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-5",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-6",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-7",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "spi-uart-16-8",
+      "family": "concurrent",
+      "groups": 2,
+      "margin": 11
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-120--2",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-120--1",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-120-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-120-1",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-120-2",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 37
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-480--2",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-480--1",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-480-0",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-480-1",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "stop-race-480-2",
+      "family": "concurrent",
+      "groups": 3,
+      "margin": 52
+    },
+    {
+      "tier": "optional",
+      "name": "board-low-spi-uart-10--8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 4
+    },
+    {
+      "tier": "optional",
+      "name": "board-low-spi-uart-10-0",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 4
+    },
+    {
+      "tier": "optional",
+      "name": "board-low-spi-uart-10-8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 4
+    },
+    {
+      "tier": "optional",
+      "name": "board-low-spi-uart-16--8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 10
+    },
+    {
+      "tier": "optional",
+      "name": "board-low-spi-uart-16-0",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 10
+    },
+    {
+      "tier": "optional",
+      "name": "board-low-spi-uart-16-8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 10
+    },
+    {
+      "tier": "optional",
+      "name": "board-high-spi-uart-10--8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 4
+    },
+    {
+      "tier": "optional",
+      "name": "board-high-spi-uart-10-0",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 4
+    },
+    {
+      "tier": "optional",
+      "name": "board-high-spi-uart-10-8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 4
+    },
+    {
+      "tier": "optional",
+      "name": "board-high-spi-uart-16--8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 10
+    },
+    {
+      "tier": "optional",
+      "name": "board-high-spi-uart-16-0",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 10
+    },
+    {
+      "tier": "optional",
+      "name": "board-high-spi-uart-16-8",
+      "family": "seven pins",
+      "groups": 3,
+      "margin": 10
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-25",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-26",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-27",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-28",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-29",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-30",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "two-addresses-31",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-0",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-1",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-2",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-3",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-4",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-5",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-6",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "required",
+      "name": "rom-corrupt-7",
+      "family": "inject",
+      "groups": 1,
+      "margin": 0
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-440-7",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-440-29",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-440-43",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-440-83",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-640-7",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-640-29",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-640-43",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-640-83",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-960-7",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-960-29",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-960-43",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "optional",
+      "name": "uart-spi-960-83",
+      "family": "bridge",
+      "groups": 3,
+      "margin": 1
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-0-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 56
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-0-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-1-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-1-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 51
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 49
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 48
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.1-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 48
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.1-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 47
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.2-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 53
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.2-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 47
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.3-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 53
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.3-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 47
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.4-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.4-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 46
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.5-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 52
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.5-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 46
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.6-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 47
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.6-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.7-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 46
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.7-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.8-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 46
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.8-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.9-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-2.9-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-3-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-3-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 44
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-4-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 42
+    },
+    {
+      "tier": "required",
+      "name": "ramp--1-4-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 41
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-0-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 56
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-0-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-1-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 51
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-1-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 50
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 53
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.1-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 56
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.1-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.2-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.2-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.3-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.3-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.4-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.4-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.5-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 56
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.5-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.6-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.6-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.7-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.7-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.8-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.8-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.9-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-2.9-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-3-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-3-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-4-0",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 55
+    },
+    {
+      "tier": "required",
+      "name": "ramp-1-4-1",
+      "family": "tracking",
+      "groups": 1,
+      "margin": 54
+    },
+    {
+      "tier": "required",
+      "name": "9600-8N1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-8N1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-7E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-7E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-7O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-7O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-8E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-8E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-8O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "9600-8O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-8N1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-8N1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-7E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-7E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-7O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-7O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-8E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-8E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-8O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "19200-8O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "38400-8N1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-8N1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-7E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-7E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-7O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-7O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-8E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "38400-8E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "38400-8O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "38400-8O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "57600-8N1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "57600-8N1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "57600-7E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "57600-7E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "57600-7O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "57600-7O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "57600-8E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "57600-8E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "57600-8O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "57600-8O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "115200-8N1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "115200-8N1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "115200-7E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "115200-7E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "115200-7O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "115200-7O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 749
+    },
+    {
+      "tier": "required",
+      "name": "115200-8E1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "115200-8E1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "required",
+      "name": "115200-8O1-1",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 751
+    },
+    {
+      "tier": "required",
+      "name": "115200-8O1-2",
+      "family": "discovery",
+      "groups": 3,
+      "margin": 750
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-0",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-1",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-2",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-3",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-4",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-5",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    },
+    {
+      "tier": "explicit",
+      "name": "foreign-6",
+      "family": "sensor",
+      "groups": 2,
+      "margin": 28
+    }
+  ],
+  "vectors_sha256": "878498368228bcab1fabc86bd3d668f7935b926dd928a76a99e59599839fd1f1"
+}

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Potato Chip V2 · Engineering results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182c29;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:44px 5vw 72px}header{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.label,small,th{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:650}small{color:#49716a}
+h1{font-size:clamp(30px,5vw,48px);margin:5px 0;letter-spacing:-.045em;line-height:1.15}p{margin:8px 0 16px;max-width:740px;color:#4d615b}
+h2{font-size:20px;letter-spacing:-.025em;margin:28px 0 4px}
+.badge{border-radius:40px;background:#ffe9c1;color:#81500b;padding:7px 14px;font-size:13px;font-weight:600}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#365b54;margin:24px 0;color:white;border-radius:13px;overflow:hidden}
+section div{background:#103e37;padding:22px 24px}section span{font-size:14px;color:#cae2dc}strong{font-weight:500;font-size:32px;display:block;letter-spacing:-.04em}
+nav{display:flex;gap:20px;border-bottom:1px solid #cddad3}button{background:none;border:0;font:inherit;padding:12px 2px;cursor:pointer;font-weight:600;color:#64776f;border-bottom:3px solid transparent}
+button[aria-selected=true]{border-color:#00805e;color:#00684e}.scroll{overflow:auto;border:1px solid #dce3dd;background:white;border-radius:10px;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:12px 15px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#e7ede7;color:#51655e}
+td{border-top:1px solid #e7ece7}td:first-child{font-weight:600}tr:hover td{background:#edf8ef}article:last-of-type td,article:last-of-type th{text-align:left}
+footer{border-top:1px solid #d4ded9;margin-top:32px;padding-top:18px;font-size:13px;line-height:2}a{color:#007356}
+@media(max-width:620px){main{padding:24px 16px}section div{padding:12px 9px}strong{font-size:23px}section span{font-size:12px}.badge{margin-top:8px}td,th{padding:10px}nav{gap:12px}}
+</style></head><body><main>
+<header><div><small>Hardware lab &nbsp; / &nbsp; {{hash}}</small><h1>Potato Chip V2</h1></div><div class="badge">Physical signoff open</div></header>
+<p>Programmable reactions at 48 MHz. Three lane groups preserve every required single-protocol application.</p>
+<section><div><strong>3 clocks</strong><span>Fast first bit</span></div><div><strong>209 / 209</strong><span>Required cases</span></div><div><strong>{{frames}}</strong><span>RTL frames</span></div></section>
+<nav role="tablist" aria-label="Reports"><button role="tab" id="d" aria-controls="designs" aria-selected="true">Architectures</button><button role="tab" id="e" aria-controls="evals" aria-selected="false">Evals &amp; tests</button></nav>
+<article role="tabpanel" id="designs" aria-labelledby="d"><h2>Worst observed turnaround</h2>
+<p>Chip clocks from the last input sample to the first driven reply. Four lanes run in the responding group. Mixed traffic also needs live SRAM reads.</p>{{designs}}</article>
+<article role="tabpanel" id="evals" aria-labelledby="e" hidden><h2>Verification results</h2>{{evals}}</article>
+<footer><div class="label">Source reports</div>{{sources}}</footer></main>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function choose(t){for (const b of tabs){const on=b===t;b.setAttribute('aria-selected',String(on)); b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on}}
+for (const b of tabs){b.onclick=()=>{choose(b);history.replaceState(null,'','#'+b.getAttribute('aria-controls'))};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=tabs[e.key==='Home'?0:e.key==='End'?1:1-tabs.indexOf(b)];next.click();next.focus()}}}
+choose(tabs[location.hash==='#evals'?1:0])
+</script></body></html>

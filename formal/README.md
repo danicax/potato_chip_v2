@@ -1,0 +1,24 @@
+# V2 reaction-unit checks
+
+Run `python3 -m formal.check --output evidence/formal.json` with Yosys on the
+path. Each harness first has to reject a single injected fault in a temporary
+copy of the RTL. A timeout, missing assertion, tool failure or unrecognized
+result fails the run. The original design then has to pass the same assertions
+for the specified number of rising edges. Logs and counterexample waveforms
+are under `build/formal`.
+
+| Check | Steps | Inputs and property |
+| --- | ---: | --- |
+| Ownership | 12 | Arbitrary clear, activation, synchronized pins and firmware responses. Check release after reset and deselection, exclusive output selection over valid static pin maps, and no active-high open-drain drive. |
+| Echo | 36 | Every byte, either edge, bit order and select polarity. Check drive timing, sampled bits and release at any abort point in one unfiltered frame. |
+| Cancel | 15 | Accept, then deselect or exhaust the budget. Drain a symbolic late answer in four possible slots, then issue a fresh request. |
+| Mirror | 62 | Two full replies to a symbolic index. A store coincident with the first request must only affect the second. Vary both addresses, the written byte and an unrelated store. |
+| Preload | 12 | Vary reset, image restart, address and write enable. A table profile is valid exactly when all eight packed words have been loaded since the last clear. |
+| Filter | 22 | Reject one isolated sample glitch across the three synchronized inputs. Check the next sustained one-bit request and its reply. |
+| Timeout | 14 | With select held active after a one-bit request, release on the fifth quiet clock and suppress subsequent edges until deselection. |
+
+These checks cover the default extended unit at its synchronized sample boundary.
+Only harness counters and scoreboards have initial values. The DUT must reset
+its own state. The bounds and frame shapes above limit the claim. These checks
+do not establish whole-chip timing, arbitrary firmware behavior, asynchronous
+pad tolerance or unbounded liveness.

@@ -1,0 +1,515 @@
+{
+  "level": "integrated V2 RTL with legacy I2C lane program",
+  "hz": 60000000,
+  "host_read_period": 4,
+  "holdout_source": "e2c1f646abc211619111ea5135800026139b9890:evals/far/filtered_holdout.py",
+  "conditions": "All 465 scripts. Every ninth script receives 8 positions per wire and width. Clean raw wires define isolated and edge subsets for both experiments. The four-sample filter is external testbench logic, absent from the DUT. No analog or post-route timing claim.",
+  "reference_model": {
+    "clocks_per_bit": 150,
+    "isolated": 2440,
+    "failed": 1538
+  },
+  "sources": {
+    "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+    "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+    "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+    "v2/noise.py": "813437176cd44f55bba2f13a2637ceb8ec9ecb0dc5f95496bc79fd08b9cd6c40",
+    "evals/far/spikes.py": "2fb0a8e1cf3c014f403f58b95f850f154e338b514af5e13fe9c57cb4941a48c2"
+  },
+  "suites": [
+    {
+      "clocks_per_bit": 22,
+      "seed": "i2c22",
+      "firmware_sha256": "e4b079d7126cf516b7a33937ab2e39ce743a5debcf2154b29eea1b7a41aa0939",
+      "clean_scripts": 465,
+      "spike_scripts": 52,
+      "draws_sha256": "9fd851acc774617f699e3892ccb859b9213e39d7b718729f3a2ae6a6bcc2eb0c",
+      "raw": {
+        "clean": {
+          "total": 465,
+          "passed": 465,
+          "failed": 0,
+          "violations": {},
+          "diagnostic_flags": 0,
+          "examples": []
+        },
+        "samples_required": 1,
+        "alone": {
+          "total": 2174,
+          "passed": 1189,
+          "failed": 985,
+          "violations": {
+            "host-extra": 36,
+            "i2c-ack": 243,
+            "i2c-byte": 211,
+            "i2c-owner": 5,
+            "i2c-read": 13,
+            "i2c-release": 27,
+            "i2c-start": 54,
+            "i2c-start-early": 345,
+            "i2c-start-late": 1,
+            "i2c-stop": 15,
+            "i2c-stop-early": 35
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "write-0 scl at 425 for 3",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-0 sda at 59 for 1",
+              "rule": "i2c-start-early"
+            },
+            {
+              "case": "write-0 sda at 384 for 1",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 353,
+              "failed": 8
+            },
+            "scl-2": {
+              "total": 347,
+              "failed": 32
+            },
+            "scl-3": {
+              "total": 317,
+              "failed": 26
+            },
+            "sda-1": {
+              "total": 402,
+              "failed": 313
+            },
+            "sda-2": {
+              "total": 378,
+              "failed": 309
+            },
+            "sda-3": {
+              "total": 377,
+              "failed": 297
+            }
+          }
+        },
+        "edge": {
+          "total": 322,
+          "passed": 299,
+          "failed": 23,
+          "violations": {
+            "i2c-ack": 10,
+            "i2c-byte": 3,
+            "i2c-release": 7,
+            "i2c-start": 2,
+            "i2c-start-early": 1
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "write-2-low-restart scl at 629 for 3",
+              "rule": "i2c-byte"
+            },
+            {
+              "case": "write-2-low-restart sda at 308 for 3",
+              "rule": "i2c-start"
+            },
+            {
+              "case": "write-5-low-restart sda at 361 for 3",
+              "rule": "i2c-start-early"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 63,
+              "failed": 1
+            },
+            "scl-2": {
+              "total": 69,
+              "failed": 3
+            },
+            "scl-3": {
+              "total": 99,
+              "failed": 11
+            },
+            "sda-1": {
+              "total": 14,
+              "failed": 0
+            },
+            "sda-2": {
+              "total": 38,
+              "failed": 0
+            },
+            "sda-3": {
+              "total": 39,
+              "failed": 8
+            }
+          }
+        }
+      },
+      "external_filter": {
+        "clean": {
+          "total": 465,
+          "passed": 0,
+          "failed": 465,
+          "violations": {
+            "i2c-ack": 465
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "write-0",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-1",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-2",
+              "rule": "i2c-ack"
+            }
+          ]
+        },
+        "samples_required": 4,
+        "alone": {
+          "total": 2174,
+          "passed": 0,
+          "failed": 2174,
+          "violations": {
+            "i2c-ack": 2174
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "write-0 scl at 355 for 1",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-0 scl at 369 for 1",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-0 scl at 471 for 1",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 353,
+              "failed": 353
+            },
+            "scl-2": {
+              "total": 347,
+              "failed": 347
+            },
+            "scl-3": {
+              "total": 317,
+              "failed": 317
+            },
+            "sda-1": {
+              "total": 402,
+              "failed": 402
+            },
+            "sda-2": {
+              "total": 378,
+              "failed": 378
+            },
+            "sda-3": {
+              "total": 377,
+              "failed": 377
+            }
+          }
+        },
+        "edge": {
+          "total": 322,
+          "passed": 0,
+          "failed": 322,
+          "violations": {
+            "i2c-ack": 322
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "write-0 scl at 379 for 1",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-0 scl at 434 for 2",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-0 sda at 402 for 3",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 63,
+              "failed": 63
+            },
+            "scl-2": {
+              "total": 69,
+              "failed": 69
+            },
+            "scl-3": {
+              "total": 99,
+              "failed": 99
+            },
+            "sda-1": {
+              "total": 14,
+              "failed": 14
+            },
+            "sda-2": {
+              "total": 38,
+              "failed": 38
+            },
+            "sda-3": {
+              "total": 39,
+              "failed": 39
+            }
+          }
+        }
+      }
+    },
+    {
+      "clocks_per_bit": 150,
+      "seed": "held-out 2026-12-18",
+      "firmware_sha256": "7c21c4c750abd76b9f56205bfe3f38015e4b753872bb7c5e9f7076d3824f4f0d",
+      "clean_scripts": 465,
+      "spike_scripts": 52,
+      "draws_sha256": "9ac8c30e6648f0747c47485e90d8421f7d768efbb3d016e8ded671e924b4891d",
+      "raw": {
+        "clean": {
+          "total": 465,
+          "passed": 465,
+          "failed": 0,
+          "violations": {},
+          "diagnostic_flags": 0,
+          "examples": []
+        },
+        "samples_required": 1,
+        "alone": {
+          "total": 2440,
+          "passed": 902,
+          "failed": 1538,
+          "violations": {
+            "host-extra": 58,
+            "i2c-ack": 623,
+            "i2c-byte": 49,
+            "i2c-byte-early": 1,
+            "i2c-owner": 563,
+            "i2c-read": 13,
+            "i2c-release": 55,
+            "i2c-start": 36,
+            "i2c-start-early": 116,
+            "i2c-stop": 3,
+            "i2c-stop-early": 21
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "write-0 scl at 1049 for 1",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-0 scl at 1809 for 1",
+              "rule": "i2c-owner"
+            },
+            {
+              "case": "write-0 scl at 1134 for 2",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 407,
+              "failed": 260
+            },
+            "scl-2": {
+              "total": 401,
+              "failed": 280
+            },
+            "scl-3": {
+              "total": 400,
+              "failed": 293
+            },
+            "sda-1": {
+              "total": 413,
+              "failed": 238
+            },
+            "sda-2": {
+              "total": 412,
+              "failed": 241
+            },
+            "sda-3": {
+              "total": 407,
+              "failed": 226
+            }
+          }
+        },
+        "edge": {
+          "total": 56,
+          "passed": 52,
+          "failed": 4,
+          "violations": {
+            "i2c-ack": 4
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "read-5-low-restart sda at 3029 for 3",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "read-17-low-restart sda at 3433 for 3",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "read-21-high-restart sda at 4515 for 3",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 9,
+              "failed": 0
+            },
+            "scl-2": {
+              "total": 15,
+              "failed": 0
+            },
+            "scl-3": {
+              "total": 16,
+              "failed": 1
+            },
+            "sda-1": {
+              "total": 3,
+              "failed": 0
+            },
+            "sda-2": {
+              "total": 4,
+              "failed": 0
+            },
+            "sda-3": {
+              "total": 9,
+              "failed": 3
+            }
+          }
+        }
+      },
+      "external_filter": {
+        "clean": {
+          "total": 465,
+          "passed": 465,
+          "failed": 0,
+          "violations": {},
+          "diagnostic_flags": 0,
+          "examples": []
+        },
+        "samples_required": 4,
+        "alone": {
+          "total": 2440,
+          "passed": 2432,
+          "failed": 8,
+          "violations": {
+            "i2c-ack": 4,
+            "i2c-byte": 3,
+            "i2c-start": 1
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "foreign-bit5-1 scl at 4988 for 3",
+              "rule": "i2c-byte"
+            },
+            {
+              "case": "write-17-low-restart scl at 1018 for 2",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "write-18-high-restart scl at 1388 for 2",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 407,
+              "failed": 1
+            },
+            "scl-2": {
+              "total": 401,
+              "failed": 4
+            },
+            "scl-3": {
+              "total": 400,
+              "failed": 3
+            },
+            "sda-1": {
+              "total": 413,
+              "failed": 0
+            },
+            "sda-2": {
+              "total": 412,
+              "failed": 0
+            },
+            "sda-3": {
+              "total": 407,
+              "failed": 0
+            }
+          }
+        },
+        "edge": {
+          "total": 56,
+          "passed": 52,
+          "failed": 4,
+          "violations": {
+            "i2c-ack": 4
+          },
+          "diagnostic_flags": 0,
+          "examples": [
+            {
+              "case": "read-5-low-restart sda at 3029 for 3",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "read-17-low-restart sda at 3433 for 3",
+              "rule": "i2c-ack"
+            },
+            {
+              "case": "read-21-high-restart sda at 4515 for 3",
+              "rule": "i2c-ack"
+            }
+          ],
+          "by_wire_width": {
+            "scl-1": {
+              "total": 9,
+              "failed": 0
+            },
+            "scl-2": {
+              "total": 15,
+              "failed": 0
+            },
+            "scl-3": {
+              "total": 16,
+              "failed": 1
+            },
+            "sda-1": {
+              "total": 3,
+              "failed": 0
+            },
+            "sda-2": {
+              "total": 4,
+              "failed": 0
+            },
+            "sda-3": {
+              "total": 9,
+              "failed": 3
+            }
+          }
+        }
+      }
+    }
+  ]
+}
