@@ -10,6 +10,8 @@ control matches the group count of the V1 entry.
 
 ## Routed result
 
+A [fresh build from the published tag](rebuild.md) reproduced both layouts on the same VM, including the forced-release failure.
+
 The first complete Extended G3 route failed electrical checks despite positive
 clock slack. The [placement-specific repair](eco/README.md) closed the
 electrical limits and output turn-on timing. The repaired layout passed

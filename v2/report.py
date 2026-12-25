@@ -69,9 +69,10 @@ def validate():
          and c["independent_frames"]==8 and c["variable_frames"]==512 and c["gates"]["frames"]==84,"new protocol coverage")
     protocol_checks(net)
     gate_checks(net)
-    from physical import collect, loads, release
+    from physical import collect, loads, release, rebuild
     from formal import integrated
     from experiments import registered
+    rebuild.validate(read("rebuild"))
     loads.validate(read("loads"))
     release.validate(read("release"))
     integrated.validate(read("integrated"))
@@ -267,6 +268,11 @@ def route_tables():
     a+=table(["Layout","Corner","Setup","Hold","Data before enable","Held release"],timing)
     e+=table(["Layout","Precheck","Gate frames","Routing errors","LVS errors","Antenna","Slew","Cap","Fanout"],checks)
     e+='<p>All 114,658 functional terminals match after treating the added buffers and delay cells as wires. The routed checkpoint has an unresolved release pulse. Pad, board and silicon measurements remain open.</p>'
+    rebuilt=read("rebuild")
+    e+='<h2>Clean build comparison</h2><p>New checkout on the same VM with the same PDK. The original electrical failure and the repaired layout both reproduced. All GDS, SPEF and SDF content matches after excluding date fields.</p>'
+    e+=table(["Source","Matching stages","Gate frames","Timed releases","Repeated pulses"],[
+        [rebuilt["commit"][:7],len(rebuilt["stages"]),rebuilt["gates"]["frames"],
+         rebuilt["release"]["summary"]["simulations"],rebuilt["release"]["summary"]["failed"]]])
     return a,e
 
 
@@ -310,7 +316,8 @@ def render():
         ["High reply on forced release","Failed","168 simulated dips in 1,008 timed releases on the routed design"],
         ["Integrated formal checks","Proved","Six clocked properties on each top level with arbitrary SRAM reads"],
         ["Registered reply trial","Open","Passes clocked proofs and mapped gate replay. Needs a new layout"],
-        ["Independent confirmation","Open","Repeat layout build and validate external pad and board timing"]])
+        ["Clean rebuild","Matched","Same VM and PDK. The independent run reproduced the forced-release pulses"],
+        ["External timing","Open","Validate the actual pad, external mux and board"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'
     e+=table(["Workload","V1","V1 optimized","V2 Extended"],[[j.title(),b["summary"][j]["worst_correct"],
         b["summary"][j+"_early"]["worst_correct"],b["v2"]["summary"][j]["worst_correct"]] for j in ("strobe","xor")])

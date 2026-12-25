@@ -4,7 +4,7 @@ A programmable protocol emulator for the Jane Street ASIC competition. A small e
 
 **Forced-release hazard found.** The routed checkpoint can briefly drive a high reply low on STOP, reset or disable in [extracted timing simulation](physical/release.md). Hold submission until the replacement is physically verified. The [registered candidate](experiments/registered.py) passes the clocked proofs, 568 mapped gate frames and 112 release checks. It still needs a layout and timing repairs.
 
-**Routed checkpoint at 48 MHz.** Extended with three groups passed all 209 required single-protocol cases. The [repaired layout](physical/eco/README.md) passed all ten Tiny Tapeout prechecks, LVS, antenna, power-grid checks and three-corner extracted timing. The smallest setup and hold margins are **+0.090 ns** and **+0.038 ns**. The final netlist passed 568 zero-delay frames. Independent layout reproduction, external board timing and silicon validation remain open.
+**Routed checkpoint at 48 MHz.** Extended with three groups passed all 209 required single-protocol cases. The [repaired layout](physical/eco/README.md) passed all ten Tiny Tapeout prechecks, LVS, antenna, power-grid checks and three-corner extracted timing. The smallest setup and hold margins are **+0.090 ns** and **+0.038 ns**. The final netlist passed 568 zero-delay frames. A [clean rebuild](physical/rebuild.md) reproduced the layout and its release hazard on the same VM. External board timing and silicon validation remain open.
 
 [Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
 

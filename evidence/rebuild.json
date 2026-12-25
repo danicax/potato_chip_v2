@@ -1,0 +1,192 @@
+{
+  "commit": "f7bc911e72bed46bbaba5fa4162b003b23f6f286",
+  "manifest": "989ab3caf5eadeff699cac33ea6991fa05fceb93e0ff54659e35a368f2daa838",
+  "checker": "b974e70eaf38f9fb44795d76158b37fb5bf5e2d457520a2bd843ae7d919c4f58",
+  "level": "clean source rebuild on same VM",
+  "silicon": false,
+  "stages": {
+    "21": "9cc70f5b9e2ddf08be85162117e27fed431f35a7b331912516c35d4e331a1bd4",
+    "22": "b3b2f2f1147595bdcf195f1e55badb89e81c3194dd7f1faaa86d48f9a76fd618",
+    "28": "79508e5a1696759ec405ca30f0a5ae4c845cbf13f7748d87f7718d0905c7ab73",
+    "29": "b531f93917052709cbe22c94fd931c3983b6a4b48fd6c4dcbc9ff01ecf00ac4f",
+    "33": "a2ad39637af652b3395514cf821fdbe5fcca6c3754d84c3bb20679fe7f43b8af",
+    "35": "a2ad39637af652b3395514cf821fdbe5fcca6c3754d84c3bb20679fe7f43b8af",
+    "36": "f57dd67ac55e8c8122a930198ac696eb0d5693cc1a149e18132ce82f80f47dac",
+    "38": "de546bc310044a738f866d9ca58f8f1def991c609b932889a99629df3dd267d2",
+    "40": "46b78b0e687badfb31ed6a942932b9257e01f599e2cb831b609df8eb229f8a72",
+    "42": "0b1520c9e07bd5f40c0a72fd02687a41602d0306a299b9495cf0505d385abe97",
+    "45": "96f9c9264897c6ca753ccee7f5e68f5545b6a0a7a9fddae2e12a426dbc97dd36",
+    "47": "9ae27027cd02595e28310e84bd95eb689d11a9b7268896953bb7b1c9f650e269"
+  },
+  "eco_odb": "64f3de264b667a9caafcb0e4f26eed7c1e45b717b291ce8142d61fe7e80dbe8d",
+  "original": {
+    "exact": {
+      "nl": "2aaf2b18340861e52a9742a7d379a2498acc82182c2204e5a696eee3ebbb6c47",
+      "lef": "5449a2c3b2d88e8a8e27a61dcb84f87baf7a95bb7dfbd69987cfc1fd53d8e55d",
+      "def": "211b741ab746fce3e3fd3a9e47e26622c937255d656959ccd2b6332cc15916e8",
+      "odb": "b3e8439b52f8f49e91c55329f99ae6b9d2e991b86fbd817df6e9bf2a8cb549d3"
+    },
+    "dated": {
+      "gds": {
+        "reference": "d72ab5af2e4714207da5dece5018175c2b3a2bc4086333da64042bc077d38f20",
+        "rebuild": "11f514662dc31d339ad1308c434b47f0880d93a3939e5099d8c015e9953f7bcd",
+        "common": "367b346a3538abd820e94635d7dcd289e69e5e7d5b2b26dedeb8f0d19a24a4dd"
+      },
+      "spef": {
+        "reference": "9f5954f03ec6af254d71b100fb5267770f0af72d4f761eb2eeb5e1ad58734f24",
+        "rebuild": "2c05500b3130883da0451015d9d2197bdc739cc26f26bf5ff30e84a995f11998",
+        "common": "b074962cd7241b1b56d7a6b9b412fda375425c90cf0975a988848d6227969bf3"
+      },
+      "nom_fast_1p32V_m40C": {
+        "reference": "5010fb17454d3e4658034072eb9645f95421e779502efa1d2fa42311417f103b",
+        "rebuild": "15f9d58905f07b16671fb2d96891894a8fadc1cfeea7ec5f6ccf1b825d98bf4e",
+        "common": "50abb89b1760351eaf626cda66794e527491e513094b656edd318ce41df3da5e"
+      },
+      "nom_slow_1p08V_125C": {
+        "reference": "ef761a33b562f9b481e3c1077fce6d63520ffc19e5846401bcffde1512b66e12",
+        "rebuild": "cce48eba0420a07fb6ca8c9d79d750596146a872be6bd94820a3a1c4fbb8a12b",
+        "common": "9f21d0d94b07d4f27844a956160ca438819dc909d339c98bdeba5e658732a242"
+      },
+      "nom_typ_1p20V_25C": {
+        "reference": "4a347a0ddf637e9dab40b6502d126fb949af25e789fc634028fd18f7de049b25",
+        "rebuild": "cd735be5cdae589894f1dd3042ffb2719d0491a22540373d6dbcb65441cba5ce",
+        "common": "814df708ae7bb01670c24d88a9504907835610aeb1a13b1ef58c3520917466e3"
+      }
+    },
+    "counts": {
+      "design__max_slew_violation__count": 10,
+      "design__max_cap_violation__count": 4,
+      "design__max_fanout_violation__count": 1,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__disconnected_pin__count": 0,
+      "route__drc_errors": 0,
+      "route__antenna_violation__count": 0,
+      "design__lvs_error__count": 0,
+      "magic__illegal_overlap__count": 0,
+      "design__lint_error__count": 0,
+      "design__instance_unmapped__count": 0,
+      "synthesis__check_error__count": 0
+    },
+    "corners": {
+      "nom_fast_1p32V_m40C": {
+        "setup_ns": 9.861123752234185,
+        "hold_ns": 0.01663125240155125
+      },
+      "nom_slow_1p08V_125C": {
+        "setup_ns": 0.09259793194310462,
+        "hold_ns": 0.4783549247662897
+      },
+      "nom_typ_1p20V_25C": {
+        "setup_ns": 7.9359889794818566,
+        "hold_ns": 0.2045434990389354
+      }
+    },
+    "prechecks": 10
+  },
+  "repaired": {
+    "exact": {
+      "nl": "c9f83da4b5da9fc9adfb686984c2be45557ec084337aa8ac101275d18f17a360",
+      "lef": "5449a2c3b2d88e8a8e27a61dcb84f87baf7a95bb7dfbd69987cfc1fd53d8e55d",
+      "def": "cf5f58da7851247bc18ef3f6b4eac622b118e4ff60c291c64140816b0230e79f",
+      "odb": "9ad8c23b5db44a928f3f120f1c209b715640bdf8985dce2e7da5347b7350e227"
+    },
+    "dated": {
+      "gds": {
+        "reference": "d8b7faa0db6fc8eb3303ea22c4449455cdbea1fca6aa58492510bcf5c0a50720",
+        "rebuild": "e95b80f95be780092553ce3fbfaa78b8dc627d24082ccd991a90d59458ba1cd7",
+        "common": "bd09e949edf864f4bec8bb6736e906cd870869a3321d34622670c9733e534625"
+      },
+      "spef": {
+        "reference": "4de5236a5c9a7df77f74ad64aa47c1d0f1efd657ef3b96df0fc5a035c68864cb",
+        "rebuild": "3a781e19e6010dfdbe3e2b5be9f24c5e5aaac88be17d7eb1c5c4901d2f60a042",
+        "common": "6269350f392494f9de8f53f406211ba2d75ec470a94771555a1e6d085eeace2b"
+      },
+      "nom_fast_1p32V_m40C": {
+        "reference": "4c62cf0ac30b18b13b5185684e8798115ab7c203463bac7a29f1efeba5d549d3",
+        "rebuild": "aa2946e0ef847a75ec6047ceec4320c554a9b294a8fe285301c7000f1a5f358a",
+        "common": "41883dd28227940b5accce0caf3a03932caf28284975ccc7c95528c88ddaa164"
+      },
+      "nom_slow_1p08V_125C": {
+        "reference": "47a8da4ccb1e605ee13c6f4c7de0d58fdf4532701799aa93d80fc51de36561f2",
+        "rebuild": "2aebb5652974c9a0f8762a68fd7866a914757545a0ed911ecf4394703b81e023",
+        "common": "a4fcbd5567e2d4e73c382240b124713488bb8cd5168936c16ab9e45f35520208"
+      },
+      "nom_typ_1p20V_25C": {
+        "reference": "e58bf6c70e5b8b54dd3cb19ded6171d1013986d62e604642e6afa8c23bcae359",
+        "rebuild": "eab89abf1cac436b1b9d3965b8fff228b386b14b548393c2fe292c48d7fdae73",
+        "common": "011f1e54649eb633c04588c64c9c61fc3bf46848482bb583fa9e90149dd4d987"
+      }
+    },
+    "counts": {
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "timing__setup_vio__count": 0,
+      "timing__hold_vio__count": 0,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__disconnected_pin__count": 0,
+      "route__drc_errors": 0,
+      "route__antenna_violation__count": 0,
+      "design__lvs_error__count": 0,
+      "magic__illegal_overlap__count": 0,
+      "design__lint_error__count": 0,
+      "design__instance_unmapped__count": 0,
+      "synthesis__check_error__count": 0
+    },
+    "corners": {
+      "nom_fast_1p32V_m40C": {
+        "setup_ns": 9.859164430584913,
+        "hold_ns": 0.03825462277451625
+      },
+      "nom_slow_1p08V_125C": {
+        "setup_ns": 0.0903366296225941,
+        "hold_ns": 0.4783551468109009
+      },
+      "nom_typ_1p20V_25C": {
+        "setup_ns": 7.935117676427489,
+        "hold_ns": 0.2045434990389354
+      }
+    },
+    "prechecks": 10
+  },
+  "pin_reference": "08aef6a29cb6e2dce89f2d18235291dcca6a93d1b960861fb06d2ab66ece3a3e",
+  "gates": {
+    "netlist_sha256": "c9f83da4b5da9fc9adfb686984c2be45557ec084337aa8ac101275d18f17a360",
+    "clocks": 133693,
+    "frames": 568,
+    "level": "zero-delay final gate replay, behavioral SRAM",
+    "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+  },
+  "release": {
+    "summary": {
+      "cases": 112,
+      "simulations": 1008,
+      "failed": 168,
+      "affected_pins": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "affected_modes": [
+        "disable",
+        "reset",
+        "stop"
+      ],
+      "peak_width_ps": 965
+    },
+    "traces": [
+      "1809d98842fe40ef789a5e0a507e0fea9c598c9af68c34af52114c98eb1ad9f1",
+      "55de87c877620046acb2732059d0a8791d3c08a90dd5678c9f38c07e5e8cfdd1",
+      "b1d865472175227b10ed79bf42714cac1aa1e396850044289568c85e1a00b0bb",
+      "16c6485211193d6f187c9955be0eac3aa8028e8db9734a7cde4912df3df22996",
+      "99215bc24b25b24f119467275bbee2a6673e4abae9da045930169afc5de0cc13",
+      "c1bc29635ae50a132e6e3edc2fea6e46029800eef6619794ad5c63ec22a9dcb4",
+      "5a7eeca2f469196257845f3e1cdfa6eb7c071c629061afdee4a199a89fb053be",
+      "6788f54c58c34377ff208b9c680affc75ef672d12553c24d17070f59221d4320",
+      "4f98e93109411ba250b513b59a84a816a718d7ebf93ed8299261005df50d6539"
+    ]
+  }
+}
