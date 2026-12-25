@@ -22,6 +22,12 @@ class TestReport(TestCase):
         self.assertEqual(tabs,[("d","designs"),("e","evals")])
         self.assertNotIn("{{",html)
         self.assertIn("2,440",html)
+        designs, evals = html.split('<article role="tabpanel" id="evals"')
+        self.assertIn("Registered G3 · 48 MHz layout", designs)
+        self.assertIn("50 disconnected before repair · 0 after", evals)
+        self.assertIn("18,144 simulations", evals)
+        self.assertIn("18,648 exact matches", evals)
+        self.assertIn("Registered G3 rebuild", evals)
 
     def test_return_and_bit_budget(self):
         self.assertEqual(timing(example("xor"),8)["following_setup"],1)

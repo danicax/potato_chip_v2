@@ -1,6 +1,8 @@
 # Physical experiments at 48 MHz
 
-**Release warning.** The [timed release test](release.md) found a short low pulse on some high replies during forced release. The static results below remain conditional on data stability.
+**Latest layout.** The [registered G3 route](oe_eco/README.md) has separate data and enable registers. It passed the timed START and release tests. Use its reproduction steps for the current candidate.
+
+**Earlier Extended layout.** The [timed release test](release.md) found a short low pulse on some high replies during forced release. The static results below for that layout remain conditional on data stability.
 
 The independent variable is the complete production design, including the image and
 record interface, one real SRAM macro per group, queues and the seven protocol pins.

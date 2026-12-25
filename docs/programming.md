@@ -69,7 +69,7 @@ Bits 3–6 stay asserted until the engine stops. A normal ready state is 03. The
 
 ## Image format
 
-Section 20 selects initial levels, enables and lane counts. **Leave the reply pin disabled in this section.** For a checked image the enable mask is byte 4, counting from zero. The builder starts with all enables cleared. A conflicting bit can briefly drive the pin at START on the routed layout even with select inactive. The timing tool checks the image header, encoded framing, enable mask, group-zero schedule, response budget and watchdog. The loader itself accepts raw images that bypass the tool.
+Section 20 selects initial levels, enables and lane counts. **Leave the reply pin disabled in this section.** For a checked image the enable mask is byte 4, counting from zero. The builder starts with all enables cleared. A conflicting bit could briefly drive the pin at START on the earlier Extended layout even with select inactive. The [registered G3 layout](../physical/oe_eco/README.md) passed the timed regression with that conflict deliberately present. The timing tool checks the image header, encoded framing, enable mask, group-zero schedule, response budget and watchdog. The loader itself accepts raw images that bypass the tool.
 
 Section 30 is optional and contains address zero, count four and these four little-endian words. Duplicate profiles, bad pin maps, missing table preload and malformed settings inhibit start.
 

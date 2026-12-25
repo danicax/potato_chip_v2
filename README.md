@@ -2,11 +2,11 @@
 
 A programmable protocol emulator for the Jane Street ASIC competition. A small event engine handles the response that must reach the wire immediately. A programmable processor handles the rest. Both are loaded through the production host port.
 
-**Hold submission for two pin hazards.** In the routed timing model, a conflicting firmware preload can [briefly enable the reply pin at START](docs/io-regression.md). STOP, reset and disable can also [pull a high reply low](physical/release.md) before the output turns off. The image timing tool rejects conflicting preloads and a separate unsafe filtered clock rate. Raw images can bypass these checks.
+**Current candidate · registered G3 at 48 MHz.** The [new layout](physical/oe_eco/README.md) keeps data and enables in separate registers. It preserves the three-clock fast response and all 209 required single-protocol RTL passes. The final layout has **+0.306 ns setup**, **+0.036 ns hold** and **+0.586 ns data before enable** at worst across three extracted corners. The [verification record](evidence/oe-route.json) covers the physical checks and the exact gate netlist.
 
-**Next layout candidate.** The [registered data and enable design](experiments/registered_oe.py) preserves all 209 required application passes and the three-clock fast response. Seven clocked properties passed induction. The selected buffered map passed 568 gate frames and 224 sampled handoffs. Its −0.632 ns hold slack needs repair, and neither hazard has been retested with new routed delays. See the [regressions and layout selection](docs/io-regression.md).
+**The two pin regressions passed.** The earlier layout could [drive briefly at START](docs/io-regression.md) or [pull a high reply low during release](physical/release.md). Neither pulse recurred in 1,008 timed cases per test on the new layout. The broader output-path test passed 18,144 simulations. The full gate netlist also passed 568 protocol frames and a separate firmware replay. The image builder still rejects conflicting preloads and unsupported timing.
 
-**Routed checkpoint at 48 MHz.** Extended with three groups passed all 209 required single-protocol cases. The [repaired layout](physical/eco/README.md) passed all ten Tiny Tapeout prechecks, LVS, antenna, power-grid checks and three-corner extracted timing. The smallest setup and hold margins are **+0.090 ns** and **+0.038 ns**. The final netlist passed 568 zero-delay frames. A [clean rebuild](physical/rebuild.md) reproduced the layout and its release hazard on the same VM. External board timing and silicon validation remain open.
+**Remaining limits.** This is a digital block result. Independent reproduction of this layout and validation of the external mux, pads, board and silicon are still open. The [older Extended route](physical/eco/README.md) and its [clean rebuild](physical/rebuild.md) remain negative controls. Use `make oe-bundle` for the registered project. The older `make bundle` target generates the original Extended design.
 
 [Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
 
@@ -25,7 +25,7 @@ On either V2 design, [fixed-clock SPI and two-wire request/acknowledge](docs/fir
 
 Worst observed clocks from the final external command sample to the first driven reply, with four scheduled lanes in the responding group. These are digital pin tests. Ordinary bits are eight clocks apart. A four-clock first capture leaves one setup clock on the three-clock path. The mixed program uses a real SRAM read on a subset of commands.
 
-The routed candidate is **Extended with three groups**. Extended is the only variant here with arbitrary input pin assignments, 1–16 command bits, 1–8 response bits, selectable edges, bit order, open drain and filtering. A separate 13-bit protocol written after the hardware freeze exercised those features. One, two and three groups currently preserve 124, 159 and 209 of the 209 required application passes. Concurrent protocols are optional.
+The routed candidate uses **Extended with three groups and registered I/O**. Extended is the only variant here with arbitrary input pin assignments, 1–16 command bits, 1–8 response bits, selectable edges, bit order, open drain and filtering. A separate 13-bit protocol written after the hardware freeze exercised those features. One, two and three groups currently preserve 124, 159 and 209 of the 209 required application passes. Concurrent protocols are optional.
 
 ## Repeat the architecture comparison
 
@@ -35,9 +35,9 @@ A [separate experiment](experiments/README.md) addresses two failures that first
 
 The [48 MHz sensor experiment](experiments/README.md#input-filtering-on-a-real-48-mhz-sensor) combines generic input filtering with a delayed firmware check for START. All 2,880 receiver glitches lasting one to three clocks passed across two draws. Four-clock pulses still disrupt some transactions. This option is separate from the layout candidate.
 
-## Physical decision
+## Why the earlier layout was replaced
 
-The first route met the clock but failed ten slew, four capacitance and one fanout limit. The repair added seven buffers and 36 delay cells. The worst data-before-enable bound improved from −2.255 ns to +0.349 ns at the digital boundary. The one-clock release assumption fails in some forced-release simulations. [The paired reports](evidence/route.json) tie each measurement to the exact RTL, netlist, GDS and checks. The repair script requires the recorded placement. A fresh route must be checked independently.
+The first Extended route met the clock but failed ten slew, four capacitance and one fanout limit. The repair added seven buffers and 36 delay cells. The worst data-before-enable bound improved from −2.255 ns to +0.349 ns at the digital boundary. The one-clock release assumption fails in some forced-release simulations. [The paired reports](evidence/route.json) tie each measurement to the exact RTL, netlist, GDS and checks. The repair script requires the recorded placement. A fresh route must be checked independently.
 
 ## Reproduce
 
@@ -62,7 +62,7 @@ make gate-matrix # after make map events sensor-map, replay 568 frames on each n
 
 Open [the local dashboard](docs/report.html) in a browser. Its two tabs work without a server. GitHub displays the HTML source in the repository viewer.
 
-For the full mapped cycle, supply the IHP cell models and library described in [physical](physical/README.md) and run `make cycle`. The gate replay also needs `.tools/sg13cmos5l_stdcell.v` and `.tools/sg13cmos5l_udp.v`. Rebuilding the physical trial requires the prepared IHP Linux environment. Run `make bundle` into a fresh output directory.
+For the full mapped cycle, supply the IHP cell models and library described in [physical](physical/README.md) and run `make cycle`. The gate replay also needs `.tools/sg13cmos5l_stdcell.v` and `.tools/sg13cmos5l_udp.v`. Rebuilding the physical trial requires the prepared IHP Linux environment. For the registered layout, run `make oe-bundle` into a fresh output directory and follow the [route and replay procedure](physical/oe_eco/README.md#reproduce-the-checks).
 
 ## Repository boundary
 

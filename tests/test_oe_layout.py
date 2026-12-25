@@ -14,7 +14,8 @@ class RouteChecks(TestCase):
     def test_registered_bundle_contains_the_qualified_rtl(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "package"
-            oe_bundle.bundle(root)
+            from physical.oe_review import MANIFEST
+            self.assertEqual(oe_bundle.bundle(root), MANIFEST)
             meta = oe.read(root / "variant.json")
             self.assertEqual(meta["name"], oe.NAME)
             self.assertEqual(meta["rtl_sha256"], sha256(oe.design().encode()).hexdigest())

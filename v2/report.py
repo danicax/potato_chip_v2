@@ -73,7 +73,8 @@ def validate():
     from formal import integrated
     from experiments import registered
     from experiments import registered_oe, oe_apps
-    from physical import startup, oe_preflight
+    from physical import startup, oe_preflight, oe_review
+    oe_review.validate(read("oe-route"))
     oe_preflight.validate(read("oe-preflight"))
     from v2 import profile_eval
     profile_eval.validate(read("fast-profiles"))
@@ -226,6 +227,59 @@ def gate_checks(net):
              and r["frames"]==568 and r["clocks"]==133693,"wrong gate matrix data for "+name)
 
 
+def registered_layout():
+    data = read("oe-route")
+    route, window, wave = data["route"], data["windows"], data["waveforms"]
+    timing = []
+    for key, spec in window["corners"].items():
+        label = key.split("_")[0].title()
+        prior = data["control"]["before"][key]
+        corner = route["corners"]["nom_"+key]
+        gap = min(p["turn_on_ns"] for p in spec["pins"])
+        held = min(p["release_if_held_one_cycle_ns"] for p in spec["pins"])
+        timing.append([label, f'{corner["setup_ns"]:+.4f}', f'{corner["hold_ns"]:+.4f}',
+                       f'{prior["turn_on_ns"]:+.4f}', f'{gap:+.4f}', f'{held:+.4f}'])
+    a = '<h2>Registered G3 · 48 MHz layout</h2><p>Three SRAMs in an 8 × 4 tile block. Fourteen registers drive seven data pins and seven enables. Only buffers and delays follow those registers. Timing below includes the routed clock tree and extracted wiring at a 6 fF load.</p>'
+    a += table(["Corner", "Setup ns", "Hold ns", "Data first before repair (ns)",
+                "Data first after repair (ns)", "Held release (ns)"], timing)
+    a += '<p>Positive data-first margin means data settles before the pin drives. Release relies on retaining the data for one clock. External pad, multiplexer and board delays remain outside these margins.</p>'
+    n = data["connectivity"]["terminals"]
+    signals = data["chain"]["delta"]
+    power = data["chain"]["power"]
+    hold_paths = data["path_reports"]["nom_fast_1p32V_m40C"]["hold"]
+    fw = data["firmware"]
+    count = len(wave["rows"])
+    coverage = wave["coverage"]["counts"]
+    trials = count * wave["coverage"]["transitions"]
+    e = '<h2>Registered G3 · final layout checks</h2><p>The two earlier failures are retained as controls below. On the new layout, each simulated transition must also occur at the time calculated from individual cell and wire delays.</p>'
+    e += table(["Check", "Coverage", "Result"], [
+        ["Layout", "Routing, antenna, supply connectivity and LVS", f'{route["prechecks"]} / 10 Tiny Tapeout prechecks passed'],
+        ["Timing paths", "1,000 setup and 1,000 hold paths at each corner", "All six worst slacks match the raw reports"],
+        ["Fast-corner hold", f'{hold_paths["paths"]:,} reported paths',
+         f'{hold_paths["below_50ps"]} below 50 ps · {hold_paths["below_100ps"]} below 100 ps'],
+        ["Antenna repair", f'{len(signals["diodes"])} diodes on {signals["protected_nets"]} nets', "Zero reported violations"],
+        ["Diode supplies", f'{power["diodes"]} diodes · {power["connected"]} supply terminals',
+         f'{power["missing_before"]} disconnected before repair · {data["metrics"]["design__disconnected_pin__count"]} after'],
+        ["Functional wiring", f'{n:,} terminals after diode insertion', "Preserved after timing and reset changes"],
+        ["First reset edge", "Nine fresh four-state starts", "9 ambiguous before · 0 after"],
+        ["Reset and disable proof", f'{data["proof"]["free_inputs"]:,} free binary inputs', "Two reset guards proved equivalent"],
+        ["Final gate netlist", f'{data["gates"]["clocks"]:,} clocks', f'{data["gates"]["frames"]} protocol frames passed'],
+        ["Firmware at gates", f'{fw["clocks"]:,} clocks', f'{fw["packets"]} SPI packets · {fw["requests"]} handshakes'],
+        ["Timed output paths", "3 corners × 3 delay columns", f'{trials:,} simulations · no unexpected pulses'],
+        ["START / forced release", "Subset of timed simulations",
+         f'{coverage["startup"]*count:,} / {coverage["release"]*count:,} clean'],
+        ["Delay cross-check", "Simulated events compared with path sums",
+         f'{sum(r["events"] for r in wave["rows"]):,} exact matches'],
+        ["Turn-on with changing data", "Smallest observed lead",
+         f'{min(r["minimum_gap_ps"] for r in wave["rows"])} ps']])
+    e += '<p>Full gate replays use behavioral SRAM and zero delay. Timed replay covers the clock tree and register-to-pin paths. An independent rebuild of this layout and measurements on silicon remain open.</p>'
+    e += '<h2>Registered G3 · output load sweep</h2><p>Each load pair must pass at every corner. The skew column shows how much extra relative delay the digital model tolerated. The last two loads are stress tests.</p>'
+    e += table(["Data fF", "Enable fF", "Data first (ps)", "Electrical violations", "Passing skew tests (ps)"],
+               [[p["data_ff"], p["enable_ff"], f'{1000*p["turn_on_ns"]:+.1f}', p["violations"],
+                 ", ".join(map(str, p["passing_skew_ps"])) or "None"] for p in data["loads"]["summary"]])
+    return a, e
+
+
 def io_tables():
     data=read("registered-oe")
     s=read("startup")["summary"]
@@ -234,7 +288,7 @@ def io_tables():
     best=sweep["selected"]
     names={"registered-oe-g3":"Unbuffered", "oe-0":"Mask buffers only",
            "oe-1":"1 delay / pin", "oe-2":"2 delays / pin", "oe-3":"3 delays / pin"}
-    a='<h2>Registered data and enables</h2><p>Each pin has separate data and enable flip-flops. The smallest measured design above the 350 ps turn-on target uses two delays per enable and 24 buffers on the SRAM write masks. Negative hold slack still needs physical repair.</p>'
+    a='<h2>Registered data and enables</h2><p>Each pin has separate data and enable flip-flops. The smallest pre-layout option above the 350 ps target used two delays per enable. The routed design uses three to five, selected from extracted wire delays.</p>'
     a+=table(["Mapped design","Logic µm²","Setup ns","Hold ns","Electrical violations","Data first (ps)","Layout trial"],[
         [label,f'{data["area"]["logic_um2"]+rows[k]["cost_um2"]:,.0f}',f'{rows[k]["setup_ns"]:+.3f}',
          f'{rows[k]["hold_ns"]:+.3f}',rows[k]["violations"],f'{rows[k]["turn_on_ns"]*1000:+.1f}',
@@ -247,7 +301,7 @@ def io_tables():
     b=suite["boundaries"]
     cuts=sum(r["cuts"] for r in suite["reloads"])
     active=sum(r["interrupts"] for r in suite["interrupts"])
-    e='<h2>START and recovery regressions</h2><p>On the routed design, preloading the reply pin as a firmware output can briefly enable that pin at START. No pulse appeared with the conflicting enable cleared. Delay simulation covers the original layout only.</p>'
+    e='<h2>START and recovery regressions</h2><p>On the earlier Extended layout, preloading the reply pin as a firmware output can briefly enable that pin at START. No pulse appeared with the conflicting enable cleared. The registered layout was tested with the same conflicting preloads.</p>'
     e+=table(["Routed test","Observed","Affected pins","Peak width"],[
         ["Unexpected output enable",f'{s["pulses"]} pulses in {s["replays"]:,} trials',
          ", ".join(map(str,s["pins"])),f'{s["peak_ps"]:,} ps']])
@@ -293,26 +347,26 @@ def release_tables():
     reg=read("registered")
     times=reg["timing"]["rows"]["registered-g3"]["corners"]
     base=next(r for r in read("physical")["rows"] if r["architecture"]=="extended" and r["groups"]==3)
-    a='<h2>Registered reply candidate</h2><p>The routed design switches between firmware and the reply engine at the data pin. The candidate selects the next value before the register. All seven mapped data pins have one flip-flop each and no output mux.</p>'
+    a='<h2>Data-only experiment · pre-layout</h2><p>The earlier Extended design switches between firmware and the reply engine at the data pin. In this experiment the next value was selected before the data register. All seven mapped data pins have one flip-flop each and no output mux.</p>'
     a+=table(["Build","Logic µm²","Flip-flops","Gate frames","Release assessment"],[
         ["Routed RTL · mapped area",f'{base["logic_um2"]:,.0f}',f'{base["flops"]:,}',read("route")["repaired"]["gates"]["frames"],"Pulse in timing replay"],
         ["Registered · pre-layout",f'{reg["area"]["logic_um2"]:,.0f}',f'{reg["area"]["flops"]:,}',
-         reg["gates"]["frames"],"Clocked proof passed · layout open"]])
+         reg["gates"]["frames"],"Clocked proof passed · superseded"]])
     a+=table(["Registered corner","Setup ns","Hold ns","Slew violations","Data before enable ns"],[
         [c.split("_")[0].title(),f'{m["setup_ns"]:+.3f}',f'{m["hold_ns"]:+.3f}',m["electrical_violations"],
          f'{min(p["turn_on_ns"] for p in reg["windows"]["corners"][c]["pins"]):+.4f}'] for c,m in times.items()])
-    a+='<p>Pre-layout timing uses an ideal clock. The candidate needs hold and SRAM write-mask repairs before physical acceptance.</p>'
-    e='<h2>Between-clock release test</h2><p>All 112 transitions passed at clock edges. The extracted output paths tell a different story between edges. This is a digital delay simulation with no external pad model.</p>'
+    a+='<p>Pre-layout timing uses an ideal clock. This data-only experiment had hold and SRAM write-mask violations. The registered G3 layout above also registers the enables.</p>'
+    e='<h2>Earlier Extended layout · release failure</h2><p>All 112 transitions passed at clock edges. The extracted output paths tell a different story between edges. This is a digital delay simulation with no external pad model.</p>'
     e+=table(["Affected pins","Conditions","Pulses / timed cases","Longest dip"],[
         [", ".join(map(str,summary["affected_pins"])),"High reply during STOP, reset or disable",
          f'{summary["failed"]} / {summary["simulations"]:,}',f'{summary["peak_width_ps"]} ps']])
-    e+='<p>Normal deselection and low-bit releases showed no pulses in this sweep. The registered trial passed all 112 sampled releases. It has no routed delay file yet.</p>'
+    e+='<p>Normal deselection and low-bit releases showed no pulses in this sweep. The registered trial passed all 112 sampled releases. This data-only trial was superseded by the registered G3 layout.</p>'
     e+='<h2>Clocked proofs by induction</h2><p>One initial reset, one clock and arbitrary SRAM reads. The integrated checks cover the loader, pin control, data and enable behavior on clock edges.</p>'
     e+=table(["Scope","Assertions","Result","Deliberate fault"],[
-        ["Routed RTL · complete top",6,"Proved","Stuck enable detected"],
-        ["Registered RTL · complete top",6,"Proved","Stuck enable detected"],
+        ["Earlier Extended RTL · complete top",6,"Proved","Stuck enable detected"],
+        ["Data-only RTL · complete top",6,"Proved","Stuck enable detected"],
         ["Registered engine and port bank · fixed profile",4,"Proved","Bad clear and inverted reply detected"]])
-    e+='<h2>Port load and relative skew</h2><p>Each row uses three extracted corners. Positive headroom measures how much later the data may arrive relative to output enable. This excludes pads, board wiring and any release pulse. The two highest loads are stress controls.</p>'
+    e+='<h2>Earlier Extended layout · load and skew</h2><p>Each row uses three extracted corners. Positive headroom measures how much later the data may arrive relative to output enable. This excludes pads, board wiring and any release pulse. The two highest loads are stress controls.</p>'
     e+=table(["Data fF","Enable fF","Worst corner","Pin","Turn-on ps","Passing skew tests (ps)"],[
         [r["data_ff"],r["enable_ff"],r["corner"].split("_")[0].title(),r["pin"],
          f'{1000*r["turn_on_ns"]:+.1f}',", ".join(map(str,r["passing_skew_ps"])) or "None"]
@@ -322,8 +376,8 @@ def release_tables():
 
 def route_tables():
     r=read("route")
-    a='<h2>Routed Extended · 48 MHz</h2><p>Same 8 × 4 footprint and firmware. The repair adds seven buffers and 36 delay cells. Timing includes the extracted wiring. Margins below are in ns.</p>'
-    e='<h2>Layout checks</h2><p>Independent KLayout precheck and extracted electrical checks are separate requirements. Pin ordering is measured at the digital boundary. Release assumes data holds for one clock.</p>'
+    a='<h2>Earlier Extended layout · 48 MHz</h2><p>Same 8 × 4 footprint and firmware. The repair adds seven buffers and 36 delay cells. Timing includes the extracted wiring. Margins below are in ns.</p>'
+    e='<h2>Earlier Extended layout · checks</h2><p>Independent KLayout precheck and extracted electrical checks are separate requirements. Pin ordering is measured at the digital boundary. Release assumes data holds for one clock.</p>'
     timing,checks=[],[]
     for key,label in (("original","First route"),("repaired","Repaired")):
         data=r[key]
@@ -337,9 +391,9 @@ def route_tables():
             *[counts["design__max_"+x+"_violation__count"] for x in ("slew","cap","fanout")]])
     a+=table(["Layout","Corner","Setup","Hold","Data before enable","Held release"],timing)
     e+=table(["Layout","Precheck","Gate frames","Routing errors","LVS errors","Antenna","Slew","Cap","Fanout"],checks)
-    e+='<p>All 114,658 functional terminals match after treating the added buffers and delay cells as wires. The routed checkpoint has an unresolved release pulse. Pad, board and silicon measurements remain open.</p>'
+    e+='<p>All 114,658 functional terminals match after treating the added buffers and delay cells as wires. The earlier Extended layout still exhibits the release pulse. Pad, board and silicon measurements remain open.</p>'
     rebuilt=read("rebuild")
-    e+='<h2>Clean build comparison</h2><p>New checkout on the same VM with the same PDK. The original electrical failure and the repaired layout both reproduced. All GDS, SPEF and SDF content matches after excluding date fields.</p>'
+    e+='<h2>Earlier Extended layout · clean rebuild</h2><p>New checkout on the same VM with the same PDK. The original electrical failure and the repaired layout both reproduced. All GDS, SPEF and SDF content matches after excluding date fields.</p>'
     e+=table(["Source","Matching stages","Gate frames","Timed releases","Repeated pulses"],[
         [rebuilt["commit"][:7],len(rebuilt["stages"]),rebuilt["gates"]["frames"],
          rebuilt["release"]["summary"]["simulations"],rebuilt["release"]["summary"]["failed"]]])
@@ -382,13 +436,13 @@ def render():
         ["Unfamiliar 13-bit frame","Passed","8 independent vectors, unchanged hardware"],
         ["Variable-length frames","Passed","512 transactions over 128 length pairs"],
         ["Mapped gate replay","Passed","568 frames × 3 netlists, common modes at zero delay"],
-        ["Repaired layout · static checks","Passed","Three extracted corners, electrical limits, LVS, precheck and gate replay"],
-        ["Conflicting pin preload","Failed","START can briefly enable the reply pin on the routed design"],
-        ["Registered data and enable","Pre-layout","568 frames, 224 handoffs and seven proofs passed. Hold remains open"],
-        ["High reply on forced release","Failed","168 simulated dips in 1,008 timed releases on the routed design"],
+        ["Registered G3 layout","Passed","Three extracted corners, electrical limits, LVS, precheck and gate replay"],
+        ["Conflicting pin preload","Passed","START hazard reproduced on earlier layout only"],
+        ["Registered data and enable","Passed","Seven integrated properties proved. Hold positive at all three corners"],
+        ["High reply on forced release","Passed","Zero dips on registered G3. Earlier layout had 168 in 1,008 cases"],
         ["Integrated formal checks","Proved","Six clocked properties on each top level with arbitrary SRAM reads"],
-        ["Registered reply trial","Open","Passes clocked proofs and mapped gate replay. Needs a new layout"],
-        ["Clean rebuild","Matched","Same VM and PDK. The independent run reproduced the forced-release pulses"],
+        ["Registered G3 rebuild","Open","Repeat physical verification from a fresh checkout"],
+        ["Earlier layout rebuild","Matched","Same VM and PDK. The independent run reproduced the forced-release pulses"],
         ["External timing","Open","Validate the actual pad, external mux and board"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'
     e+=table(["Workload","V1","V1 optimized","V2 Extended"],[[j.title(),b["summary"][j]["worst_correct"],
@@ -406,11 +460,12 @@ def render():
     route_arch,route_tests=route_tables()
     reply_arch,reply_tests=release_tables()
     io_arch,io_tests=io_tables()
-    a+=io_arch+route_arch+reply_arch+arch+filter_arch
-    e+=io_tests+reply_tests+route_tests+filter_tests+tests
+    fresh, checks = registered_layout()
+    a+=fresh+io_arch+route_arch+reply_arch+arch+filter_arch
+    e=checks+'<h2>Application and architecture checks</h2>'+e+io_tests+reply_tests+route_tests+filter_tests+tests
     links=" · ".join(f'<a href="../evidence/{p.name}">{escape(p.stem)}</a>' for p in sorted(EVIDENCE.glob("*.json")))
     return (ROOT/"docs/template.html").read_text().replace("{{designs}}",a).replace("{{evals}}",e).replace(
-        "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",net["rtl_sha256"][:12])
+        "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",read("oe-route")["route"]["variant"]["rtl_sha256"][:12])
 
 
 if __name__=="__main__":

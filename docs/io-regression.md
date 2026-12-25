@@ -1,6 +1,6 @@
-# Pin failures and the next V2 layout
+# Pin failures and the registered G3 layout
 
-**Keep the current layout on hold.** Its extracted digital timing model shows two ways a pin can briefly drive the wrong value. The new design has clocked, mapped and application evidence. A physical fix still requires a new route, timing repair and delay replay on that route.
+**Registered G3 passed the two routed regressions.** The earlier layout produced 152 unexpected enables at START and 168 data dips on release. The [new route](../physical/oe_eco/README.md) had zero of either in 1,008 timed trials per test. The sampled and static margins are measured at the digital block ports. Board timing remains open.
 
 ## Bugs to keep covered
 
@@ -92,4 +92,4 @@ Copy the new `timing` and `sweep` directories from `build/registered-oe/` into a
 )
 ```
 
-Copy each `timing.json` and `windows*/windows.json` back to its corresponding host directory. Run `make io-gates io-collect` to check the selection and produce `build/registered-oe/registered-oe.json`. The startup and release scripts use the prior layout's register names and cone structure. Adapt them to the new layout before using its delays for a release decision.
+Copy each `timing.json` and `windows*/windows.json` back to its corresponding host directory. Run `make io-gates io-collect` to check the selection and produce `build/registered-oe/registered-oe.json`. The startup and release scripts use the prior layout's register names and cone structure. Use the [registered route procedure](../physical/oe_eco/README.md) to check the new design with its own launch registers and delays.
