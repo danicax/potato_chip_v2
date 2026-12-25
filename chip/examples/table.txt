@@ -1,0 +1,11 @@
+; Data loaded with the program: four lanes, each reading its own word. Lane j starts with j in register B.
+pins q
+run 60
+expect byte 10
+expect byte 20
+expect byte 30
+expect byte 40
+group 4
+data 16 10 20 30 40
+        ld A B 16
+        host byte A

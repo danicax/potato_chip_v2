@@ -1,0 +1,32 @@
+SWD identification read, simulated target, 48 MHz
+Arm IHI 0031D, ADIv5.0 to ADIv5.2, sections B4.1 to B4.3
+https://documentation-service.arm.com/static/5f900abff86e16515cdc063b
+
+Act as the host on p0 SWCLK and p1 SWDIO. Both use push-pull, with
+true Z during turnaround. Never drive p2 to p6. An already selected
+test target supports a single DP identification read and always
+acknowledges OK. It provides synthetic test values, some with a damaged
+parity bit. There is no line reset, switch sequence or other transfer.
+
+Number rising edges from 1. Drive p0 low by tick 64. Produce exactly
+54 full pulses, with each high and each intervening low lasting 12 to
+48 chip ticks. Start the first rising edge by tick 200. Keep p0 low
+for at least 12 ticks before that and for at least 12 ticks after the
+final fall. Leave it low at the end of the 6000-tick recording.
+
+The following digital sampling convention makes ownership precise.
+The target samples on rising edges. Offer 1 0 1 0 0 1 0 1 at edges
+1 through 8 (start, DP, read, address 00, parity, stop, driven park).
+Have each bit stable at least two ticks before the edge and throughout
+the high phase. Release p1 at or after fall 8 and at least two ticks
+before rise 9. Rise 9 is turnaround. From one tick after rise 9 the
+target presents ACK bits 1 0 0, then 32 data bits least significant
+first, then even parity. It advances one tick after each subsequent
+rise. Thus sample ACK at rises 10 to 12, data at 13 to 44, parity at
+45. Target releases one tick after rise 45. Remain released through
+rise 46 and drive low for the eight idle cycles 47 to 54, beginning
+at or after fall 46, at least two ticks before rise 47. Stay low.
+
+After receiving parity, report exactly three host words. Send the low
+16 bits, then the high 16, then 0 for correct parity or 1 for bad.
+The last bit makes the number of ones over data and parity even.

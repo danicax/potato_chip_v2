@@ -1,0 +1,34 @@
+NEC infrared remote, 48 MHz, LED drive before the transistor
+Renesas AN-CM-418, section on the NEC protocol
+https://www.renesas.com/en/document/apn/cm-418-nec-protocol-implementation-using-slg47011
+TI SWRA323, NEC format and repeat
+https://www.ti.com/lit/an/swra323/swra323.pdf
+
+The only output is p0, push-pull, high for light. No host messages.
+The inputs are stable. p1 high requests the short repeat of a previous
+keypress. That keypress and the gap before this repeat are outside the
+recording. Otherwise transmit one complete standard NEC frame with
+address 34 hex and command given by the five bits p2..p6 (p2 is the
+most significant, zero extend to eight bits). No extended addresses.
+
+All times below are 48 MHz ticks. Drive low by tick 128, never float
+after that, and start the first burst by tick 4000 after at least 12
+low ticks. The carrier is real, not a demodulated envelope. Within a
+burst use 1230 to 1295 ticks between rising edges and 300 to 445 ticks
+high on every pulse. Between bursts and after the last, drive low.
+The test defines burst length as the time from the first rise to the
+last rise plus one nominal carrier period of 1260 ticks.
+
+Begin with a 432000-tick burst. For a full frame, the next burst
+begins 648000 ticks after the first rise. Send address, complement of
+address, command, complement of command, each low bit first. For each
+bit send a 27000-tick burst. The next burst starts 54000 ticks after
+this one for zero or 108000 ticks after it for one. Finish with one
+extra 27000-tick burst. For a short repeat the only other burst is
+27000 ticks long, beginning 540000 ticks after the first rise.
+
+Allow 2 percent either way on the leader length and first rise to
+second burst, 5 percent on bit periods and 6 percent on short burst
+length. Only the times stated here count. Leave at least 5000 quiet
+ticks at the end. The recording lasts 3500000 ticks for a full frame
+or 600000 for a repeat.

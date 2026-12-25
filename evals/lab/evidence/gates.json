@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "netlist": "5427ccf17b33b4ef22702a9739eacc46b74cfbf356e1cfb2845da88139c3618f",
+  "library": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+  "memory": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+  "driver": "7978e7c27ce535b08d3a7c4322f03612a2c90a3f316ed46d7049ca8869ea12cd",
+  "stimulus": "34330c5efdd24baf5dfb00667380b38c9976f25a6084978d09ab024023181932",
+  "clocks": 9159641,
+  "reads": 2234284,
+  "hz": 48000000,
+  "resets": 981,
+  "suites": {
+    "combined": {
+      "workload": "84b49299c73d849661e30fa34ba1161e63072b30f774c3d83dfc3fdeed116640",
+      "cases": 320,
+      "passed": 313,
+      "clocks": 9098538
+    },
+    "flags": {
+      "workload": "5e24854688cadee6cade9c3bda7a909dda2377d828df02aae67021e3f2f4650d",
+      "cases": 7,
+      "passed": 7,
+      "clocks": 61103
+    }
+  },
+  "controls": {
+    "enable": [
+      1,
+      6,
+      1
+    ],
+    "drive": [
+      5302,
+      7,
+      2
+    ],
+    "host": [
+      818192,
+      5,
+      1
+    ]
+  },
+  "truncationRejected": true,
+  "twoState": true,
+  "delayAnnotation": false
+}

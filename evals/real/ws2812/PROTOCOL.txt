@@ -1,0 +1,21 @@
+WS2812B, one pixel, 48 MHz
+Worldsemi WS2812B, original timing table and GRB diagram, pages 3 and 5
+https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf
+Use the original part for this test. Newer reset specifications can differ.
+
+Drive only p0, push-pull. A test fixture holds the other inputs steady throughout.
+Read a two-bit red level from p1 p2, green from p3 p4, blue from p5 p6.
+Each pair is most significant bit first. Expand each level 0, 1, 2, 3
+to the byte 00, 55, AA, FF in hex. Send one pixel, green then red then
+blue, each byte most significant bit first. There are no host messages.
+
+All times below are chip clocks. You may float p0 at boot. First drive it
+low by clock 128 and keep driving. Hold low for more than 2400 clocks
+before the first bit. Each bit starts high, then goes low. A zero is high
+for 12 to 26 clocks then low for 34 to 48. A one is high for 32 to 45
+then low for 15 to 28. Also keep each bit within 32 to 88 clocks overall.
+These ranges are inclusive, rounding inward at 48 MHz. A simple choice
+is a 60-clock cell with either 19 or 38 high clocks. The last low interval
+merges into the reset. Keep it low for more than 2400 clocks and stay low
+through the end of the recording, 9000 clocks after launch. No extra edges.
+This checks the digital waveform only. The LED's voltage interface is external.

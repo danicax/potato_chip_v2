@@ -1,0 +1,17 @@
+; Two programs at once. Group 1 counts pulses on one pin. Group 0 makes a pulse on another pin as soon as the count in shared register 2 reaches three.
+pins x y
+input x 0 40:1 50:0 60:1 70:0 80:1 90:0 100:1
+run 140
+expect pin y 0 88:1 92:0
+idle y 0
+group
+check:  get A 2
+        if A < 3 check
+        drive y 1 @4
+        drive y 0
+group
+count:  wait x 0
+        wait x 1
+        add B 1
+        put B 2
+        goto count

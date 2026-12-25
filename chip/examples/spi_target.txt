@@ -1,0 +1,19 @@
+; SPI target, mode 0, highest bit first. Receives one byte on mosi while it sends 0xB4 on miso. The other side's clock has 10 clocks per half.
+pins cs sclk mosi miso
+input cs 1 40:0 220:1
+input sclk 0 60:1 70:0 80:1 90:0 100:1 110:0 120:1 130:0 140:1 150:0 160:1 170:0 180:1 190:0 200:1 210:0
+input mosi 0 70:1 110:0 130:1 170:0 190:1
+run 260
+expect byte 0x6D
+expect pin miso Z 45:1 73:0 93:1 133:0 153:1 173:0 213:Z
+group
+        wait cs 0
+        load8 10110100
+        loop 4 8            ; waits may stand inside a hardware loop, jumps may not
+        shift miso
+        wait sclk 1
+        in mosi             ; into S from the right
+        wait sclk 0
+        drive miso Z
+        and S 255
+        host byte S

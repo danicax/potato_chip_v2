@@ -1,0 +1,10 @@
+UART at 56 clocks per bit, 38 conversations, 60 trials each
+    guesses whose answer changed, by where their nearest sample is: {'on the clock of an edge': 2641, 'farther': 700}
+    those not on the clock of an edge are in: {'none': 700}
+    conversations: {'a guess samples on an edge or the clock before and changes': 20, 'a guess samples on an edge or the clock before and never changes': 2, 'no guess samples there and changes': 1, 'no guess samples there and never changes': 15}
+    the chip, 25 conversations that send one byte in one format: it rules out the format really sent in 0 of 1500 trials
+UART at 521 clocks per bit, 38 conversations, 18 trials each
+    guesses whose answer changed, by where their nearest sample is: {'on the clock of an edge': 459, 'farther': 225}
+    those not on the clock of an edge are in: {'none': 225}
+    conversations: {'a guess samples on an edge or the clock before and changes': 17, 'a guess samples on an edge or the clock before and never changes': 6, 'no guess samples there and changes': 1, 'no guess samples there and never changes': 14}
+    the chip, 25 conversations that send one byte in one format: it rules out the format really sent in 0 of 450 trials

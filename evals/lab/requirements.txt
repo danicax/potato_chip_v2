@@ -1,0 +1,3 @@
+adafruit-circuitpython-mcp9808==3.3.33 --hash=sha256:ac4325a351a981573d8f9876d63883149d265cee0bcf4ffc38c5cf608fc71b5a
+adafruit-circuitpython-busdevice==5.2.17 --hash=sha256:5a834fbe0b88b07d20494bec566815da154aa4b1b668e2e665277b34b3578e44
+adafruit-circuitpython-register==1.13.0 --hash=sha256:fba55bf5d2cde3af77b7a8f9d7d97a6dc08697cff0d5977edadf83b90745066d

@@ -1,0 +1,29 @@
+; UART receiver: 8 data bits, lowest first, 40 clocks per bit, run by one of four lanes. The other three could do something else.
+; Every bit is sampled on an exact clock counted from the start edge, so it does not matter that this lane only issues on every fourth clock.
+pins rx
+input rx 1 100:0 140:1 180:0 220:1 260:0 340:1 420:0 460:1
+run 600
+expect byte 0x65
+group 4
+        if B != 0 done
+next:   wait rx 1
+        wait rx 0
+        when A              ; the clock of the start edge
+        add A 20
+        samplet rx A        ; the middle of the start bit
+        branch 1 next       ; only a glitch
+        set B 256           ; nine shifts bring this one down to bit 0 and out
+bit:    add A 40
+        samplet rx A
+        shr B 1
+        branch 0 zero
+        or B 256
+zero:   if B & 1 last       ; the marker has arrived
+        goto bit
+last:   shr B 1
+        add A 40
+        samplet rx A
+        branch 0 next       ; no stop bit
+        host byte B
+        goto next
+done:

@@ -1,0 +1,28 @@
+SPI mode 0, read the JEDEC ID of an idle serial flash, 48 MHz
+Macronix MX25L1606E v1.9, RDID (9Fh), Figure 27 and the AC timing table
+https://www.macronix.com/Lists/Datasheet/Attachments/8689/MX25L1606E%2C%203V%2C%2016Mb%2C%20v1.9.pdf
+
+p0 is active-low chip select, p1 serial clock, p2 MOSI, p3 MISO.
+Drive only p0, p1 and p2, push-pull. Use Z initially as needed. Establish
+idle (p0 high and p1 low) by clock 64. Keep both driven thereafter.
+Use one transaction. Send 9F hex most significant bit first, then clock
+out three identification bytes, each most significant bit first. Our
+fixture uses arbitrary IDs, including artificial walking-bit responses.
+Report those bytes to the host as three separate word values 0 to 255 in
+wire order. Each must follow the rising edge of its last bit. No other
+host messages. Complete everything before clock 3000 and remain idle.
+
+The target latches MOSI on rising edges and changes MISO after falling
+edges, starting just after the eighth falling edge. MISO is undriven
+before then. The target's reaction is visible on the next chip clock.
+Sample after that and before the next falling edge. The final clock
+must also fall. Keep select low over exactly 32 complete clocks.
+Drive MOSI throughout selection, including dummy bits of your choice.
+Keep MOSI unchanged from one chip tick before through one tick after
+each rising edge. Never make a clock edge at a select transition.
+
+We run slower than the flash limit. As a test profile, spend 8 to 32
+chip clocks in each serial half-cycle including select to first rise.
+Allow at least 8 clocks idle before selection and at least 8 clocks
+from final fall to deselect. After deselection leave p0 high and p1
+low for at least 8 clocks. Leave p3 to p6 undriven by the chip.

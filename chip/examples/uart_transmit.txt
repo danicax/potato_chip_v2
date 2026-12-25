@@ -1,0 +1,25 @@
+; UART transmitter: 8 data bits, lowest first, 20 clocks per bit. The host sends one word per character.
+; One register holds the clock of the next edge and only ever grows by whole bits, so errors cannot add up.
+pins tx
+idle tx 1
+send 20 0 0x4B
+run 260
+expect pin tx 1 29:0 49:1 89:0 109:1 129:0 169:1 189:0 209:1
+group
+next:   take A              ; wait for a word from the host
+        or A 256            ; a one behind the data: the stop bit
+        now B
+        add B 6
+        drivet tx 0 B       ; start bit
+        set S 9
+bit:    add B 20
+        if A & 1 one
+        drivet tx 0 B
+        goto sent
+one:    drivet tx 1 B
+sent:   shr A 1
+        sub S 1
+        if S != 0 bit
+        add B 20
+        until B
+        goto next

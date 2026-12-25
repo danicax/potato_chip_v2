@@ -1,0 +1,24 @@
+; One wire that everybody only pulls low. After a low pulse of at least 80 clocks the chip answers, 30 clocks after the release, with a low pulse of 60 clocks.
+pins bus
+input bus 1 50:0 90:1 150:0 270:1
+run 420
+expect pin bus Z 302:0 362:Z
+expect byte 120             ; length of the long pulse
+group
+again:  wait bus 1
+        wait bus 0
+        when A              ; when the pulse began
+        mov B A
+        add B 80
+        waitt bus 1 B long  ; goes to `long` if the bus is still low on that clock
+        goto again          ; it rose earlier: too short
+long:   wait bus 1
+        when B
+        mov S B
+        sub S A
+        add B 30
+        drivet bus 0 B
+        add B 60
+        drivet bus Z B
+        host byte S
+        goto again

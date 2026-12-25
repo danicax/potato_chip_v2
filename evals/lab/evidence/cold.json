@@ -1,0 +1,56 @@
+[
+  {
+    "period": 36,
+    "level": "RTL replay",
+    "records": 253,
+    "firstFailure": "host-missing"
+  },
+  {
+    "period": 37,
+    "level": "RTL replay",
+    "records": 253,
+    "firstFailure": "host-missing"
+  },
+  {
+    "period": 38,
+    "level": "RTL replay",
+    "records": 256,
+    "firstFailure": null
+  },
+  {
+    "period": 39,
+    "level": "RTL replay",
+    "records": 256,
+    "firstFailure": null
+  },
+  {
+    "period": 40,
+    "level": "RTL replay",
+    "records": 256,
+    "firstFailure": null
+  },
+  {
+    "period": 41,
+    "level": "RTL replay",
+    "records": 256,
+    "firstFailure": null
+  },
+  {
+    "period": 42,
+    "level": "RTL replay",
+    "records": 256,
+    "firstFailure": null
+  },
+  {
+    "period": 43,
+    "level": "RTL replay",
+    "records": 256,
+    "firstFailure": "host-time"
+  },
+  {
+    "period": 44,
+    "level": "RTL replay",
+    "records": 255,
+    "firstFailure": "host-time"
+  }
+]

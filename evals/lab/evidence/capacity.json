@@ -1,0 +1,11 @@
+{
+  "level": "RTL replay",
+  "samples": 250,
+  "imageBytes": 911,
+  "addresses": 2,
+  "reads": 254,
+  "nacks": 11,
+  "padClocks": 1660248,
+  "counterWraps": 25,
+  "overflowRejected": true
+}

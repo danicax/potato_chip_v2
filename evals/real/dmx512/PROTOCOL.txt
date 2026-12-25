@@ -1,0 +1,24 @@
+DMX512-A, transmitter logic before an RS-485 driver, 48 MHz
+Microchip AN1076, figure 1 and table 2
+https://ww1.microchip.com/downloads/en/Appnotes/01076A.pdf
+
+Emit one complete NULL start code packet on p0, push-pull, with
+positive logic (mark high). No host messages. Never drive p1..p6.
+The other wires are steady inputs. p1 p2, most significant first,
+select the number of data slots. 00 means 1, 01 means 8, 10 means
+24 and 11 means all 512. The first data slot holds the four-bit
+value p3..p6 (p3 most significant) repeated in each nibble. Each
+subsequent slot is one greater than the previous, modulo 256.
+
+Drive mark by tick 128. After at least 64 ticks high, start the
+break by tick 2000. Hold low for 4416 to 6000 ticks, then mark
+for 576 to 1200 ticks. Send an 8N2 byte of zero as start code and
+then the selected number of 8N2 data bytes. Every byte begins with
+a low start bit, has eight data bits least significant first, and
+ends in two high stop bits. The fixture requires consecutive slots
+at 250 kbaud, exactly 192 chip ticks per bit, with no extra gap.
+Leave p0 driven high after the packet. Never float after first drive.
+
+This is one packet, without the next break. The recording lasts
+65000 ticks plus 2112 ticks per data slot. The extra mark at the
+end accommodates the minimum break-to-break time for short packets.

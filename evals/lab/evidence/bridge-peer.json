@@ -1,0 +1,164 @@
+[
+  {
+    "delay": 0,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 1,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 2,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 3,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 4,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 5,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 6,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 7,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 8,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 9,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 10,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 11,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 0,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 12,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 17,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 13,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 17,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 14,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 17,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 15,
+    "phase": 0,
+    "commands": 17,
+    "wrongReplies": 17,
+    "padClocks": 8618,
+    "interval": 441,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 8,
+    "phase": 0,
+    "commands": 513,
+    "wrongReplies": 0,
+    "padClocks": 226841,
+    "interval": 440,
+    "level": "RTL replay"
+  },
+  {
+    "delay": 8,
+    "phase": 1,
+    "commands": 513,
+    "wrongReplies": 0,
+    "padClocks": 226842,
+    "interval": 440,
+    "level": "RTL replay"
+  }
+]

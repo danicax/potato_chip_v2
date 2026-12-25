@@ -1,0 +1,32 @@
+1-Wire controller, Read ROM, 48 MHz
+Analog Devices DS2401 (original part), Rev. 12/23, pages 4 to 11
+https://www.analog.com/media/en/technical-documentation/data-sheets/DS2401.pdf
+
+Use only p0. It has a pull-up. Drive low or release (Z), never drive high.
+Begin with at least 48 clocks released. Start reset by clock 2000. Hold low
+for 23040 to 46080 clocks and release. A device, if present, starts pulling
+low 720 to 2880 clocks later and holds low for 2880 to 11520 clocks.
+Sample for presence 65 to 70 microseconds after release (3120 to 3360
+clocks). Remain released for at least 23040 clocks in all. If absent,
+report just the host word 2 after this interval. Send no command in that case.
+
+If present, send 33 hex, least significant bit first, then read eight bytes
+least significant bit first. There is one device. Each bit starts when the
+controller pulls low. Make consecutive starts 2880 to 5760 clocks apart.
+For write zero keep low for 2880 to 5760 clocks. For write one keep low for
+48 to 720. Allow at least 48 high clocks of recovery between slots.
+For each read, pull low for 48 to 480 clocks, then release. Sample near
+clock 670 after slot start. A zero is driven by the target beginning 48
+clocks after slot start, through at least clock 720 and ending by clock
+2160. For a one it stays released. Leave at least 2880 clocks for the
+last slot too. Allow up to 360000 clocks for the recording. A slot period
+of 3360 clocks leaves ample time. Leave the bus released at the end.
+
+Report all eight bytes as eight separate host words (0 to 255), in order,
+each after reading its last bit. Then send one status word, 0 if the check
+byte was right, 1 if it was wrong. No other host messages. The first byte
+is 01 hex, then six serial bytes, then the check byte. To compute the
+check, begin at zero. For each of the first 56 bits in wire order, XOR the
+bit with the low bit of the running value, shift the value right one, then
+XOR it with 8C hex if that XOR of bits was one. Some readings are deliberately
+corrupted. The target and pull-up are ideal digital models.

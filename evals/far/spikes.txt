@@ -1,0 +1,60 @@
+i2c  150 scl 1 clocks, alone: 259 of 409 changed the answer   [('Violation: i2c-owner: unexpected SDA 0 at 2970, next edge 3114', 4), ('Violation: i2c-owner: unexpected SDA 0 at 2908, next edge 3052', 4)]
+i2c  150 scl 1 clocks, edge : 0 of 7 changed the answer
+i2c  150 scl 2 clocks, alone: 254 of 405 changed the answer   [('Violation: i2c-owner: unexpected SDA 0 at 8651, next edge 8795', 4), ('Violation: i2c-owner: unexpected SDA 0 at 4414, next edge 4558', 4)]
+i2c  150 scl 2 clocks, edge : 0 of 11 changed the answer
+i2c  150 scl 3 clocks, alone: 277 of 396 changed the answer   [('Violation: i2c-owner: unexpected SDA 0 at 3533, next edge 3677', 4), ('Violation: i2c-owner: unexpected SDA 0 at 5691, next edge 5835', 4)]
+i2c  150 scl 3 clocks, edge : 0 of 20 changed the answer
+i2c  150 sda 1 clocks, alone: 246 of 408 changed the answer   [("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 13), ("Violation: i2c-start: record 1: expected start, saw 'stop'", 13)]
+i2c  150 sda 1 clocks, edge : 0 of 8 changed the answer
+i2c  150 sda 2 clocks, alone: 233 of 412 changed the answer   [("Violation: i2c-start: record 1: expected start, saw 'stop'", 12), ("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 11)]
+i2c  150 sda 2 clocks, edge : 0 of 4 changed the answer
+i2c  150 sda 3 clocks, alone: 227 of 407 changed the answer   [('Violation: host-extra: expected 4 records', 14), ("Violation: i2c-start: record 1: expected start, saw 'stop'", 13)]
+i2c  150 sda 3 clocks, edge : 1 of 9 changed the answer   [('Violation: i2c-ack: missing SDA 0 after 5485', 1)]
+i2c   22 scl 1 clocks, alone: 8 of 353 changed the answer   [("Violation: i2c-byte: record 3: expected byte, saw 'stop'", 1), ('Violation: i2c-ack: missing SDA 0 after 761', 1)]
+i2c   22 scl 1 clocks, edge : 1 of 63 changed the answer   [('Violation: i2c-release: expected SDA Z after 961, saw Z at 969', 1)]
+i2c   22 scl 2 clocks, alone: 32 of 347 changed the answer   [("Violation: i2c-start: record 1: expected start, saw 'stop'", 4), ('Violation: i2c-release: expected SDA Z after 500, saw Z at 528', 2)]
+i2c   22 scl 2 clocks, edge : 3 of 69 changed the answer   [('Violation: i2c-release: expected SDA Z after 893, saw Z at 901', 1), ('Violation: i2c-ack: expected SDA 0 after 712, saw 0 at 721', 1)]
+i2c   22 scl 3 clocks, alone: 26 of 317 changed the answer   [("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 2), ("Violation: i2c-byte: record 1: expected byte, saw 'stop'", 2)]
+i2c   22 scl 3 clocks, edge : 11 of 99 changed the answer   [("Violation: i2c-byte: record 3: expected byte, saw 'stop'", 2), ("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 1)]
+i2c   22 sda 1 clocks, alone: 313 of 402 changed the answer   [("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 38), ("Violation: i2c-byte: record 1: expected byte, saw 'stop'", 18)]
+i2c   22 sda 1 clocks, edge : 0 of 14 changed the answer
+i2c   22 sda 2 clocks, alone: 309 of 378 changed the answer   [("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 34), ("Violation: i2c-start: record 1: expected start, saw 'stop'", 13)]
+i2c   22 sda 2 clocks, edge : 0 of 38 changed the answer
+i2c   22 sda 3 clocks, alone: 297 of 377 changed the answer   [("Violation: i2c-byte: record 2: expected byte, saw 'stop'", 24), ("Violation: i2c-start: record 1: expected start, saw 'stop'", 13)]
+i2c   22 sda 3 clocks, edge : 8 of 39 changed the answer   [("Violation: i2c-start: record 1: expected start, saw 'stop'", 1), ('Violation: i2c-start-early: at 368, decision 429', 1)]
+uart 521 rx  1 clocks, alone: 7 of 40 changed the answer   [('Violation: uart-missing: 0xb3 vs 0x34b3', 5), ('Violation: uart-missing: 0x10003ff vs 0x13003ff', 1)]
+uart 521 rx  1 clocks, edge : 0 of 0 changed the answer
+uart 521 rx  2 clocks, alone: 7 of 40 changed the answer   [('Violation: uart-missing: 0xb3 vs 0x34b3', 4), ('Violation: uart-missing: 0x221f vs 0x361f', 2)]
+uart 521 rx  2 clocks, edge : 0 of 0 changed the answer
+uart 521 rx  3 clocks, alone: 6 of 40 changed the answer   [('Violation: uart-missing: 0xb3 vs 0x34b3', 3), ('Violation: uart-extra: 0x13f83ff vs 0x13003ff', 2)]
+uart 521 rx  3 clocks, edge : 0 of 0 changed the answer
+uart  56 rx  1 clocks, alone: 9 of 40 changed the answer   [('Violation: uart-missing: 0x10003ff vs 0x13003ff', 1), ('Violation: uart-missing: 0x0 vs 0x13003ff', 1)]
+uart  56 rx  1 clocks, edge : 0 of 0 changed the answer
+uart  56 rx  2 clocks, alone: 11 of 40 changed the answer   [('Violation: uart-missing: 0x1f vs 0x13003ff', 3), ('Violation: uart-extra: 0xd003ff vs 0x13003ff', 1)]
+uart  56 rx  2 clocks, edge : 0 of 0 changed the answer
+uart  56 rx  3 clocks, alone: 2 of 40 changed the answer   [('Violation: uart-missing: 0x1f vs 0x13003ff', 1), ('Violation: uart-missing: 0x1f vs 0x21f', 1)]
+uart  56 rx  3 clocks, edge : 0 of 0 changed the answer
+usb   40 dp  1 clocks, alone: 29 of 55 changed the answer   [('Violation: usb-byte-early: at 961, decision 992', 4), ('Violation: usb-byte-early: at 519, decision 992', 2)]
+usb   40 dp  1 clocks, edge : 0 of 1 changed the answer
+usb   40 dp  2 clocks, alone: 38 of 56 changed the answer   [('Violation: usb-byte-early: at 681, decision 992', 2), ("Violation: usb-byte: record 0: expected byte, saw 'error'", 2)]
+usb   40 dp  2 clocks, edge : 0 of 0 changed the answer
+usb   40 dp  3 clocks, alone: 37 of 52 changed the answer   [("Violation: usb-byte: record 0: expected byte, saw 'error'", 11), ("Violation: usb-byte: record 0: expected byte, saw 'eop'", 2)]
+usb   40 dp  3 clocks, edge : 0 of 4 changed the answer
+usb   40 dm  1 clocks, alone: 2 of 52 changed the answer   [('Violation: usb-eop-early: at 1934, decision 1971', 1), ('Violation: usb-eop-early: at 1943, decision 1971', 1)]
+usb   40 dm  1 clocks, edge : 0 of 4 changed the answer
+usb   40 dm  2 clocks, alone: 6 of 53 changed the answer   [('Violation: usb-eop-early: at 1052, decision 1101', 1), ('Violation: usb-eop-early: at 1053, decision 1122', 1)]
+usb   40 dm  2 clocks, edge : 0 of 3 changed the answer
+usb   40 dm  3 clocks, alone: 4 of 52 changed the answer   [('Violation: usb-eop-early: at 1117, decision 1122', 1), ('Violation: usb-eop-early: at 726, decision 781', 1)]
+usb   40 dm  3 clocks, edge : 0 of 4 changed the answer
+usb   14 dp  1 clocks, alone: 26 of 53 changed the answer   [("Violation: usb-byte: record 0: expected byte, saw 'error'", 12), ('Violation: usb-byte-early: at 400, decision 520', 2)]
+usb   14 dp  1 clocks, edge : 0 of 3 changed the answer
+usb   14 dp  2 clocks, alone: 26 of 53 changed the answer   [("Violation: usb-byte: record 0: expected byte, saw 'error'", 8), ("Violation: usb-eop: record 0: expected eop, saw 'error'", 3)]
+usb   14 dp  2 clocks, edge : 0 of 3 changed the answer
+usb   14 dp  3 clocks, alone: 30 of 49 changed the answer   [("Violation: usb-byte: record 0: expected byte, saw 'error'", 17), ('Violation: usb-byte-early: at 349, decision 509', 1)]
+usb   14 dp  3 clocks, edge : 2 of 7 changed the answer   [('Violation: usb-byte-early: at 473, decision 509', 1), ('Violation: usb-byte: record 3: expected 85, saw 181', 1)]
+usb   14 dm  1 clocks, alone: 0 of 54 changed the answer
+usb   14 dm  1 clocks, edge : 0 of 2 changed the answer
+usb   14 dm  2 clocks, alone: 1 of 52 changed the answer   [('Violation: usb-eop-early: at 631, decision 631', 1)]
+usb   14 dm  2 clocks, edge : 0 of 4 changed the answer
+usb   14 dm  3 clocks, alone: 5 of 52 changed the answer   [('Violation: usb-eop-early: at 546, decision 551', 1), ('Violation: usb-eop-early: at 557, decision 565', 1)]
+usb   14 dm  3 clocks, edge : 0 of 4 changed the answer

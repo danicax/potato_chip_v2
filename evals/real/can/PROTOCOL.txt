@@ -1,0 +1,30 @@
+Classical CAN, 11-bit data frame transmitter, one acknowledged byte
+Bosch CAN Specification 2.0, Part A, sections 3.1.1 and 5
+https://pubdoc.ru/doc/357530/can2-specification
+
+The bus is abstracted to p0 with a pull-up. Drive low for dominant 0
+and release for recessive 1. The fixture provides steady inputs p1 to
+p6. Send the unsigned six-bit input (p1 is the most significant bit)
+in the low six bits of a byte whose high two bits are zero. No other
+outputs. The only other node acknowledges a correctly formed frame.
+No arbitration, clock mismatch or error recovery is involved.
+
+Use exactly 96 chip ticks per bit (500 kbit/s at 48 MHz). Idle for at
+least 11 bits after launch. Start by tick 16000. Hold each driven value
+throughout the bit. Send a dominant start, ID 123 hex as 11 bits high
+bit first, RTR, IDE and r0 all zero, four-bit DLC 0001, then the data
+byte high bit first. Compute CRC-15 over all of those bits before
+stuffing. Begin at zero. For each bit, take the XOR of that bit and
+CRC bit 14, shift the CRC left one keeping only bits 0 through 14,
+then XOR with 4599 hex if the XOR was one. Send the 15-bit remainder,
+high bit first. From start through the end of the CRC, insert the
+opposite bit after each run of five identical transmitted bits. The
+inserted bit starts a new run. Insert even after the final CRC bit if
+due. Never stuff the remaining fields.
+
+Release for one CRC delimiter, one ACK slot, one ACK delimiter, seven
+end bits and at least three intermission bits. The receiver drives low
+only in the ACK slot. Sample it in the last half of the slot. After
+the ACK slot report exactly one host word, 0 if acknowledged. Leave
+the bus released. The whole observation lasts 25000 chip ticks. This
+is the digital bus protocol. An external transceiver is assumed.

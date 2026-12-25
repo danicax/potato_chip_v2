@@ -1,0 +1,26 @@
+PS/2 keyboard transmitter, 48 MHz
+Microchip ECE1105, PS/2 port, and LPC47M112 keyboard/mouse receive timing
+https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/00002622A.pdf
+https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/00002516A.pdf
+
+The chip is the keyboard. p0 is clock and p1 is data, both open drain
+with pull-ups. Only pull low or release. p2 is a stable push-pull input.
+If p2 is low send make code 1C hex, otherwise 32 hex (set 2, A or B).
+Do not drive p2 to p6. No host records.
+
+The host may already be inhibiting you at launch by pulling clock low.
+It releases at some time from clock 0 to 8500. It will not inhibit in
+the middle of this byte. Keep both outputs released until the actual
+clock has been high continuously for at least 2400 ticks. Begin the
+start bit within 6000 ticks of the host release, measured from launch
+if there is no inhibit. There are 65500 ticks in the recording.
+
+Generate eleven falling edges, sampling a start zero, eight data bits
+least significant first, an odd parity bit, then a stop one. Use 1440
+to 2400 ticks in each clock low phase and in each high phase between
+pulses. When data changes, do so with clock high, at least 240 ticks
+after the last rising edge and 240 to 1200 ticks before the next fall.
+In particular the start zero must precede the first falling edge by
+240 to 1200 ticks. Hold data throughout low and through the rising edge.
+When the last pulse ends leave both wires released through the last
+sample. This fixture tests one device-to-host byte, with no commands.

@@ -1,0 +1,92 @@
+FIRST PROGRAMS: do the steps of chip/bringup.py notice a mistake in the chip's host side? 31 programs, then 3 conversations. RTL, slow host, one mistake at a time.
+   the chip as it is: every answer and every status byte as written down
+   Claude's 40 mistakes: 20 noticed, 20 not. By the programs alone: 17
+      a word is written after three bytes: noticed by `memory 0000`
+      a section ends one word late: noticed by `memory 0000`
+      the address does not move on: noticed by `memory 0000`
+      a program counts as complete wherever its section began: NOT NOTICED, every step passes
+      a new section of a group leaves its old program in place: NOT NOTICED, every step passes
+      the chip starts without the settings: NOT NOTICED, every step passes
+      the chip starts with a section half sent: NOT NOTICED, every step passes
+      the chip starts without an image: NOT NOTICED, every step passes
+      a new image is taken while the chip runs: NOT NOTICED, every step passes
+      a group without a program runs: NOT NOTICED, every step passes
+      the low and high byte of a loaded word change places: noticed by `memory 0000`
+      the loader writes half a word: noticed by `memory 0000`
+      a word of group 1 goes to group 0 as well: noticed by `memory 0000`
+      the two bytes of a message's word change places: noticed by `words 0`, and by no program
+      a message has two bytes: noticed by `words 0`, and by no program
+      a word for a group that is taken on the same clock is lost: NOT NOTICED, every step passes
+      a message to a shared register is added to what was there: NOT NOTICED, every step passes
+      the highest group wins a pin: noticed by `mixed 7`
+      letting a pin go clears its level: NOT NOTICED, every step passes
+      pins are driven before the start: NOT NOTICED, every step passes
+      a clear leaves the drivers on: NOT NOTICED, every step passes
+      an edge is stamped one clock late: noticed by `mixed 0`
+      the clock goes on after a clear: noticed by `memory 0000`
+      a fifth record overwrites the oldest: NOT NOTICED, every step passes
+      a lost record is not reported: NOT NOTICED, every step passes
+      a record with one value is a byte longer: noticed by `words 0`, and by no program
+      the two bytes of the clock change places: noticed by `memory 0000`
+      the header names the wrong group: noticed by `waits 0`
+      group 0 is always asked first: noticed by `waits 0`
+      a record of another group can come between the bytes of one: NOT NOTICED, every step passes
+      a read with nothing waiting moves on: NOT NOTICED, every step passes
+      a slow host's byte counts on every clock: noticed by `memory 0000`
+      a slow host's command counts in the middle of a section: noticed by `memory 0000`
+      a fast host's command with the top bit set counts: NOT NOTICED, every step passes
+      the slow way in is taken whatever uio[7] does: NOT NOTICED, every step passes
+      a clear ends the slow way: noticed by `memory 0000`
+      a slow host's answer changes without a question: NOT NOTICED, every step passes
+      a slow host gets the status when it reads: noticed by `memory 0000`
+      the status leaves out the lost record: NOT NOTICED, every step passes
+      room for a word is shown the wrong way round: noticed by `memory 0000`
+   Astra's 47 mistakes: 28 noticed, 19 not. By the programs alone: 25
+      swap_bytes: noticed by `memory 0000`
+      skip_address: noticed by `memory 0000`
+      zero_is_one: NOT NOTICED, every step passes
+      wrong_bank: noticed by `memory 0000`
+      short_mask: noticed by `memory 0000`
+      stray_write: noticed by `memory 0000`
+      omit_settings: NOT NOTICED, every step passes
+      skip_header_guard: NOT NOTICED, every step passes
+      run_absent: NOT NOTICED, every step passes
+      retain_old_group: NOT NOTICED, every step passes
+      load_live: NOT NOTICED, every step passes
+      early_sense: noticed by `waits 0`
+      stale_edge: noticed by `mixed 0`
+      settings_level: noticed by `waits 3`
+      settings_enable: noticed by `waits 3`
+      missing_program: NOT NOTICED, every step passes
+      nonzero_program: NOT NOTICED, every step passes
+      turns: noticed by `waits 0`
+      drive_early: NOT NOTICED, every step passes
+      clear_level_early: NOT NOTICED, every step passes
+      ignore_reset: noticed by `memory 0000`
+      reverse_priority: noticed by `mixed 7`
+      ignore_stop: noticed by `memory ffff`
+      word_endian: noticed by `words 0`, and by no program
+      all_mailboxes: noticed by `words 0`, and by no program
+      take_wins: NOT NOTICED, every step passes
+      alias_register: noticed by `words 0`, and by no program
+      shared_xor: NOT NOTICED, every step passes
+      clock_offset: noticed by `memory 0000`
+      wrong_status: noticed by `memory 0000`
+      drop_group: noticed by `memory 0000`
+      skip_queued: noticed by `memory 0000`
+      high_word: noticed by `memory 5aa5`
+      timestamp: noticed by `memory 0000`
+      early_pop: noticed by `memory 0000`
+      interleave: NOT NOTICED, every step passes
+      starve: noticed by `waits 0`
+      overwrite_full: NOT NOTICED, every step passes
+      drop_loss_bit: NOT NOTICED, every step passes
+      admit_on_full_pop: NOT NOTICED, every step passes
+      slow_one_edge: noticed by `memory 0000`
+      slow_early: NOT NOTICED, every step passes
+      slow_abort_payload: noticed by `memory 0000`
+      slow_forget: noticed by `memory 0000`
+      slow_reset_value: NOT NOTICED, every step passes
+      fast_reply_forgotten: NOT NOTICED, every step passes
+      slow_no_status: noticed by `memory 0000`
+   48 of 87 noticed, 42 of them by the programs alone. On a chip with one of the other 39, every step passes.

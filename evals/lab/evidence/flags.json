@@ -1,0 +1,18 @@
+{
+  "hz": 48000000,
+  "workload": "5e24854688cadee6cade9c3bda7a909dda2377d828df02aae67021e3f2f4650d",
+  "design": "evals.lab.parallel",
+  "level": "RTL replay",
+  "rows": [
+    {"eval": "sensor", "design": "evals.lab.parallel", "level": "RTL replay", "value": "7 / 7", "target": "all cases", "status": "pass", "note": "133 damaged traces rejected. Smallest passing deadline margin 28 clocks."}
+  ],
+  "cases": [
+    {"case": "foreign-0", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28},
+    {"case": "foreign-1", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28},
+    {"case": "foreign-2", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28},
+    {"case": "foreign-3", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28},
+    {"case": "foreign-4", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28},
+    {"case": "foreign-5", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28},
+    {"case": "foreign-6", "family": "sensor", "clocks": 7820, "profile": "sensor/401/0", "status": "pass", "controls": 19, "margin": 28}
+  ]
+}

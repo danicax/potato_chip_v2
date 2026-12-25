@@ -1,0 +1,841 @@
+{
+  "queued": {
+    "raw_um2": 65390.031,
+    "repaired_um2": 88458.3126,
+    "setup_ns": 7.62739,
+    "hold_ns": 0.10006,
+    "arm_cycles": {},
+    "transactions": 1840,
+    "smoke_frames": 140,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 6,
+        "xor": 7,
+        "state": 7,
+        "register": 8,
+        "lookup": 10
+      },
+      "2": {
+        "echo": 8,
+        "xor": 10,
+        "state": 10,
+        "register": 12,
+        "lookup": 14
+      },
+      "4": {
+        "echo": 12,
+        "xor": 16,
+        "state": 16,
+        "register": 20,
+        "lookup": 24
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        0,
+        40
+      ],
+      "6": [
+        0,
+        40
+      ],
+      "8": [
+        0,
+        40
+      ],
+      "12": [
+        6,
+        40
+      ],
+      "16": [
+        20,
+        40
+      ],
+      "20": [
+        30,
+        40
+      ],
+      "24": [
+        38,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    }
+  },
+  "rx": {
+    "raw_um2": 65057.6934,
+    "repaired_um2": 88184.0358,
+    "setup_ns": 6.70346,
+    "hold_ns": 0.10006,
+    "arm_cycles": {},
+    "transactions": 1840,
+    "smoke_frames": 140,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 5,
+        "xor": 6,
+        "state": 6,
+        "register": 7,
+        "lookup": 9
+      },
+      "2": {
+        "echo": 7,
+        "xor": 9,
+        "state": 9,
+        "register": 11,
+        "lookup": 13
+      },
+      "4": {
+        "echo": 11,
+        "xor": 15,
+        "state": 15,
+        "register": 19,
+        "lookup": 23
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        0,
+        40
+      ],
+      "6": [
+        0,
+        40
+      ],
+      "8": [
+        0,
+        40
+      ],
+      "12": [
+        8,
+        40
+      ],
+      "16": [
+        24,
+        40
+      ],
+      "20": [
+        32,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    }
+  },
+  "tx": {
+    "raw_um2": 65560.0554,
+    "repaired_um2": 88628.337,
+    "setup_ns": 7.57967,
+    "hold_ns": 0.10006,
+    "arm_cycles": {},
+    "transactions": 1840,
+    "smoke_frames": 140,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 5,
+        "xor": 6,
+        "state": 6,
+        "register": 7,
+        "lookup": 9
+      },
+      "2": {
+        "echo": 7,
+        "xor": 9,
+        "state": 9,
+        "register": 11,
+        "lookup": 13
+      },
+      "4": {
+        "echo": 11,
+        "xor": 15,
+        "state": 15,
+        "register": 19,
+        "lookup": 23
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        0,
+        40
+      ],
+      "6": [
+        0,
+        40
+      ],
+      "8": [
+        0,
+        40
+      ],
+      "12": [
+        8,
+        40
+      ],
+      "16": [
+        24,
+        40
+      ],
+      "20": [
+        32,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    }
+  },
+  "both": {
+    "raw_um2": 65036.1474,
+    "repaired_um2": 88104.429,
+    "setup_ns": 6.65746,
+    "hold_ns": 0.10006,
+    "arm_cycles": {},
+    "transactions": 1840,
+    "smoke_frames": 140,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 4,
+        "xor": 5,
+        "state": 5,
+        "register": 6,
+        "lookup": 8
+      },
+      "2": {
+        "echo": 6,
+        "xor": 8,
+        "state": 8,
+        "register": 10,
+        "lookup": 12
+      },
+      "4": {
+        "echo": 10,
+        "xor": 14,
+        "state": 14,
+        "register": 18,
+        "lookup": 22
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        0,
+        40
+      ],
+      "6": [
+        0,
+        40
+      ],
+      "8": [
+        2,
+        40
+      ],
+      "12": [
+        12,
+        40
+      ],
+      "16": [
+        26,
+        40
+      ],
+      "20": [
+        34,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "tight": {
+      "echo": [
+        0,
+        1024
+      ],
+      "lookup": [
+        0,
+        1024
+      ],
+      "register": [
+        0,
+        1024
+      ],
+      "state": [
+        0,
+        1024
+      ],
+      "xor": [
+        0,
+        1024
+      ]
+    }
+  },
+  "fused": {
+    "raw_um2": 67494.5082,
+    "repaired_um2": 90678.9114,
+    "setup_ns": 4.81212,
+    "hold_ns": 0.10006,
+    "arm_cycles": {},
+    "transactions": 1840,
+    "smoke_frames": 140,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 4,
+        "lookup": 5
+      },
+      "2": {
+        "echo": 4,
+        "xor": 4,
+        "state": 4,
+        "register": 6,
+        "lookup": 6
+      },
+      "4": {
+        "echo": 6,
+        "xor": 6,
+        "state": 6,
+        "register": 10,
+        "lookup": 10
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        6,
+        40
+      ],
+      "6": [
+        18,
+        40
+      ],
+      "8": [
+        28,
+        40
+      ],
+      "12": [
+        40,
+        40
+      ],
+      "16": [
+        40,
+        40
+      ],
+      "20": [
+        40,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "tight": {
+      "echo": [
+        256,
+        1024
+      ],
+      "lookup": [
+        0,
+        1024
+      ],
+      "register": [
+        0,
+        1024
+      ],
+      "state": [
+        256,
+        1024
+      ],
+      "xor": [
+        256,
+        1024
+      ]
+    }
+  },
+  "tiny": {
+    "raw_um2": 72514.3104,
+    "repaired_um2": 97817.9328,
+    "setup_ns": 7.5458,
+    "hold_ns": 0.10006,
+    "arm_cycles": {
+      "echo/1": 15,
+      "echo/2": 25,
+      "echo/4": 45,
+      "xor/1": 15,
+      "xor/2": 25,
+      "xor/4": 45,
+      "state/1": 15,
+      "state/2": 25,
+      "state/4": 45,
+      "register/1": 15,
+      "register/2": 25,
+      "register/4": 45,
+      "mixed/1": 15,
+      "mixed/2": 25,
+      "mixed/4": 45
+    },
+    "transactions": 2208,
+    "smoke_frames": 168,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 8
+      },
+      "2": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 12
+      },
+      "4": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 22
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        32,
+        40
+      ],
+      "6": [
+        32,
+        40
+      ],
+      "8": [
+        32,
+        40
+      ],
+      "12": [
+        32,
+        40
+      ],
+      "16": [
+        32,
+        40
+      ],
+      "20": [
+        34,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "mixed_4_lanes": {
+      "True": 3,
+      "False": 22
+    }
+  },
+  "armed": {
+    "raw_um2": 83862.702,
+    "repaired_um2": 112963.8636,
+    "setup_ns": 7.7637,
+    "hold_ns": 0.10006,
+    "arm_cycles": {
+      "echo/1": 15,
+      "echo/2": 25,
+      "echo/4": 45,
+      "xor/1": 15,
+      "xor/2": 25,
+      "xor/4": 45,
+      "state/1": 15,
+      "state/2": 25,
+      "state/4": 45,
+      "register/1": 15,
+      "register/2": 25,
+      "register/4": 45,
+      "lookup/1": 95,
+      "lookup/2": 153,
+      "lookup/4": 301,
+      "mixed/1": 15,
+      "mixed/2": 25,
+      "mixed/4": 45
+    },
+    "transactions": 2208,
+    "smoke_frames": 168,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "2": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "4": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        40,
+        40
+      ],
+      "6": [
+        40,
+        40
+      ],
+      "8": [
+        40,
+        40
+      ],
+      "12": [
+        40,
+        40
+      ],
+      "16": [
+        40,
+        40
+      ],
+      "20": [
+        40,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "mixed_4_lanes": {
+      "True": 3,
+      "False": 22
+    }
+  },
+  "lean": {
+    "raw_um2": 75036.8556,
+    "repaired_um2": 100480.1868,
+    "setup_ns": 4.80725,
+    "hold_ns": 0.10006,
+    "arm_cycles": {
+      "echo/1": 16,
+      "echo/2": 27,
+      "echo/4": 49,
+      "xor/1": 16,
+      "xor/2": 27,
+      "xor/4": 49,
+      "state/1": 16,
+      "state/2": 27,
+      "state/4": 49,
+      "register/1": 16,
+      "register/2": 27,
+      "register/4": 49,
+      "mixed/1": 16,
+      "mixed/2": 27,
+      "mixed/4": 49
+    },
+    "transactions": 2208,
+    "smoke_frames": 168,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 5
+      },
+      "2": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 6
+      },
+      "4": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 10
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        32,
+        40
+      ],
+      "6": [
+        32,
+        40
+      ],
+      "8": [
+        34,
+        40
+      ],
+      "12": [
+        40,
+        40
+      ],
+      "16": [
+        40,
+        40
+      ],
+      "20": [
+        40,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "mixed_4_lanes": {
+      "True": 3,
+      "False": 10
+    }
+  },
+  "combo": {
+    "raw_um2": 85647.4668,
+    "repaired_um2": 114864.75,
+    "setup_ns": 4.66883,
+    "hold_ns": 0.10006,
+    "arm_cycles": {
+      "echo/1": 16,
+      "echo/2": 27,
+      "echo/4": 49,
+      "xor/1": 16,
+      "xor/2": 27,
+      "xor/4": 49,
+      "state/1": 16,
+      "state/2": 27,
+      "state/4": 49,
+      "register/1": 16,
+      "register/2": 27,
+      "register/4": 49,
+      "lookup/1": 96,
+      "lookup/2": 155,
+      "lookup/4": 305,
+      "mixed/1": 16,
+      "mixed/2": 27,
+      "mixed/4": 49
+    },
+    "transactions": 2208,
+    "smoke_frames": 168,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "2": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "4": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        40,
+        40
+      ],
+      "6": [
+        40,
+        40
+      ],
+      "8": [
+        40,
+        40
+      ],
+      "12": [
+        40,
+        40
+      ],
+      "16": [
+        40,
+        40
+      ],
+      "20": [
+        40,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "mixed_4_lanes": {
+      "True": 3,
+      "False": 10
+    }
+  },
+  "mirror": {
+    "raw_um2": 85943.3652,
+    "repaired_um2": 115160.6484,
+    "setup_ns": 4.50255,
+    "hold_ns": 0.10006,
+    "arm_cycles": {
+      "echo/1": 16,
+      "echo/2": 27,
+      "echo/4": 49,
+      "xor/1": 16,
+      "xor/2": 27,
+      "xor/4": 49,
+      "state/1": 16,
+      "state/2": 27,
+      "state/4": 49,
+      "register/1": 16,
+      "register/2": 27,
+      "register/4": 49,
+      "lookup/1": 96,
+      "lookup/2": 155,
+      "lookup/4": 305,
+      "mixed/1": 16,
+      "mixed/2": 27,
+      "mixed/4": 49
+    },
+    "transactions": 2208,
+    "smoke_frames": 168,
+    "worst_by_lanes": {
+      "1": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "2": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "4": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      }
+    },
+    "on_time_4_lanes": {
+      "4": [
+        40,
+        40
+      ],
+      "6": [
+        40,
+        40
+      ],
+      "8": [
+        40,
+        40
+      ],
+      "12": [
+        40,
+        40
+      ],
+      "16": [
+        40,
+        40
+      ],
+      "20": [
+        40,
+        40
+      ],
+      "24": [
+        40,
+        40
+      ],
+      "32": [
+        1320,
+        1320
+      ]
+    },
+    "mixed_4_lanes": {
+      "True": 3,
+      "False": 10
+    },
+    "tight": {
+      "echo": [
+        1024,
+        1024
+      ],
+      "lookup": [
+        1024,
+        1024
+      ],
+      "mixed": [
+        512,
+        1024
+      ],
+      "register": [
+        1024,
+        1024
+      ],
+      "state": [
+        1024,
+        1024
+      ],
+      "xor": [
+        1024,
+        1024
+      ]
+    }
+  }
+}
