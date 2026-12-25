@@ -10,6 +10,10 @@ A programmable protocol emulator for the Jane Street ASIC competition. A small e
 
 [Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
 
+## New firmware options
+
+On either V2 design, [fixed-clock SPI and two-wire request/acknowledge](docs/firmware-profiles.md) now run as ordinary lane programs. SPI6 supports a synchronous 8 MHz controller with no clock pauses. The ACK programs need only one request pin and one open-drain reply pin. Choose four-clock ACK latency or nine clocks with four-sample filtering. Run `make profile-images` to build all six images.
+
 ## First-bit latency and mapped area
 
 | Design | Echo | XOR | Running sum | Register | Table | Mixed lookup | Logic µm² |

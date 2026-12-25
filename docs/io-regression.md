@@ -47,6 +47,16 @@ I used 350 ps as a screening target because the previous route offered about 349
 
 The base and selected maps each passed 568 zero-delay protocol frames. The selected map also passed 224 sampled handoffs. All variants have +7.408 ns worst setup and **−0.632 ns worst hold** before layout. Hold must close after placement and routing. Recheck the structure after synthesis, since the trial buffers and delays are netlist edits and a fresh RTL synthesis can change them.
 
+## Cold-start test on the actual floorplan
+
+Tiny Tapeout synthesis and floorplanning produced a different gate map from the standalone area comparison. On this map, the first reset edge left unknown simulated enables on pins 0 and 4. The second edge cleared them. The [reset proof](../physical/oe_reset.py) cuts all 3,089 flop outputs and 96 SRAM data bits, then extracts the combinational paths to the seven enable inputs. With 1,530 independent inputs to the extracted logic it proved all seven inputs low on reset or disable. The first-edge X is a consequence of four-state simulation of the factored logic. No binary counterexample was found.
+
+The [floorplan test](../physical/oe_preflight.py) adds a redundant condition on the two affected D inputs. It proves the added gates transparent for every binary state, then matches 110,468 functional terminals. All nine cold starts pass the original first-edge requirement on this trial. Unknown data while a pin is disabled is allowed. Unknown enables after the reset edge are rejected.
+
+The same test replays 2,016 transitions from 104,664 clocks of gate traffic. For calibration, assign synthetic delays with data arriving 330 ps before enable. Delaying only data pin 0 by an additional 400 ps must expose exactly 24 early enables. These assigned delays test the checker itself. Final timing uses the routed SDF files.
+
+Build a fresh source package with `make oe-bundle`, harden it on the prepared IHP guest, then run `make oe-preflight FLOORPLAN="$ROUTE/runs/wokwi/13-openroad-floorplan/tt_um_lanes.nl.v"` on the host. The preflight guard placement is tied to the exact step 13 netlist. Never apply it directly to routed wires.
+
 ## Reproduce the runs
 
 From the V2 root with the [simulation tools](../README.md#reproduce) installed, run

@@ -29,10 +29,10 @@ map:
 	$(PY) -m v2.physical sweep --jobs $(JOBS)
 gates: map
 	$(PY) -m v2.challenge --mapped --map-report build/physical/results.json --output build/challenge.json
-verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols
+verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols profile-eval
 # Exploratory runs regenerate their own reports instead of requiring the
 # candidate to match the previous frozen checkpoint before it can be tested.
-cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols gates
+cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols profile-eval gates
 	$(PY) -m v2.iterate --output build/iteration.json
 .PHONY: shortlist
 shortlist:
@@ -105,3 +105,23 @@ io-gates:
 	$(PY) -m experiments.registered_oe buffered-gates
 io-collect:
 	$(PY) -m experiments.registered_oe collect
+
+.PHONY: oe-bundle oe-reset oe-waveforms oe-preflight
+OE_DEST ?= build/registered-route
+oe-bundle:
+	$(PY) -m physical.oe_bundle "$(OE_DEST)"
+oe-reset:
+	@test -f "$(FINAL)/nl/tt_um_lanes.nl.v" || { echo "Set FINAL to the registered runs/wokwi/final directory"; exit 2; }
+	$(PY) -m physical.oe_reset "$(FINAL)/nl/tt_um_lanes.nl.v" build/oe-route/reset
+oe-waveforms:
+	@test -d "$(FINAL)/sdf" || { echo "Set FINAL to the registered runs/wokwi/final directory"; exit 2; }
+	$(PY) -m physical.oe_waveforms "$(FINAL)" build/oe-route/waveforms
+oe-preflight:
+	@test -f "$(FLOORPLAN)" || { echo "Set FLOORPLAN to the step 13 gate netlist"; exit 2; }
+	$(PY) -m physical.oe_preflight "$(FLOORPLAN)" build/oe-route/preflight
+
+.PHONY: profile-images profile-eval
+profile-images:
+	$(PY) -m v2.fast_profiles build/fast-profiles/images
+profile-eval: profile-images
+	$(PY) -m v2.profile_eval

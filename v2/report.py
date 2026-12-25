@@ -73,7 +73,10 @@ def validate():
     from formal import integrated
     from experiments import registered
     from experiments import registered_oe, oe_apps
-    from physical import startup
+    from physical import startup, oe_preflight
+    oe_preflight.validate(read("oe-preflight"))
+    from v2 import profile_eval
+    profile_eval.validate(read("fast-profiles"))
     registered_oe.validate(read("registered-oe"))
     startup.validate(read("startup"))
     oe_apps.validate(read("oe-applications"))
@@ -261,6 +264,27 @@ def io_tables():
         ["Ambiguous alarm cases","Contradictory reference expectations",f'{counts["ambiguous"]["fail"]} failures retained and excluded'],
         ["Selected gates","Zero delay with behavioral SRAM",f'{data["buffered_gates"]["frames"]} frames · {data["gate_handoffs"]["cases"]} handoffs'],
         ["Integrated induction","Unrestricted SRAM reads",f'{data["proof"]["assertions"]} assertions proved']])
+    profiles=read("fast-profiles")["results"]["registered"]
+    a+='<h2>Firmware options on both G3 designs</h2><p>Each image runs one protocol. Two independent groups cooperate on SPI. One watches selection while the other prepares the next output bit.</p>'
+    a+=table(["Image","Image bytes","Latency","Operating conditions"],[
+        ["SPI6",profiles["spi"][0]["bytes"],"3 or 4 clocks","8 MHz synchronous clock, no pauses"],
+        *[["Filtered ACK" if r["filtered"] else "Fast ACK", r["bytes"], str(r["latency"])+" clocks",
+            "Four samples per edge" if r["filtered"] else "Stable REQ until ACK"] for r in profiles["ack"]]])
+    e+='<h2>Firmware protocols on both G3 designs</h2><p>Counts are per design. SPI6 deliberately fails the pause test. Use the serial engine for a pausing peer at a supported bit period.</p>'
+    e+=table(["Test","Coverage","Result"],[
+        ["SPI6", "4 modes, 256 commands, 4 offsets", f'{sum(r["clean"] for r in profiles["spi"]):,} passed'],
+        ["Aborted SPI6 + retry", "15 cuts, no reset between packets", f'{sum(r["uninterrupted_retries"] for r in profiles["spi"]):,} pairs passed'],
+        ["Clock pause control", "6 extra clocks after the command", f'{sum(r["paused_misses"] for r in profiles["spi"])} wrong replies in 128'],
+        ["Two-wire ACK", "513 continuous requests per image", "No false serial abort"],
+        ["ACK sustained", "65,540 clocks", "Held and released"],
+        ["Filtered ACK", "Glitches during idle and active ACK", "1–3 clocks rejected · 4 clocks can trigger"]])
+    reset=read("oe-preflight")
+    e+='<h2>Cold reset at the floorplan stage</h2><p>Before routing, pins 0 and 4 showed unknown output enables on the first reset edge. The binary proof found no actual drive for any initial state. Two redundant reset gates removed the simulation ambiguity.</p>'
+    e+=table(["Floorplan check","Observed"],[
+        ["Four-state power-ups",f'{reset["original"]["cold"]["unknown_first"]} of 9 ambiguous before · {reset["repaired"]["cold"]["unknown_first"]} of 9 after'],
+        ["Formal reset and guard equivalence",f'{reset["repaired"]["proof"]["free_inputs"]:,} unrestricted binary inputs · proved'],
+        ["Peer trace",f'{reset["coverage"]["clocks"]:,} clocks · {reset["coverage"]["transitions"]:,} pin transitions'],
+        ["Injected 400 ps delay on pin 0",f'{reset["synthetic"][1]["nonpositive"]} early enables detected · synthetic test']])
     return a,e
 
 

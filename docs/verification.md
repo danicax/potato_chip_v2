@@ -4,6 +4,8 @@ The comparison uses a frozen S13 workload and an integrated V2 top. A successful
 
 | Check | Results | Limits |
 |---|---|---|
+| [Fast firmware profiles](firmware-profiles.md) | Both G3 designs passed 4,096 fixed-period SPI frames and 61,440 abort/retry pairs apiece. Two request/acknowledge images passed 513 consecutive transactions each. | The six-clock profile requires synchronous timing without pauses. The four-sample ACK filter rejects isolated pulses up to three clocks. |
+| [Cold reset preflight](../evidence/oe-preflight.json) | Nine four-state starts showed ambiguous enables at the first edge in the initial floorplan netlist. Two redundant gates removed all nine. The SAT solver proved the same binary outputs for all inputs. | The original observed X values were simulation ambiguity. These checks use the floorplan and synthetic delay controls. |
 | [I/O regressions](io-regression.md) | 2,595,750 clocks on each RTL design. 7,040 admitted frames, 435 interrupted image loads, 1,296 in-flight interruptions and 224 handoffs. | `make check` reruns both designs. A too-fast filtered peer supplies the negative control. |
 | [START timing](../evidence/startup.json) | 152 unintended enable pulses in 1,008 routed delay replays. Peak width 1,042 ps. | All hits required a conflicting firmware preload. The replay uses the prior layout. |
 | [Registered data and enables](../evidence/registered-oe.json) | Seven integrated assertions proved by induction. 568 frames on each of two maps plus 224 handoffs on the selected one. | Zero-delay gates, behavioral SRAM. Hold slack remains negative before layout. |

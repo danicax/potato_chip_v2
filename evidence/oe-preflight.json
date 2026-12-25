@@ -1,0 +1,251 @@
+{
+  "level": "floorplan with synthetic delay controls",
+  "sources": {
+    "physical/release.py": "ef8dea81bd7fbb6de94b179d1b59ea4e145cd0266c6a6303f330b3c1aaec091e",
+    "physical/pin_windows.py": "dcd4d56b2089ff9efd71b314c65f95da840017a051a1e51206bbe79a03641869",
+    "tests/gatecheck.sv": "559b4a409bf364ecb824c992b9c7c49fa098f743ad7201b1fd862dfd1863273b",
+    "v2/bench.py": "4e59a6d4698e5df85b88292276434ebba9db7c027afbde537956b6f59f036b93",
+    "v2/builder.py": "c523ba0f126cdc3218c287fdef03d41b329addc70e0964ec2cf6d85082b74390",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+    "physical/oe_preflight.py": "316fedb13c21b71f47e8bf8de3a7f2f34de1b5e5c190667ee896e5c06fc8aa70",
+    "physical/oe_reset.py": "16ac9ced99844a2b1dce51c079b7a84197d788b13991515a2edcee27102198c2",
+    "physical/oe_waveforms.py": "6b05b8adc8331ee4c30379935f111a5d64ee89bcde80f711f58421e28c3960d9",
+    "physical/eco/connectivity.py": "6298283daa5e00beea9cb846af0f54a26029ad7a135790d93f9973a220715dd7",
+    "physical/startup.py": "dd5e2212f35f9222263c37ac867e06afd5b0808df126a5e7d22dd10ea38792a9",
+    "v2/io_regression.py": "f2ba461a3d730177c2b80e09a652e239ddcf1c27354ffda0a6913eff3f203f03"
+  },
+  "models": {
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735"
+  },
+  "original": {
+    "proof": {
+      "free_inputs": 1530,
+      "gates": 9196,
+      "cuts": {
+        "Q": 3089,
+        "A_DOUT": 96
+      },
+      "guards": {},
+      "netlist_sha256": "4c5d901e7c9bb0ed179d702cc75f1d23ce3b116e82787c7a4a06ce5ba3759aaa",
+      "library_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "cone_sha256": "4b36e950467e84279871ba5a07eeb13c651884acd95fa7a5a032928ea3253c1a",
+      "reset_and_disable": true,
+      "guard_equivalence": true,
+      "stuck_enable_rejected": true
+    },
+    "cold": {
+      "netlist_sha256": "4c5d901e7c9bb0ed179d702cc75f1d23ce3b116e82787c7a4a06ce5ba3759aaa",
+      "harness_sha256": "af03a781bc6e00d4cec40294b5ff469f14d845fdf31ab2244ed4e966b136b11d",
+      "rows": [
+        {
+          "ctl": "10",
+          "ui": "00000000",
+          "pad": "00000100",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "10",
+          "ui": "11111111",
+          "pad": "11111111",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "10",
+          "ui": "xxxxxxxx",
+          "pad": "xxxxxxxx",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "01",
+          "ui": "00000000",
+          "pad": "00000100",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "01",
+          "ui": "11111111",
+          "pad": "11111111",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "01",
+          "ui": "xxxxxxxx",
+          "pad": "xxxxxxxx",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "00",
+          "ui": "00000000",
+          "pad": "00000100",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "00",
+          "ui": "11111111",
+          "pad": "11111111",
+          "first": "000x000x",
+          "second": "00000000"
+        },
+        {
+          "ctl": "00",
+          "ui": "xxxxxxxx",
+          "pad": "xxxxxxxx",
+          "first": "000x000x",
+          "second": "00000000"
+        }
+      ],
+      "unknown_first": 9
+    }
+  },
+  "repaired": {
+    "proof": {
+      "free_inputs": 1530,
+      "gates": 9198,
+      "cuts": {
+        "Q": 3089,
+        "A_DOUT": 96
+      },
+      "guards": {
+        "eco_guard0": 0,
+        "eco_guard4": 4
+      },
+      "netlist_sha256": "3fb024aba76068df082ff6e343469b1f9c2fd93e1748d2897906bf4dc513afdd",
+      "library_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "cone_sha256": "15382a6bb3d73ca7a72f1ce8858919b03310f71a757f9dbc022d06d712195144",
+      "reset_and_disable": true,
+      "guard_equivalence": true,
+      "stuck_enable_rejected": true
+    },
+    "cold": {
+      "netlist_sha256": "3fb024aba76068df082ff6e343469b1f9c2fd93e1748d2897906bf4dc513afdd",
+      "harness_sha256": "af03a781bc6e00d4cec40294b5ff469f14d845fdf31ab2244ed4e966b136b11d",
+      "rows": [
+        {
+          "ctl": "10",
+          "ui": "00000000",
+          "pad": "00000100",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "10",
+          "ui": "11111111",
+          "pad": "11111111",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "10",
+          "ui": "xxxxxxxx",
+          "pad": "xxxxxxxx",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "01",
+          "ui": "00000000",
+          "pad": "00000100",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "01",
+          "ui": "11111111",
+          "pad": "11111111",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "01",
+          "ui": "xxxxxxxx",
+          "pad": "xxxxxxxx",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "00",
+          "ui": "00000000",
+          "pad": "00000100",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "00",
+          "ui": "11111111",
+          "pad": "11111111",
+          "first": "00000000",
+          "second": "00000000"
+        },
+        {
+          "ctl": "00",
+          "ui": "xxxxxxxx",
+          "pad": "xxxxxxxx",
+          "first": "00000000",
+          "second": "00000000"
+        }
+      ],
+      "unknown_first": 0
+    }
+  },
+  "connectivity": {
+    "original_sha256": "4c5d901e7c9bb0ed179d702cc75f1d23ce3b116e82787c7a4a06ce5ba3759aaa",
+    "repaired_sha256": "3fb024aba76068df082ff6e343469b1f9c2fd93e1748d2897906bf4dc513afdd",
+    "checker_sha256": "6298283daa5e00beea9cb846af0f54a26029ad7a135790d93f9973a220715dd7",
+    "guards": {
+      "eco_guard0": "sg13cmos5l_nor2b_1",
+      "eco_guard4": "sg13cmos5l_nor2b_1"
+    },
+    "added": {},
+    "nets": 36434,
+    "terminals": 110468
+  },
+  "coverage": {
+    "clocks": 104664,
+    "counts": {
+      "startup": 112,
+      "release": 112,
+      "turn_on": 560,
+      "shift": 672,
+      "turn_off": 560
+    },
+    "transitions": 2016,
+    "probes": 392,
+    "stimulus_sha256": "faa09fe1df824e508c7c3ca490e562b9c09b5463f962e41adf38b2323d0e0623",
+    "cases_sha256": "0dd6532c78bb76090f8b319afe2c0f4261f5cb3107d82cdfe8aeec8b5e31d1d0"
+  },
+  "capture_sha256": "cd3517badb18f4763ee7797f4b6ff7c86dc42a85caa4258c471d7af1afcf182f",
+  "synthetic": [
+    {
+      "extra_data_ps": 0,
+      "simultaneous": 168,
+      "minimum_gap_ps": 330,
+      "worst_transition": 224,
+      "nonpositive": 0,
+      "releases": 672,
+      "first_disable_ps": 1340,
+      "last_disable_ps": 1340,
+      "last_change_ps": 1340,
+      "events": 2072
+    },
+    {
+      "extra_data_ps": 400,
+      "simultaneous": 168,
+      "minimum_gap_ps": -70,
+      "worst_transition": 224,
+      "nonpositive": 24,
+      "releases": 672,
+      "first_disable_ps": 1340,
+      "last_disable_ps": 1340,
+      "last_change_ps": 1410,
+      "events": 2072
+    }
+  ]
+}
