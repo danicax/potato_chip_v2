@@ -4,6 +4,10 @@ The comparison uses a frozen S13 workload and an integrated V2 top. A successful
 
 | Check | Results | Limits |
 |---|---|---|
+| [I/O regressions](io-regression.md) | 2,595,750 clocks on each RTL design. 7,040 admitted frames, 435 interrupted image loads, 1,296 in-flight interruptions and 224 handoffs. | `make check` reruns both designs. A too-fast filtered peer supplies the negative control. |
+| [START timing](../evidence/startup.json) | 152 unintended enable pulses in 1,008 routed delay replays. Peak width 1,042 ps. | All hits required a conflicting firmware preload. The replay uses the prior layout. |
+| [Registered data and enables](../evidence/registered-oe.json) | Seven integrated assertions proved by induction. 568 frames on each of two maps plus 224 handoffs on the selected one. | Zero-delay gates, behavioral SRAM. Hold slack remains negative before layout. |
+| [Candidate application replay](../evidence/oe-applications.json) | The new RTL matches every clock and host read of all 327 reference traces. Five damaged streams rejected. | Seven ambiguous reference cases still fail the peer judge. |
 | [Application replay](../evidence/qualification.json) | 209 mandatory passes, 104 optional passes, 7 explicit-alarm passes. The three-group build checked 9,159,641 clocks and 2,234,284 reads. | Seven contradictory original alarm cases remain separate. The hardware runs in V1 compatibility mode. |
 | [Matched V1/V2 pins](../evidence/baseline.json) | Both the byte XOR and the one-bit strobe measured three clocks on V2, four on early-decision V1 and six on ordinary V1. | Both use similar clocked signaling. [SPI](../evidence/spi.json) tests all four modes. A separate [handshake](../evidence/handshake.json) comparison exposes a false serial abort on the routed design. |
 | [Reaction sweep](../evidence/turnaround.json) | 24,104 frames across four architectures. Extended and Mirror each pass 5,120 four-clock transactions on five local programs. | Mixed firmware lookups take as many as ten clocks. The deadline applies to the first reply bit. |

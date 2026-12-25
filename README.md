@@ -2,7 +2,9 @@
 
 A programmable protocol emulator for the Jane Street ASIC competition. A small event engine handles the response that must reach the wire immediately. A programmable processor handles the rest. Both are loaded through the production host port.
 
-**Forced-release hazard found.** The routed checkpoint can briefly drive a high reply low on STOP, reset or disable in [extracted timing simulation](physical/release.md). Hold submission until the replacement is physically verified. The [registered candidate](experiments/registered.py) passes the clocked proofs, 568 mapped gate frames and 112 release checks. It still needs a layout and timing repairs.
+**Hold submission for two pin hazards.** In the routed timing model, a conflicting firmware preload can [briefly enable the reply pin at START](docs/io-regression.md). STOP, reset and disable can also [pull a high reply low](physical/release.md) before the output turns off. The image timing tool rejects conflicting preloads and a separate unsafe filtered clock rate. Raw images can bypass these checks.
+
+**Next layout candidate.** The [registered data and enable design](experiments/registered_oe.py) preserves all 209 required application passes and the three-clock fast response. Seven clocked properties passed induction. The selected buffered map passed 568 gate frames and 224 sampled handoffs. Its −0.632 ns hold slack needs repair, and neither hazard has been retested with new routed delays. See the [regressions and layout selection](docs/io-regression.md).
 
 **Routed checkpoint at 48 MHz.** Extended with three groups passed all 209 required single-protocol cases. The [repaired layout](physical/eco/README.md) passed all ten Tiny Tapeout prechecks, LVS, antenna, power-grid checks and three-corner extracted timing. The smallest setup and hold margins are **+0.090 ns** and **+0.038 ns**. The final netlist passed 568 zero-delay frames. A [clean rebuild](physical/rebuild.md) reproduced the layout and its release hazard on the same VM. External board timing and silicon validation remain open.
 
@@ -42,6 +44,9 @@ make check       # unit and integration tests plus archived evidence audit
 make images      # three binary programs with timing and resource reports
 make integrated  # prove six clocked invariants on both complete RTL designs
 make registered-proof  # prove four properties of the proposed port bank
+make io-regression  # rerun pin timing, interrupted loads and in-flight recovery on both designs
+make io-proof    # prove seven clocked properties on registered data and enables
+make io-apps     # regenerate 327 application traces and replay them on the new candidate
 make verify      # rebuild RTL evidence, stress results and bounded proofs in build/
 make shortlist   # rerun 1,920 frames using the checked archived qualification
 make protocols   # full SPI modes, interrupted transfers and closed-loop handshakes

@@ -1,0 +1,60 @@
+{
+  "complete": true,
+  "inputs": {
+    "rtl_sha256": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
+    "runner_sha256": "6c1b09b1230a7a244424f916e5f5045d3ff4f39bf894b3ba34e0454bbdf0f037",
+    "sram_sha256": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+    "model": "5615997bdcb0bdc9b63f20e45ef87fe836fc6af30552420549b965635b95426b",
+    "frozen_sha256": {
+      "combined": "3fb73539ffee2cb114382e2f82385b0c2d038369411149bf80d4d4b163746b5f",
+      "flags": "31966048acab60792e90ca462ebce004e89ff02b90678844d8ca4aa377d8aa59"
+    },
+    "hz": 48000000
+  },
+  "vectors_sha256": "878498368228bcab1fabc86bd3d668f7935b926dd928a76a99e59599839fd1f1",
+  "result": {
+    "groups": 3,
+    "eligible": true,
+    "counts": {
+      "required": {
+        "pass": 209
+      },
+      "optional": {
+        "pass": 104
+      },
+      "ambiguous": {
+        "fail": 7
+      },
+      "explicit": {
+        "pass": 7
+      }
+    },
+    "required_by_family": {
+      "sensor": {
+        "pass": 20
+      },
+      "inject": {
+        "pass": 71
+      },
+      "recovery": {
+        "pass": 12
+      },
+      "tracking": {
+        "pass": 56
+      },
+      "discovery": {
+        "pass": 50
+      }
+    },
+    "checked_clocks": 9159641,
+    "checked_reads": 2234284,
+    "mismatches": [],
+    "rejected_controls": [
+      "host",
+      "enable",
+      "drive",
+      "flags",
+      "truncated"
+    ]
+  }
+}

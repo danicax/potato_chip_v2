@@ -41,6 +41,15 @@ Use at least 12 clocks idle after START and between frames for the supplied hand
 
 The two input synchronizer stages and the registered response account for three clocks in the local path. The optional filter requires two matching samples of the entire input tuple and adds two clocks. The response must be valid one full clock before peer capture. A wire delay in each direction also consumes setup margin. Check both the first capture and the half-period for every following bit with `v2.tool.timing`. The inactivity watchdog limits long idle intervals under asserted select. It is separate from the first-response budget. Open-drain output uses an external pull-up. An initial released one has no observable drive latency.
 
+With zero additional wire delay, use these minimum even serial periods. The first capture gap is a separate requirement. The clock must also stay within the inactivity timeout.
+
+| Reply width | Direct input | Two-sample filter |
+|---|---:|---:|
+| One bit | 2 clocks | 4 clocks |
+| Two to eight bits | 8 clocks | 12 clocks |
+
+At a two-clock period the filtered input can miss the entire request and still return status 03. Check an observable reply with an external peer. A released open-drain one alone cannot distinguish an accepted command from a missed one.
+
 ## Boot and status
 
 For the synchronous host, drive UI with one byte per rising chip edge. Keep UIO 7 low for commands and high for image bytes. Issue 01 to clear, 10 to begin, the complete image as data, and 02 to start. Hexadecimal 77 reads V2 status. The asynchronous host uses F7 under the V1 strobe rules. A late peer cannot rely on the chip detecting every early capture after synchronization.
@@ -60,7 +69,9 @@ Bits 3–6 stay asserted until the engine stops. A normal ready state is 03. The
 
 ## Image format
 
-Section 20 selects initial levels, enables and lane counts. Section 30 is optional and contains address zero, count four and these four little-endian words. Duplicate profiles, bad pin maps, missing table preload and malformed settings inhibit start.
+Section 20 selects initial levels, enables and lane counts. **Leave the reply pin disabled in this section.** For a checked image the enable mask is byte 4, counting from zero. The builder starts with all enables cleared. A conflicting bit can briefly drive the pin at START on the routed layout even with select inactive. The timing tool checks the image header, encoded framing, enable mask, group-zero schedule, response budget and watchdog. The loader itself accepts raw images that bypass the tool.
+
+Section 30 is optional and contains address zero, count four and these four little-endian words. Duplicate profiles, bad pin maps, missing table preload and malformed settings inhibit start.
 
 | Profile bits | Interpretation |
 |---|---|

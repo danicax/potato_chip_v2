@@ -29,10 +29,10 @@ map:
 	$(PY) -m v2.physical sweep --jobs $(JOBS)
 gates: map
 	$(PY) -m v2.challenge --mapped --map-report build/physical/results.json --output build/challenge.json
-verify: check formal host compare lab bench challenge stress protocols
+verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols
 # Exploratory runs regenerate their own reports instead of requiring the
 # candidate to match the previous frozen checkpoint before it can be tested.
-cycle: formal host compare lab bench challenge stress protocols gates
+cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols gates
 	$(PY) -m v2.iterate --output build/iteration.json
 .PHONY: shortlist
 shortlist:
@@ -79,3 +79,29 @@ registered-report:
 release:
 	@test -n "$(FINAL)" || { echo "Set FINAL to the repaired runs/wokwi/final directory"; exit 2; }
 	$(PY) -m physical.release "$(FINAL)"
+
+.PHONY: io-apps io-apps-after-lab
+io-apps:
+	$(PY) -m experiments.oe_apps --jobs $(JOBS)
+# Require lab to finish writing and validating the vectors, even with make -j.
+io-apps-after-lab: lab
+	$(PY) -m experiments.oe_apps --reuse
+
+.PHONY: startup io-regression io-proof io-map io-gates io-collect
+startup:
+	@test -n "$(FINAL)" || { echo "Set FINAL to the repaired runs/wokwi/final directory"; exit 2; }
+	$(PY) -m physical.startup "$(FINAL)"
+io-regression:
+	$(PY) -m v2.io_regression
+io-proof:
+	$(PY) -m experiments.registered_oe proof
+io-map:
+	$(PY) -m experiments.registered_oe map
+	$(PY) -m experiments.io_sweep prepare
+# Requires the base and sweep STA reports from the prepared guest.
+io-gates:
+	$(PY) -m experiments.io_sweep collect
+	$(PY) -m experiments.registered_oe gates
+	$(PY) -m experiments.registered_oe buffered-gates
+io-collect:
+	$(PY) -m experiments.registered_oe collect

@@ -72,6 +72,11 @@ def validate():
     from physical import collect, loads, release, rebuild
     from formal import integrated
     from experiments import registered
+    from experiments import registered_oe, oe_apps
+    from physical import startup
+    registered_oe.validate(read("registered-oe"))
+    startup.validate(read("startup"))
+    oe_apps.validate(read("oe-applications"))
     rebuild.validate(read("rebuild"))
     loads.validate(read("loads"))
     release.validate(read("release"))
@@ -218,6 +223,47 @@ def gate_checks(net):
              and r["frames"]==568 and r["clocks"]==133693,"wrong gate matrix data for "+name)
 
 
+def io_tables():
+    data=read("registered-oe")
+    s=read("startup")["summary"]
+    sweep=data["sweep"]
+    rows=sweep["scores"]
+    best=sweep["selected"]
+    names={"registered-oe-g3":"Unbuffered", "oe-0":"Mask buffers only",
+           "oe-1":"1 delay / pin", "oe-2":"2 delays / pin", "oe-3":"3 delays / pin"}
+    a='<h2>Registered data and enables</h2><p>Each pin has separate data and enable flip-flops. The smallest measured design above the 350 ps turn-on target uses two delays per enable and 24 buffers on the SRAM write masks. Negative hold slack still needs physical repair.</p>'
+    a+=table(["Mapped design","Logic µm²","Setup ns","Hold ns","Electrical violations","Data first (ps)","Layout trial"],[
+        [label,f'{data["area"]["logic_um2"]+rows[k]["cost_um2"]:,.0f}',f'{rows[k]["setup_ns"]:+.3f}',
+         f'{rows[k]["hold_ns"]:+.3f}',rows[k]["violations"],f'{rows[k]["turn_on_ns"]*1000:+.1f}',
+         "Selected" if k==best else "Higher cost" if rows[k]["eligible_for_layout"] else "Missed target"]
+        for k,label in names.items()])
+    a+='<p>All five maps use 3,089 flip-flops and three SRAMs. The selected map preserves 86,402 functional terminals. The delay target is an engineering choice. These estimates use an ideal clock.</p>'
+    apps=read("oe-applications")["result"]
+    counts=apps["counts"]
+    suite=data["regressions"]
+    b=suite["boundaries"]
+    cuts=sum(r["cuts"] for r in suite["reloads"])
+    active=sum(r["interrupts"] for r in suite["interrupts"])
+    e='<h2>START and recovery regressions</h2><p>On the routed design, preloading the reply pin as a firmware output can briefly enable that pin at START. No pulse appeared with the conflicting enable cleared. Delay simulation covers the original layout only.</p>'
+    e+=table(["Routed test","Observed","Affected pins","Peak width"],[
+        ["Unexpected output enable",f'{s["pulses"]} pulses in {s["replays"]:,} trials',
+         ", ".join(map(str,s["pins"])),f'{s["peak_ps"]:,} ps']])
+    e+='<p>The timing tool now rejects conflicting preloads and two-clock filtered transfers. A filtered clock needs two consecutive stable samples even for a one-bit reply. Both RTL designs ran the same peer and interruption traces.</p>'
+    e+=table(["Check","Scope","Outcome"],[
+        ["Timing admission","128 width pairs and seven clock periods",f'{b["accepted"]:,} accepted · {b["rejected"]:,} rejected'],
+        ["Accepted frames","Both bit orders and filter settings",f'{b["frames"]:,} passed per design'],
+        ["Too-fast filtered clock","Ready status despite no drive",f'{b["detected_missing"]} observable failures detected'],
+        ["Stale image settings","Watchdog, firmware budget and lane count","All three rejected · missed replies reproduced in RTL"],
+        ["Interrupted image","87 byte boundaries × five recovery methods",f'{cuts} passed per design'],
+        ["Live interruption","216 clocks × three stop methods × two filter settings",f'{active:,} passed per design'],
+        ["Registered G3 applications",f'{apps["checked_clocks"]:,} clocks · {apps["checked_reads"]:,} host reads',
+         f'{counts["required"]["pass"]} required · {counts["optional"]["pass"]} optional · {counts["explicit"]["pass"]} explicit alarms passed'],
+        ["Ambiguous alarm cases","Contradictory reference expectations",f'{counts["ambiguous"]["fail"]} failures retained and excluded'],
+        ["Selected gates","Zero delay with behavioral SRAM",f'{data["buffered_gates"]["frames"]} frames · {data["gate_handoffs"]["cases"]} handoffs'],
+        ["Integrated induction","Unrestricted SRAM reads",f'{data["proof"]["assertions"]} assertions proved']])
+    return a,e
+
+
 def release_tables():
     summary=read("release")["summary"]
     reg=read("registered")
@@ -313,6 +359,8 @@ def render():
         ["Variable-length frames","Passed","512 transactions over 128 length pairs"],
         ["Mapped gate replay","Passed","568 frames × 3 netlists, common modes at zero delay"],
         ["Repaired layout · static checks","Passed","Three extracted corners, electrical limits, LVS, precheck and gate replay"],
+        ["Conflicting pin preload","Failed","START can briefly enable the reply pin on the routed design"],
+        ["Registered data and enable","Pre-layout","568 frames, 224 handoffs and seven proofs passed. Hold remains open"],
         ["High reply on forced release","Failed","168 simulated dips in 1,008 timed releases on the routed design"],
         ["Integrated formal checks","Proved","Six clocked properties on each top level with arbitrary SRAM reads"],
         ["Registered reply trial","Open","Passes clocked proofs and mapped gate replay. Needs a new layout"],
@@ -333,8 +381,9 @@ def render():
     filter_arch,filter_tests=sensor_tables()
     route_arch,route_tests=route_tables()
     reply_arch,reply_tests=release_tables()
-    a+=route_arch+reply_arch+arch+filter_arch
-    e+=reply_tests+route_tests+filter_tests+tests
+    io_arch,io_tests=io_tables()
+    a+=io_arch+route_arch+reply_arch+arch+filter_arch
+    e+=io_tests+reply_tests+route_tests+filter_tests+tests
     links=" · ".join(f'<a href="../evidence/{p.name}">{escape(p.stem)}</a>' for p in sorted(EVIDENCE.glob("*.json")))
     return (ROOT/"docs/template.html").read_text().replace("{{designs}}",a).replace("{{evals}}",e).replace(
         "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",net["rtl_sha256"][:12])
