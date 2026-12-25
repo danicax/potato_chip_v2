@@ -1,0 +1,55 @@
+{
+  "name": "Tidal Latch Accumulator",
+  "purpose": "Fictional tide-gauge tag reader that folds matching commands into a running checksum and scrambles all others statelessly.",
+  "spec": "One active-high chip select per frame. The host sends 13 command bits, LSB first, sampled on falling CLK edges. The device then returns 7 reply bits, LSB first, each stable for host sampling on a falling CLK edge. DO is open drain: 0 pulls low, 1 releases to an external pull-up; released when idle. Let b = command bits 7..0; bits 12..8 are discarded. If (b & 145) == 129, y = ((b ^ 55) + old) & 255 and old = y. Otherwise y = (b ^ 90) & 255 and old is unchanged. Reply is y[6:0]; old keeps all 8 bits. old is 0 at reset and persists across chip selects.",
+  "input_bits": 13,
+  "output_bits": 7,
+  "falling": true,
+  "lsb": true,
+  "active_high": true,
+  "open_drain": true,
+  "pins": [
+    5,
+    2,
+    6,
+    0
+  ],
+  "mask": 145,
+  "tag": 129,
+  "k0": 90,
+  "k1": 55,
+  "vectors": [
+    [
+      4737,
+      54
+    ],
+    [
+      2852,
+      126
+    ],
+    [
+      1518,
+      52
+    ],
+    [
+      7371,
+      50
+    ],
+    [
+      897,
+      104
+    ],
+    [
+      6033,
+      75
+    ],
+    [
+      2799,
+      64
+    ],
+    [
+      7972,
+      126
+    ]
+  ]
+}
