@@ -1,0 +1,55 @@
+--- reaction.sv
++++ reaction.sv
+@@ -45,13 +45,23 @@
+     end
+     wire unique_pins = di < 7 && ck < 7 && cs < 7 && dout < 7 &&
+         di != ck && di != cs && di != dout && ck != cs && ck != dout && cs != dout;
+-    assign cfg_ok = unique_pins && cfg[119:103] == 0 &&
++    // Two independent opt-in primitives. A level request uses the same
++    // synchronized input for sample and qualification. The second mode
++    // advances the output after the peer captures each response bit.
++    wire held = EXT && cfg[103];
++    wire advance = EXT && cfg[104];
++    wire request_level = pins[ck] ^ negative;
++    wire held_ok = held && !advance && armed && route == 0 &&
++                   last_in == 0 && last_out == 0 && timeout == 0;
++    assign cfg_ok = unique_pins && cfg[119:105] == 0 &&
++        (EXT || cfg[104:103] == 0) && (!held || held_ok) &&
+         (EXT || cfg[23:0] == 24'h077688) && (VARIANT != 0 || !cfg[102]) &&
+-        (!use_table || (TABLE && &initialized)) && timeout != 0;
++        (!use_table || (TABLE && &initialized)) && (held_ok || timeout != 0);
+     assign owned = active ? (7'b1 << dout) : 0;
+     // A two-identical-sample filter is optional. Qualify all three inputs
+     // together, so the sampled data belongs to the qualified edge.
+-    wire [2:0] raw = {pins[cs] ^ high_select, pins[ck] ^ negative, pins[di]};
++    wire [2:0] raw = held ? {~request_level, request_level, 1'b0} :
++                            {pins[cs] ^ high_select, request_level, pins[di]};
+     reg [2:0] sample, stable;
+     reg prior, ready;
+     wire [2:0] sampled = filter_on ? stable : raw;
+@@ -82,7 +92,7 @@
+     wire grant = (pending && !waiting) || (rx_valid && take);
+     wire emit_result = hit || (tx && grant);
+     wire [7:0] result = hit ? local_result : answer;
+-    wire idle_limit = selected && !rise && !fall && age == timeout - 1'b1;
++    wire idle_limit = !held && selected && !rise && !fall && age == timeout - 1'b1;
+     wire out_bit = little ? shifter[0] : shifter[7];
+     assign driving = active && enabled && !(drain && out_bit);
+     assign reply = !drain && out_bit;
+@@ -144,7 +154,7 @@
+                     else nout <= nout + 1'b1;
+                 end
+                 if (fall && enabled && done) enabled <= 0;
+-                else if (fall && enabled && nout != 0)
++                else if (enabled && (advance ? (rise && !done && nout != last_out) : (fall && nout != 0)))
+                     shifter <= little ? shifter >> 1 : shifter << 1;
+             end
+             if (hit && mode[1]) acc <= local_result;
+@@ -157,6 +167,7 @@
+                 if (selected && !discard && !idle_limit && !(pending && rise)) begin
+                     shifter <= little ? result : result << (7-last_out);
+                     enabled <= 1;
++                    if (held) done <= 1;
+                 end else if (pending && rise) missed <= 1;
+             end else if (ask || (pending && !discard)) begin
+                 pending <= 1;

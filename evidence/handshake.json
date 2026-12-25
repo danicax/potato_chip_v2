@@ -1,0 +1,1250 @@
+{
+  "hz": 48000000,
+  "level": "closed-loop Verilator RTL, pre-edge digital pin samples",
+  "active_firmware_lanes": 1,
+  "groups": 3,
+  "sources": {
+    "chip/rtl/tt_lanes.sv": "30c9e1d8d0e28622800fb16f89f6f38927aadb6ea778e67dce44b4d34af60139",
+    "chip/rtl/lane_group.sv": "b0dce8496e11a20062f56ef6a303840df91587e4f3d1731fd66684f942886936",
+    "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+    "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+    "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+    "tests/pins.cpp": "a7bdf983905db896778d411cc835e46e179df7e402554930ce4f28c99b731e52",
+    "v2/builder.py": "c523ba0f126cdc3218c287fdef03d41b329addc70e0964ec2cf6d85082b74390",
+    "v2/handshake.py": "8f92b5735945479e32c454f0c0e79dd70b76372a809292978956ae3376cb4c82"
+  },
+  "rows": [
+    {
+      "design": "s13",
+      "image_bytes": 37,
+      "required_signal_pads": 2,
+      "sample_input": 1,
+      "secondary_request_input": null,
+      "ignored_data_input": null,
+      "output": 3,
+      "fastest": {
+        "rise_skew": 0,
+        "fall_skew": 0,
+        "hold": 1,
+        "idle": 1,
+        "requested": 513,
+        "completed": 513,
+        "wire_failure": null,
+        "status": 3,
+        "serial_abort": false,
+        "worst_assert": 4,
+        "worst_release": 4,
+        "period_clocks": 10.0,
+        "rate_hz": 4800000
+      },
+      "skew": [
+        {
+          "rise_skew": -1,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 12.0,
+          "rate_hz": 4000000
+        },
+        {
+          "rise_skew": -1,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 5,
+          "worst_release": 4,
+          "period_clocks": 11.0,
+          "rate_hz": 4363636
+        },
+        {
+          "rise_skew": -1,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 5,
+          "worst_release": 4,
+          "period_clocks": 11.0,
+          "rate_hz": 4363636
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 5,
+          "period_clocks": 11.0,
+          "rate_hz": 4363636
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 10.0,
+          "rate_hz": 4800000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 10.0,
+          "rate_hz": 4800000
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 5,
+          "period_clocks": 11.0,
+          "rate_hz": 4363636
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 10.0,
+          "rate_hz": 4800000
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 10.0,
+          "rate_hz": 4800000
+        },
+        {
+          "rise_skew": 2,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 10.0,
+          "rate_hz": 4800000
+        }
+      ],
+      "holds": [
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 13.0,
+          "rate_hz": 3692308
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 3,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 15.0,
+          "rate_hz": 3200000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 17,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 29.0,
+          "rate_hz": 1655172
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 240,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 252.0,
+          "rate_hz": 190476
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 249,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 261.0,
+          "rate_hz": 183908
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 250,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 262.0,
+          "rate_hz": 183206
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 251,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 263.0,
+          "rate_hz": 182510
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 252,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 264.0,
+          "rate_hz": 181818
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 253,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 265.0,
+          "rate_hz": 181132
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 254,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 266.0,
+          "rate_hz": 180451
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 255,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 267.0,
+          "rate_hz": 179775
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 256,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 268.0,
+          "rate_hz": 179104
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 512,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 3,
+          "serial_abort": false,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 524.0,
+          "rate_hz": 91603
+        }
+      ],
+      "longest_wire_hold_tested": 512,
+      "reset": [
+        {
+          "control": "deselect",
+          "stage": "pending",
+          "released_next_edge": true,
+          "reloaded": [
+            4,
+            4
+          ]
+        },
+        {
+          "control": "deselect",
+          "stage": "driving",
+          "released_next_edge": true,
+          "reloaded": [
+            4,
+            4
+          ]
+        },
+        {
+          "control": "reset",
+          "stage": "pending",
+          "released_next_edge": true,
+          "reloaded": [
+            4,
+            4
+          ]
+        },
+        {
+          "control": "reset",
+          "stage": "driving",
+          "released_next_edge": true,
+          "reloaded": [
+            4,
+            4
+          ]
+        }
+      ],
+      "withdrawn": [
+        {
+          "width": 1,
+          "ack_low_at": [
+            4,
+            5
+          ],
+          "after_withdrawal": true
+        },
+        {
+          "width": 2,
+          "ack_low_at": [
+            4,
+            5
+          ],
+          "after_withdrawal": true
+        }
+      ]
+    },
+    {
+      "design": "extended",
+      "image_bytes": 52,
+      "required_signal_pads": 3,
+      "sample_input": 1,
+      "secondary_request_input": 2,
+      "ignored_data_input": 0,
+      "output": 3,
+      "fastest": {
+        "rise_skew": 0,
+        "fall_skew": 0,
+        "hold": 1,
+        "idle": 1,
+        "requested": 513,
+        "completed": 513,
+        "wire_failure": null,
+        "status": 67,
+        "serial_abort": true,
+        "worst_assert": 3,
+        "worst_release": 3,
+        "period_clocks": 8.0,
+        "rate_hz": 6000000
+      },
+      "skew": [
+        {
+          "rise_skew": -1,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 4,
+          "worst_release": 3,
+          "period_clocks": 9.0,
+          "rate_hz": 5333333
+        },
+        {
+          "rise_skew": -1,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 4,
+          "worst_release": 3,
+          "period_clocks": 9.0,
+          "rate_hz": 5333333
+        },
+        {
+          "rise_skew": -1,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 4,
+          "worst_release": 4,
+          "period_clocks": 10.0,
+          "rate_hz": 4800000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 8.0,
+          "rate_hz": 6000000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 8.0,
+          "rate_hz": 6000000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 4,
+          "period_clocks": 9.0,
+          "rate_hz": 5333333
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 0,
+          "wire_failure": "missing_ack",
+          "status": 3,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 0,
+          "wire_failure": "missing_ack",
+          "status": 3,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 0,
+          "wire_failure": "missing_ack",
+          "status": 3,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 2,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 0,
+          "wire_failure": "missing_ack",
+          "status": 3,
+          "serial_abort": false
+        }
+      ],
+      "holds": [
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 11.0,
+          "rate_hz": 4363636
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 3,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 13.0,
+          "rate_hz": 3692308
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 17,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 27.0,
+          "rate_hz": 1777778
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 240,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 250.0,
+          "rate_hz": 192000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 249,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 259.0,
+          "rate_hz": 185328
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 250,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 260.0,
+          "rate_hz": 184615
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 251,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 261.0,
+          "rate_hz": 183908
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 252,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 3,
+          "worst_release": 3,
+          "period_clocks": 262.0,
+          "rate_hz": 183206
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 253,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "premature_release",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 254,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "premature_release",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 255,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "premature_release",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 256,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "release_without_withdrawal",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 512,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "release_without_withdrawal",
+          "status": 35,
+          "serial_abort": false
+        }
+      ],
+      "longest_wire_hold_tested": 252,
+      "reset": [
+        {
+          "control": "deselect",
+          "stage": "pending",
+          "released_next_edge": true,
+          "reloaded": [
+            3,
+            3
+          ]
+        },
+        {
+          "control": "deselect",
+          "stage": "driving",
+          "released_next_edge": true,
+          "reloaded": [
+            3,
+            3
+          ]
+        },
+        {
+          "control": "reset",
+          "stage": "pending",
+          "released_next_edge": true,
+          "reloaded": [
+            3,
+            3
+          ]
+        },
+        {
+          "control": "reset",
+          "stage": "driving",
+          "released_next_edge": true,
+          "reloaded": [
+            3,
+            3
+          ]
+        }
+      ],
+      "withdrawn": [
+        {
+          "width": 1,
+          "ack_low_at": [
+            3
+          ],
+          "after_withdrawal": true
+        },
+        {
+          "width": 2,
+          "ack_low_at": [
+            3,
+            4
+          ],
+          "after_withdrawal": true
+        }
+      ]
+    },
+    {
+      "design": "filtered",
+      "image_bytes": 52,
+      "required_signal_pads": 3,
+      "sample_input": 1,
+      "secondary_request_input": 2,
+      "ignored_data_input": 0,
+      "output": 3,
+      "fastest": {
+        "rise_skew": 0,
+        "fall_skew": 0,
+        "hold": 1,
+        "idle": 1,
+        "requested": 513,
+        "completed": 513,
+        "wire_failure": null,
+        "status": 67,
+        "serial_abort": true,
+        "worst_assert": 5,
+        "worst_release": 5,
+        "period_clocks": 12.0,
+        "rate_hz": 4000000
+      },
+      "skew": [
+        {
+          "rise_skew": -1,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 6,
+          "worst_release": 6,
+          "period_clocks": 14.0,
+          "rate_hz": 3428571
+        },
+        {
+          "rise_skew": -1,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 6,
+          "worst_release": 5,
+          "period_clocks": 13.0,
+          "rate_hz": 3692308
+        },
+        {
+          "rise_skew": -1,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 6,
+          "worst_release": 6,
+          "period_clocks": 14.0,
+          "rate_hz": 3428571
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 6,
+          "period_clocks": 13.0,
+          "rate_hz": 3692308
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 12.0,
+          "rate_hz": 4000000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 6,
+          "period_clocks": 13.0,
+          "rate_hz": 3692308
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": -1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 6,
+          "worst_release": 6,
+          "period_clocks": 14.0,
+          "rate_hz": 3428571
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 6,
+          "worst_release": 5,
+          "period_clocks": 13.0,
+          "rate_hz": 3692308
+        },
+        {
+          "rise_skew": 1,
+          "fall_skew": 1,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 16,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 6,
+          "worst_release": 6,
+          "period_clocks": 14.0,
+          "rate_hz": 3428571
+        },
+        {
+          "rise_skew": 2,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 1,
+          "requested": 16,
+          "completed": 0,
+          "wire_failure": "missing_ack",
+          "status": 3,
+          "serial_abort": false
+        }
+      ],
+      "holds": [
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 1,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 15.0,
+          "rate_hz": 3200000
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 3,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 17.0,
+          "rate_hz": 2823529
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 17,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 31.0,
+          "rate_hz": 1548387
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 240,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 254.0,
+          "rate_hz": 188976
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 249,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 263.0,
+          "rate_hz": 182510
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 250,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": null,
+          "status": 67,
+          "serial_abort": true,
+          "worst_assert": 5,
+          "worst_release": 5,
+          "period_clocks": 264.0,
+          "rate_hz": 181818
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 251,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": "inactivity_timeout",
+          "status": 35,
+          "serial_abort": false,
+          "worst_assert": 5,
+          "worst_release": 4
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 252,
+          "idle": 4,
+          "requested": 1,
+          "completed": 1,
+          "wire_failure": "inactivity_timeout",
+          "status": 35,
+          "serial_abort": false,
+          "worst_assert": 5,
+          "worst_release": 3
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 253,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "premature_release",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 254,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "premature_release",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 255,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "premature_release",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 256,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "release_without_withdrawal",
+          "status": 35,
+          "serial_abort": false
+        },
+        {
+          "rise_skew": 0,
+          "fall_skew": 0,
+          "hold": 512,
+          "idle": 4,
+          "requested": 1,
+          "completed": 0,
+          "wire_failure": "release_without_withdrawal",
+          "status": 35,
+          "serial_abort": false
+        }
+      ],
+      "longest_wire_hold_tested": 250,
+      "reset": [
+        {
+          "control": "deselect",
+          "stage": "pending",
+          "released_next_edge": true,
+          "reloaded": [
+            5,
+            5
+          ]
+        },
+        {
+          "control": "deselect",
+          "stage": "driving",
+          "released_next_edge": true,
+          "reloaded": [
+            5,
+            5
+          ]
+        },
+        {
+          "control": "reset",
+          "stage": "pending",
+          "released_next_edge": true,
+          "reloaded": [
+            5,
+            5
+          ]
+        },
+        {
+          "control": "reset",
+          "stage": "driving",
+          "released_next_edge": true,
+          "reloaded": [
+            5,
+            5
+          ]
+        }
+      ],
+      "withdrawn": [
+        {
+          "width": 1,
+          "ack_low_at": [],
+          "after_withdrawal": false
+        },
+        {
+          "width": 2,
+          "ack_low_at": [
+            5,
+            6
+          ],
+          "after_withdrawal": true
+        }
+      ]
+    }
+  ],
+  "protocol": "REQ high, ACK low, REQ low, ACK high by release. Open-drain ACK with ideal pull-up.",
+  "timing": "Fastest tested rate with one peer cycle after each observed ACK edge. No pad, RC or analog delay.",
+  "skew": "Positive skew delays SELECT relative to CK. Negative delays CK. Each edge varies independently.",
+  "limits": [
+    "V2 fans one REQ to two pins, and reserves an unused data input. Keep it stable for the filtered mode.",
+    "A completed wire handshake ends the serial frame without a reply capture. V2 sets sticky abort (status 0x43).",
+    "The V2 inactivity counter limits REQ hold. A timed-out release never qualifies as a normal transfer.",
+    "A request must stay high until ACK. Withdrawn-pulse tests deliberately violate this contract."
+  ]
+}

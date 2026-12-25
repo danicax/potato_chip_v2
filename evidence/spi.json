@@ -1,0 +1,1540 @@
+{
+  "level": "RTL, external digital pins",
+  "hz": 48000000,
+  "contract": "8 MSB-first MOSI command bits, 8 MISO bits equal to command XOR 0xa5. 12 clocks CS high. Require 1 clock setup and hold at each reply capture and release within 4 clocks of CS high. MISO may drive after the last command capture, even before the next launch. Half-period CS lead. The 6-clock stress is characterized separately. No analog timing model.",
+  "samples": "For all 4 modes, 256 values in each of 4 phases at 8 and 6 clocks/bit without a pause. 8 representative values in 4 phases elsewhere. Abort after 1..15 bit cells, followed by a complete transaction without reset.",
+  "sources": {
+    "v2/spi_modes.py": "f806332a986d1a6990be1dd8c07466ba9ddcb0d20db44ac50fb28918bfd1f4ae",
+    "v2/baseline.py": "cb2a265cc6836da539c31e4ac54ff629d04b06e318f4a4357f754197e135b315",
+    "v2/builder.py": "c523ba0f126cdc3218c287fdef03d41b329addc70e0964ec2cf6d85082b74390",
+    "v2/sim.py": "2bb2d8d2e43d460bd377c846e66380747d96dedc6950bcf6dcf8fc404d3a4853",
+    "arch/latency/fused.py": "3a6c132b68d29f02848e2fdb76aca8778d8271a4cb618636e49dcc0e2d6624da",
+    "tests/pins.cpp": "a7bdf983905db896778d411cc835e46e179df7e402554930ce4f28c99b731e52",
+    "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+    "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+    "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86",
+    "chip/rtl/tt_lanes.sv": "30c9e1d8d0e28622800fb16f89f6f38927aadb6ea778e67dce44b4d34af60139",
+    "chip/rtl/lane_group.sv": "b0dce8496e11a20062f56ef6a303840df91587e4f3d1731fd66684f942886936",
+    "pulse/rtl/sram_256x32_sim.v": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd"
+  },
+  "rows": [
+    {
+      "design": "s13",
+      "mode": 0,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "c5c2f0b02788067442840670150c743cc3d4c8d599477bed1707003439a6a3d0",
+      "image_sha256": "54eeb13dea75eca457d20e3177178f3d4a7808a2456780674aca70bf24193e28"
+    },
+    {
+      "design": "firmware",
+      "mode": 0,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "c5c2f0b02788067442840670150c743cc3d4c8d599477bed1707003439a6a3d0",
+      "image_sha256": "7da494e01bb71fd1e672a357116eb33ca3a4cc98190dfb558c113ebeeb9c3f42"
+    },
+    {
+      "design": "firmware4",
+      "mode": 0,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 256,
+        "4": 256,
+        "5": 256,
+        "6": 256
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 256,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "c5c2f0b02788067442840670150c743cc3d4c8d599477bed1707003439a6a3d0",
+      "image_sha256": "35495464dad4baa345106a604c6836b34585eafcbcccefb53f2fe69741053ad9"
+    },
+    {
+      "design": "rules",
+      "mode": 0,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "c5c2f0b02788067442840670150c743cc3d4c8d599477bed1707003439a6a3d0",
+      "image_sha256": "c2f03da8754204ae1ff490324015ebb9e7d167f01275c9da02e10b871e2927b9"
+    },
+    {
+      "design": "s13",
+      "mode": 0,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ada73773e5656d8c434b69edc06a3b5fd1628fe720358b7099ddb995d8236b57",
+      "image_sha256": "54eeb13dea75eca457d20e3177178f3d4a7808a2456780674aca70bf24193e28"
+    },
+    {
+      "design": "firmware",
+      "mode": 0,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ada73773e5656d8c434b69edc06a3b5fd1628fe720358b7099ddb995d8236b57",
+      "image_sha256": "7da494e01bb71fd1e672a357116eb33ca3a4cc98190dfb558c113ebeeb9c3f42"
+    },
+    {
+      "design": "firmware4",
+      "mode": 0,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 8,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ada73773e5656d8c434b69edc06a3b5fd1628fe720358b7099ddb995d8236b57",
+      "image_sha256": "35495464dad4baa345106a604c6836b34585eafcbcccefb53f2fe69741053ad9"
+    },
+    {
+      "design": "rules",
+      "mode": 0,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ada73773e5656d8c434b69edc06a3b5fd1628fe720358b7099ddb995d8236b57",
+      "image_sha256": "c2f03da8754204ae1ff490324015ebb9e7d167f01275c9da02e10b871e2927b9"
+    },
+    {
+      "design": "s13",
+      "mode": 0,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ba2c83192cc7ad29e0a8aee53fc586d65b23425a68a9ef1e5a4d8a117b770d32",
+      "image_sha256": "54eeb13dea75eca457d20e3177178f3d4a7808a2456780674aca70bf24193e28"
+    },
+    {
+      "design": "firmware",
+      "mode": 0,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ba2c83192cc7ad29e0a8aee53fc586d65b23425a68a9ef1e5a4d8a117b770d32",
+      "image_sha256": "e76c6c77d6619c7d47943f8475effe52fa4e00c95839cdabe8e6b9c2dad3f13e"
+    },
+    {
+      "design": "firmware4",
+      "mode": 0,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ba2c83192cc7ad29e0a8aee53fc586d65b23425a68a9ef1e5a4d8a117b770d32",
+      "image_sha256": "9d45913b0cb23d12c73a2f24f53d22bce29b1f44070c3f23f12e5d7d9d728617"
+    },
+    {
+      "design": "rules",
+      "mode": 0,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "ba2c83192cc7ad29e0a8aee53fc586d65b23425a68a9ef1e5a4d8a117b770d32",
+      "image_sha256": "7e3f8ae461f55a284d235705d76390c21d5533ff6c37b3c2b5d5df8d815b5df9"
+    },
+    {
+      "design": "s13",
+      "mode": 0,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "3750e18e4e468f4a3a426b53992dc48d2837e29b871f242f937be3c39d4227e2",
+      "image_sha256": "54eeb13dea75eca457d20e3177178f3d4a7808a2456780674aca70bf24193e28"
+    },
+    {
+      "design": "firmware",
+      "mode": 0,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "3750e18e4e468f4a3a426b53992dc48d2837e29b871f242f937be3c39d4227e2",
+      "image_sha256": "db4b60eac5690f6a1dcbb1adf5cb4d980a9170235a2b901cf4bd1ea05e249a60"
+    },
+    {
+      "design": "firmware4",
+      "mode": 0,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "blocked": "needs at least 7 clocks including setup",
+      "total": 0,
+      "passed": 0
+    },
+    {
+      "design": "rules",
+      "mode": 0,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "3750e18e4e468f4a3a426b53992dc48d2837e29b871f242f937be3c39d4227e2",
+      "image_sha256": "8e5252325fed672370ad61c44cdc7657143c896c23708a3ea49ae9b23ecdb347"
+    },
+    {
+      "design": "s13",
+      "mode": 1,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "1f70dd235f7bb70687befbb10e7634399be12f48f1df7cd969a139dd8b5b687f",
+      "image_sha256": "85bd077a6c07755c631635da906353d421372e6f0bdae8350e6be685a9fa8cbb"
+    },
+    {
+      "design": "firmware",
+      "mode": 1,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "1f70dd235f7bb70687befbb10e7634399be12f48f1df7cd969a139dd8b5b687f",
+      "image_sha256": "38ba137c7bd8f72403c8bfdf1e0144f219c3b1a891717b57c44ceb2ec94e6f13"
+    },
+    {
+      "design": "firmware4",
+      "mode": 1,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 256,
+        "4": 256,
+        "5": 256,
+        "6": 256
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 256,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "1f70dd235f7bb70687befbb10e7634399be12f48f1df7cd969a139dd8b5b687f",
+      "image_sha256": "15b4c95cd27c7eb7e33383787dab5557d04cb1e705af4e39b97442af5d9be191"
+    },
+    {
+      "design": "rules",
+      "mode": 1,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "1f70dd235f7bb70687befbb10e7634399be12f48f1df7cd969a139dd8b5b687f",
+      "image_sha256": "e9534af568fb5647ea463bbf4f4d5a9a5e97e3231d56779175b7905c7ed27a4c"
+    },
+    {
+      "design": "s13",
+      "mode": 1,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "782ef08c79188defc117b77c20ebfd4c9872859c1c70d0973e70941aa33f2c7b",
+      "image_sha256": "85bd077a6c07755c631635da906353d421372e6f0bdae8350e6be685a9fa8cbb"
+    },
+    {
+      "design": "firmware",
+      "mode": 1,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "782ef08c79188defc117b77c20ebfd4c9872859c1c70d0973e70941aa33f2c7b",
+      "image_sha256": "38ba137c7bd8f72403c8bfdf1e0144f219c3b1a891717b57c44ceb2ec94e6f13"
+    },
+    {
+      "design": "firmware4",
+      "mode": 1,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "782ef08c79188defc117b77c20ebfd4c9872859c1c70d0973e70941aa33f2c7b",
+      "image_sha256": "15b4c95cd27c7eb7e33383787dab5557d04cb1e705af4e39b97442af5d9be191"
+    },
+    {
+      "design": "rules",
+      "mode": 1,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "782ef08c79188defc117b77c20ebfd4c9872859c1c70d0973e70941aa33f2c7b",
+      "image_sha256": "e9534af568fb5647ea463bbf4f4d5a9a5e97e3231d56779175b7905c7ed27a4c"
+    },
+    {
+      "design": "s13",
+      "mode": 1,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "088e4f79799af5bf99277b5719c2261880a9ee9cc2d5fccaf8553311055dc389",
+      "image_sha256": "85bd077a6c07755c631635da906353d421372e6f0bdae8350e6be685a9fa8cbb"
+    },
+    {
+      "design": "firmware",
+      "mode": 1,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "088e4f79799af5bf99277b5719c2261880a9ee9cc2d5fccaf8553311055dc389",
+      "image_sha256": "4036657e68cdd11961d805a1c3cda720e4d1e0f11892ed1c1124fcbbe3abb716"
+    },
+    {
+      "design": "firmware4",
+      "mode": 1,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "088e4f79799af5bf99277b5719c2261880a9ee9cc2d5fccaf8553311055dc389",
+      "image_sha256": "9252a628b5261d95d317796a5083f497dc4670fc7e2d4332ecde58cb81d77208"
+    },
+    {
+      "design": "rules",
+      "mode": 1,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "088e4f79799af5bf99277b5719c2261880a9ee9cc2d5fccaf8553311055dc389",
+      "image_sha256": "f332e98b8aae5a5e36410753d3364e5e85c02bf7e2bedd40c154ff3a949cb801"
+    },
+    {
+      "design": "s13",
+      "mode": 1,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "1233da5af81a1252f6c1ebcd7b80a74922d19e2b4e14d1b4eda0864ebcf227d6",
+      "image_sha256": "85bd077a6c07755c631635da906353d421372e6f0bdae8350e6be685a9fa8cbb"
+    },
+    {
+      "design": "firmware",
+      "mode": 1,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "1233da5af81a1252f6c1ebcd7b80a74922d19e2b4e14d1b4eda0864ebcf227d6",
+      "image_sha256": "b26b0880022234fd3a7a8d35fdcfefff20f20010abc450c9b8a6b70fe4a32b81"
+    },
+    {
+      "design": "firmware4",
+      "mode": 1,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "blocked": "needs at least 7 clocks including setup",
+      "total": 0,
+      "passed": 0
+    },
+    {
+      "design": "rules",
+      "mode": 1,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "1233da5af81a1252f6c1ebcd7b80a74922d19e2b4e14d1b4eda0864ebcf227d6",
+      "image_sha256": "6d17871064d18ea63f98dd11e55f4d25f5cce8881921b3e2f2b9056bcf639e2d"
+    },
+    {
+      "design": "s13",
+      "mode": 2,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "459d712c7c7e4dea3d5029a28c93294e9bee63e39786761414c05e21967e114f",
+      "image_sha256": "8f6cb78cefe42bc38b9fa4d5eea46375cec4086219c21c4ab2fe044cbeb87e71"
+    },
+    {
+      "design": "firmware",
+      "mode": 2,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "459d712c7c7e4dea3d5029a28c93294e9bee63e39786761414c05e21967e114f",
+      "image_sha256": "38ba137c7bd8f72403c8bfdf1e0144f219c3b1a891717b57c44ceb2ec94e6f13"
+    },
+    {
+      "design": "firmware4",
+      "mode": 2,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 256,
+        "4": 256,
+        "5": 256,
+        "6": 256
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 256,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "459d712c7c7e4dea3d5029a28c93294e9bee63e39786761414c05e21967e114f",
+      "image_sha256": "15b4c95cd27c7eb7e33383787dab5557d04cb1e705af4e39b97442af5d9be191"
+    },
+    {
+      "design": "rules",
+      "mode": 2,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "459d712c7c7e4dea3d5029a28c93294e9bee63e39786761414c05e21967e114f",
+      "image_sha256": "e9534af568fb5647ea463bbf4f4d5a9a5e97e3231d56779175b7905c7ed27a4c"
+    },
+    {
+      "design": "s13",
+      "mode": 2,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "aa733345a2dbe1b93ad864a7c7460b393028f1b7855a8eea50226c1cd8ca90f5",
+      "image_sha256": "8f6cb78cefe42bc38b9fa4d5eea46375cec4086219c21c4ab2fe044cbeb87e71"
+    },
+    {
+      "design": "firmware",
+      "mode": 2,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "aa733345a2dbe1b93ad864a7c7460b393028f1b7855a8eea50226c1cd8ca90f5",
+      "image_sha256": "38ba137c7bd8f72403c8bfdf1e0144f219c3b1a891717b57c44ceb2ec94e6f13"
+    },
+    {
+      "design": "firmware4",
+      "mode": 2,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 8,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "aa733345a2dbe1b93ad864a7c7460b393028f1b7855a8eea50226c1cd8ca90f5",
+      "image_sha256": "15b4c95cd27c7eb7e33383787dab5557d04cb1e705af4e39b97442af5d9be191"
+    },
+    {
+      "design": "rules",
+      "mode": 2,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "aa733345a2dbe1b93ad864a7c7460b393028f1b7855a8eea50226c1cd8ca90f5",
+      "image_sha256": "e9534af568fb5647ea463bbf4f4d5a9a5e97e3231d56779175b7905c7ed27a4c"
+    },
+    {
+      "design": "s13",
+      "mode": 2,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "96b073d37f9fa1e61223c2683cb62d9f9d0157bbeebfb7b26b990e3661ff41e6",
+      "image_sha256": "8f6cb78cefe42bc38b9fa4d5eea46375cec4086219c21c4ab2fe044cbeb87e71"
+    },
+    {
+      "design": "firmware",
+      "mode": 2,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "96b073d37f9fa1e61223c2683cb62d9f9d0157bbeebfb7b26b990e3661ff41e6",
+      "image_sha256": "4036657e68cdd11961d805a1c3cda720e4d1e0f11892ed1c1124fcbbe3abb716"
+    },
+    {
+      "design": "firmware4",
+      "mode": 2,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "96b073d37f9fa1e61223c2683cb62d9f9d0157bbeebfb7b26b990e3661ff41e6",
+      "image_sha256": "9252a628b5261d95d317796a5083f497dc4670fc7e2d4332ecde58cb81d77208"
+    },
+    {
+      "design": "rules",
+      "mode": 2,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "96b073d37f9fa1e61223c2683cb62d9f9d0157bbeebfb7b26b990e3661ff41e6",
+      "image_sha256": "f332e98b8aae5a5e36410753d3364e5e85c02bf7e2bedd40c154ff3a949cb801"
+    },
+    {
+      "design": "s13",
+      "mode": 2,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "564e61b15d6cf79b95551395d17d25afc401b171412d25523db88aad6216820d",
+      "image_sha256": "8f6cb78cefe42bc38b9fa4d5eea46375cec4086219c21c4ab2fe044cbeb87e71"
+    },
+    {
+      "design": "firmware",
+      "mode": 2,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "564e61b15d6cf79b95551395d17d25afc401b171412d25523db88aad6216820d",
+      "image_sha256": "b26b0880022234fd3a7a8d35fdcfefff20f20010abc450c9b8a6b70fe4a32b81"
+    },
+    {
+      "design": "firmware4",
+      "mode": 2,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "blocked": "needs at least 7 clocks including setup",
+      "total": 0,
+      "passed": 0
+    },
+    {
+      "design": "rules",
+      "mode": 2,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "564e61b15d6cf79b95551395d17d25afc401b171412d25523db88aad6216820d",
+      "image_sha256": "6d17871064d18ea63f98dd11e55f4d25f5cce8881921b3e2f2b9056bcf639e2d"
+    },
+    {
+      "design": "s13",
+      "mode": 3,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2eb3626af3cb7c55134d7fbf7602865377dddcb204b9b883130c006316f53a0c",
+      "image_sha256": "4ca82c8b7186ccce852834a55b00310230640147e90e68419c5c5185df3fa1d9"
+    },
+    {
+      "design": "firmware",
+      "mode": 3,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2eb3626af3cb7c55134d7fbf7602865377dddcb204b9b883130c006316f53a0c",
+      "image_sha256": "7da494e01bb71fd1e672a357116eb33ca3a4cc98190dfb558c113ebeeb9c3f42"
+    },
+    {
+      "design": "firmware4",
+      "mode": 3,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 256,
+        "4": 256,
+        "5": 256,
+        "6": 256
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 256,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2eb3626af3cb7c55134d7fbf7602865377dddcb204b9b883130c006316f53a0c",
+      "image_sha256": "35495464dad4baa345106a604c6836b34585eafcbcccefb53f2fe69741053ad9"
+    },
+    {
+      "design": "rules",
+      "mode": 3,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "3": 1024
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 1024,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2eb3626af3cb7c55134d7fbf7602865377dddcb204b9b883130c006316f53a0c",
+      "image_sha256": "c2f03da8754204ae1ff490324015ebb9e7d167f01275c9da02e10b871e2927b9"
+    },
+    {
+      "design": "s13",
+      "mode": 3,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2e452e500b195f329e43dfeabdb089471e19c53b3b9749c97af73d6b798281fa",
+      "image_sha256": "4ca82c8b7186ccce852834a55b00310230640147e90e68419c5c5185df3fa1d9"
+    },
+    {
+      "design": "firmware",
+      "mode": 3,
+      "lanes": 1,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2e452e500b195f329e43dfeabdb089471e19c53b3b9749c97af73d6b798281fa",
+      "image_sha256": "7da494e01bb71fd1e672a357116eb33ca3a4cc98190dfb558c113ebeeb9c3f42"
+    },
+    {
+      "design": "firmware4",
+      "mode": 3,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2e452e500b195f329e43dfeabdb089471e19c53b3b9749c97af73d6b798281fa",
+      "image_sha256": "35495464dad4baa345106a604c6836b34585eafcbcccefb53f2fe69741053ad9"
+    },
+    {
+      "design": "rules",
+      "mode": 3,
+      "lanes": 4,
+      "period": 8,
+      "extra_idle": 8,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "2e452e500b195f329e43dfeabdb089471e19c53b3b9749c97af73d6b798281fa",
+      "image_sha256": "c2f03da8754204ae1ff490324015ebb9e7d167f01275c9da02e10b871e2927b9"
+    },
+    {
+      "design": "s13",
+      "mode": 3,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "4": 32
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "6a1ce28646c1b0d50ae915f884329980085f9d08e689be5dc0dbd86fad4e2334",
+      "image_sha256": "4ca82c8b7186ccce852834a55b00310230640147e90e68419c5c5185df3fa1d9"
+    },
+    {
+      "design": "firmware",
+      "mode": 3,
+      "lanes": 1,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "6a1ce28646c1b0d50ae915f884329980085f9d08e689be5dc0dbd86fad4e2334",
+      "image_sha256": "e76c6c77d6619c7d47943f8475effe52fa4e00c95839cdabe8e6b9c2dad3f13e"
+    },
+    {
+      "design": "firmware4",
+      "mode": 3,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "worst": 6,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "6a1ce28646c1b0d50ae915f884329980085f9d08e689be5dc0dbd86fad4e2334",
+      "image_sha256": "9d45913b0cb23d12c73a2f24f53d22bce29b1f44070c3f23f12e5d7d9d728617"
+    },
+    {
+      "design": "rules",
+      "mode": 3,
+      "lanes": 4,
+      "period": 16,
+      "extra_idle": 0,
+      "total": 32,
+      "passed": 32,
+      "failures": {},
+      "latency_histogram": {
+        "3": 32
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 32,
+      "final_status": {
+        "3": 4
+      },
+      "pad_sha256": "6a1ce28646c1b0d50ae915f884329980085f9d08e689be5dc0dbd86fad4e2334",
+      "image_sha256": "7e3f8ae461f55a284d235705d76390c21d5533ff6c37b3c2b5d5df8d815b5df9"
+    },
+    {
+      "design": "s13",
+      "mode": 3,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 1024,
+      "failures": {},
+      "latency_histogram": {
+        "4": 1024
+      },
+      "worst": 4,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "3a002a0ee95233b8976d3a5b20972b5af1119ba5e2a41a07421426bbca5d9bed",
+      "image_sha256": "4ca82c8b7186ccce852834a55b00310230640147e90e68419c5c5185df3fa1d9"
+    },
+    {
+      "design": "firmware",
+      "mode": 3,
+      "lanes": 1,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "3a002a0ee95233b8976d3a5b20972b5af1119ba5e2a41a07421426bbca5d9bed",
+      "image_sha256": "db4b60eac5690f6a1dcbb1adf5cb4d980a9170235a2b901cf4bd1ea05e249a60"
+    },
+    {
+      "design": "firmware4",
+      "mode": 3,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "blocked": "needs at least 7 clocks including setup",
+      "total": 0,
+      "passed": 0
+    },
+    {
+      "design": "rules",
+      "mode": 3,
+      "lanes": 4,
+      "period": 6,
+      "extra_idle": 0,
+      "total": 1024,
+      "passed": 8,
+      "failures": {
+        "setup": 1016
+      },
+      "latency_histogram": {
+        "3": 8
+      },
+      "worst": 3,
+      "enabled_before_first_launch": 0,
+      "final_status": {
+        "3": 1024
+      },
+      "pad_sha256": "3a002a0ee95233b8976d3a5b20972b5af1119ba5e2a41a07421426bbca5d9bed",
+      "image_sha256": "8e5252325fed672370ad61c44cdc7657143c896c23708a3ea49ae9b23ecdb347"
+    }
+  ],
+  "aborts": [
+    {
+      "design": "s13",
+      "mode": 0,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 0,
+      "prefix_failures": {
+        "late release": 32
+      },
+      "retry_failures": {
+        "early drive": 60
+      },
+      "final_status": {
+        "3": 60
+      }
+    },
+    {
+      "design": "firmware",
+      "mode": 0,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "firmware4",
+      "mode": 0,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "rules",
+      "mode": 0,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "s13",
+      "mode": 1,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 0,
+      "prefix_failures": {
+        "late release": 32
+      },
+      "retry_failures": {
+        "early drive": 60
+      },
+      "final_status": {
+        "3": 60
+      }
+    },
+    {
+      "design": "firmware",
+      "mode": 1,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "firmware4",
+      "mode": 1,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "rules",
+      "mode": 1,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "s13",
+      "mode": 2,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 0,
+      "prefix_failures": {
+        "late release": 32
+      },
+      "retry_failures": {
+        "early drive": 60
+      },
+      "final_status": {
+        "3": 60
+      }
+    },
+    {
+      "design": "firmware",
+      "mode": 2,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "firmware4",
+      "mode": 2,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "rules",
+      "mode": 2,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "s13",
+      "mode": 3,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 0,
+      "prefix_failures": {
+        "late release": 32
+      },
+      "retry_failures": {
+        "early drive": 60
+      },
+      "final_status": {
+        "3": 60
+      }
+    },
+    {
+      "design": "firmware",
+      "mode": 3,
+      "lanes": 1,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "firmware4",
+      "mode": 3,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    },
+    {
+      "design": "rules",
+      "mode": 3,
+      "lanes": 4,
+      "period": 8,
+      "total": 60,
+      "passed": 60,
+      "prefix_failures": {},
+      "retry_failures": {},
+      "final_status": {
+        "67": 60
+      }
+    }
+  ]
+}

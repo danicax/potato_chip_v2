@@ -19,6 +19,12 @@ Worst observed clocks from the final external command sample to the first driven
 
 The integration candidate is **Extended with three groups**. Extended is the only variant here with arbitrary input pin assignments, 1–16 command bits, 1–8 response bits, selectable edges, bit order, open drain and filtering. A separate 13-bit protocol written after the hardware freeze exercised those features. One, two and three groups currently preserve 124, 159 and 209 of the 209 required application passes. Concurrent protocols are optional.
 
+## Repeat the architecture comparison
+
+The [selection report](evidence/iteration.json) ranks 12 combinations of reaction logic and group count. It checks five programs at the external pins for every combination. A design must preserve the single-protocol suite, meet a four-clock first capture with one setup clock and support the independent frame format. Only Extended with three groups qualifies for layout. The report retains every rejection reason. Simultaneous protocols carry no score.
+
+A [separate experiment](experiments/README.md) addresses two failures that first-bit measurements missed. Advancing the shifter after capture fixes setup on subsequent SPI bits at six clocks per bit. Holding a reply on one request input eliminates a false abort on a legal two-wire handshake. The experiment adds 0.34% mapped logic area and still needs physical validation.
+
 ## Reproduce
 
 Install Python 3.9+, a C++ compiler, make, Verilator, Icarus Verilog and Yosys with ABC. Place an OSS CAD Suite installation or symlink at `.tools/oss-cad-suite` for the pinned S13 harness. The new tests also use these tools on PATH. No checkout of V1, remote service or Python package installation is needed for the basic tests.
@@ -27,6 +33,9 @@ Install Python 3.9+, a C++ compiler, make, Verilator, Icarus Verilog and Yosys w
 make check       # unit and integration tests plus archived evidence audit
 make images      # three binary programs with timing and resource reports
 make verify      # rebuild RTL evidence, stress results and bounded proofs in build/
+make shortlist   # rerun 1,920 frames using the checked archived qualification
+make protocols   # full SPI modes, interrupted transfers and closed-loop handshakes
+make events      # separate event experiment, equivalence check and cell mapping
 make dashboard   # render docs/report.html from checked evidence
 ```
 

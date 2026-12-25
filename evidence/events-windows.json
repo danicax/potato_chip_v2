@@ -1,0 +1,1566 @@
+{
+  "level": "mapped gates, ideal clock",
+  "variant": "events-g3",
+  "constraints_sha256": "45f5abc5d82cf717729f1234872b20dc9aadc3b9a81b2833cb1eea43d83c98d1",
+  "netlist_sha256": "33286666c2c1dac9089d5e6f53244a13655bfe5924ec925e5fa5f46a3310befe",
+  "checker_sha256": "dcd4d56b2089ff9efd71b314c65f95da840017a051a1e51206bbe79a03641869",
+  "corners": {
+    "slow_1p08V_125C": {
+      "log_sha256": "ab408a2a1c7ab8340da906111b0ccad7a9cb7f79e888be6afa9cf85537b737df",
+      "cells_sha256": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+      "sram_sha256": "8ab1090ecf527bc71f0c4dc8db05b833e0f9960b4bdb94f3b0351533463b79a2",
+      "pins": [
+        {
+          "pin": 0,
+          "arrivals_ns": {
+            "on": 0.5036706,
+            "off": 1.8568923,
+            "early": 0.4725865,
+            "late": 1.899105
+          },
+          "launch": {
+            "on": "_43626_",
+            "off": "_43209_",
+            "early": "_43633_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.3954344,
+          "release_same_edge_ns": -1.3843058,
+          "release_if_held_one_cycle_ns": 19.1986942
+        },
+        {
+          "pin": 1,
+          "arrivals_ns": {
+            "on": 0.5065114,
+            "off": 1.8608606,
+            "early": 0.4732681,
+            "late": 1.901491
+          },
+          "launch": {
+            "on": "_43625_",
+            "off": "_43209_",
+            "early": "_43632_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.3949796,
+          "release_same_edge_ns": -1.3875925,
+          "release_if_held_one_cycle_ns": 19.1954075
+        },
+        {
+          "pin": 2,
+          "arrivals_ns": {
+            "on": 0.5097256,
+            "off": 1.8608606,
+            "early": 0.4729094,
+            "late": 1.901491
+          },
+          "launch": {
+            "on": "_43624_",
+            "off": "_43209_",
+            "early": "_43631_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.3917654,
+          "release_same_edge_ns": -1.3879512,
+          "release_if_held_one_cycle_ns": 19.1950488
+        },
+        {
+          "pin": 3,
+          "arrivals_ns": {
+            "on": 0.4857226,
+            "off": 1.9564428,
+            "early": 0.474423,
+            "late": 1.9011428
+          },
+          "launch": {
+            "on": "_43623_",
+            "off": "_43209_",
+            "early": "_43630_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.4154202,
+          "release_same_edge_ns": -1.4820198,
+          "release_if_held_one_cycle_ns": 19.1009802
+        },
+        {
+          "pin": 4,
+          "arrivals_ns": {
+            "on": 0.5097256,
+            "off": 1.8608606,
+            "early": 0.4729094,
+            "late": 1.901491
+          },
+          "launch": {
+            "on": "_43622_",
+            "off": "_43209_",
+            "early": "_43629_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.3917654,
+          "release_same_edge_ns": -1.3879512,
+          "release_if_held_one_cycle_ns": 19.1950488
+        },
+        {
+          "pin": 5,
+          "arrivals_ns": {
+            "on": 0.5060726,
+            "off": 1.8688059,
+            "early": 0.4737543,
+            "late": 1.9016218
+          },
+          "launch": {
+            "on": "_43621_",
+            "off": "_43209_",
+            "early": "_43628_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.3955492,
+          "release_same_edge_ns": -1.3950516,
+          "release_if_held_one_cycle_ns": 19.1879484
+        },
+        {
+          "pin": 6,
+          "arrivals_ns": {
+            "on": 0.5053102,
+            "off": 1.8623463,
+            "early": 0.4744968,
+            "late": 1.9016218
+          },
+          "launch": {
+            "on": "_43620_",
+            "off": "_43209_",
+            "early": "_43627_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -1.3963116,
+          "release_same_edge_ns": -1.3878495,
+          "release_if_held_one_cycle_ns": 19.1951505
+        }
+      ],
+      "by_launch": {
+        "firmware": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.5036706,
+              "off": 0.5924171,
+              "early": 0.4725865,
+              "late": 0.5550225
+            },
+            "launch": {
+              "on": "_43626_",
+              "off": "_43626_",
+              "early": "_43633_",
+              "late": "_43633_"
+            },
+            "turn_on_ns": -0.0513519,
+            "release_same_edge_ns": -0.1198306,
+            "release_if_held_one_cycle_ns": 20.4631694
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.5065114,
+              "off": 0.5946554,
+              "early": 0.4732681,
+              "late": 0.5574595
+            },
+            "launch": {
+              "on": "_43625_",
+              "off": "_43625_",
+              "early": "_43632_",
+              "late": "_43632_"
+            },
+            "turn_on_ns": -0.0509481,
+            "release_same_edge_ns": -0.1213873,
+            "release_if_held_one_cycle_ns": 20.4616127
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.5097256,
+              "off": 0.5971682,
+              "early": 0.4729094,
+              "late": 0.5569218
+            },
+            "launch": {
+              "on": "_43624_",
+              "off": "_43624_",
+              "early": "_43631_",
+              "late": "_43631_"
+            },
+            "turn_on_ns": -0.0471962,
+            "release_same_edge_ns": -0.1242588,
+            "release_if_held_one_cycle_ns": 20.4587412
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.4857226,
+              "off": 0.5279509,
+              "early": 0.474423,
+              "late": 0.5583055
+            },
+            "launch": {
+              "on": "_43623_",
+              "off": "_43623_",
+              "early": "_43630_",
+              "late": "_43630_"
+            },
+            "turn_on_ns": -0.0725829,
+            "release_same_edge_ns": -0.0535279,
+            "release_if_held_one_cycle_ns": 20.5294721
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.5097256,
+              "off": 0.5971243,
+              "early": 0.4729094,
+              "late": 0.5569218
+            },
+            "launch": {
+              "on": "_43622_",
+              "off": "_43622_",
+              "early": "_43629_",
+              "late": "_43629_"
+            },
+            "turn_on_ns": -0.0471962,
+            "release_same_edge_ns": -0.1242149,
+            "release_if_held_one_cycle_ns": 20.4587851
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.5060726,
+              "off": 0.5934196,
+              "early": 0.4737543,
+              "late": 0.5578912
+            },
+            "launch": {
+              "on": "_43621_",
+              "off": "_43621_",
+              "early": "_43628_",
+              "late": "_43628_"
+            },
+            "turn_on_ns": -0.0518186,
+            "release_same_edge_ns": -0.1196653,
+            "release_if_held_one_cycle_ns": 20.4633347
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.5053102,
+              "off": 0.5932821,
+              "early": 0.4744968,
+              "late": 0.5585433
+            },
+            "launch": {
+              "on": "_43620_",
+              "off": "_43620_",
+              "early": "_43627_",
+              "late": "_43627_"
+            },
+            "turn_on_ns": -0.0532331,
+            "release_same_edge_ns": -0.1187853,
+            "release_if_held_one_cycle_ns": 20.4642147
+          }
+        ],
+        "fast_msb": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.6774141,
+              "off": 0.6888125,
+              "early": 0.8393369,
+              "late": 1.0833406
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.4059265,
+            "release_same_edge_ns": 0.1505244,
+            "release_if_held_one_cycle_ns": 20.7335244
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.6811021,
+              "off": 0.6927807,
+              "early": 0.8402511,
+              "late": 1.0857269
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.4046248,
+            "release_same_edge_ns": 0.1474704,
+            "release_if_held_one_cycle_ns": 20.7304704
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.6811021,
+              "off": 0.6927807,
+              "early": 0.8402511,
+              "late": 1.0857269
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.4046248,
+            "release_same_edge_ns": 0.1474704,
+            "release_if_held_one_cycle_ns": 20.7304704
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.7523455,
+              "off": 0.7883628,
+              "early": 0.8402719,
+              "late": 1.0853788
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.3330333,
+            "release_same_edge_ns": 0.0519091,
+            "release_if_held_one_cycle_ns": 20.6349091
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.6811021,
+              "off": 0.6927807,
+              "early": 0.8402511,
+              "late": 1.0857269
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.4046248,
+            "release_same_edge_ns": 0.1474704,
+            "release_if_held_one_cycle_ns": 20.7304704
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.6959625,
+              "off": 0.7007259,
+              "early": 0.8411076,
+              "late": 1.0858575
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.389895,
+            "release_same_edge_ns": 0.1403817,
+            "release_if_held_one_cycle_ns": 20.7233817
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.681543,
+              "off": 0.6942664,
+              "early": 0.8411076,
+              "late": 1.0858575
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.4043145,
+            "release_same_edge_ns": 0.1468412,
+            "release_if_held_one_cycle_ns": 20.7298412
+          }
+        ],
+        "fast_lsb": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.6774141,
+              "off": 0.6888125,
+              "early": 0.8193346,
+              "late": 1.0396364
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.3622223,
+            "release_same_edge_ns": 0.1305221,
+            "release_if_held_one_cycle_ns": 20.7135221
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.6811021,
+              "off": 0.6927807,
+              "early": 0.820249,
+              "late": 1.0420226
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.3609205,
+            "release_same_edge_ns": 0.1274683,
+            "release_if_held_one_cycle_ns": 20.7104683
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.6811021,
+              "off": 0.6927807,
+              "early": 0.820249,
+              "late": 1.0420226
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.3609205,
+            "release_same_edge_ns": 0.1274683,
+            "release_if_held_one_cycle_ns": 20.7104683
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.7523455,
+              "off": 0.7883628,
+              "early": 0.8202697,
+              "late": 1.0416745
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.289329,
+            "release_same_edge_ns": 0.0319069,
+            "release_if_held_one_cycle_ns": 20.6149069
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.6811021,
+              "off": 0.6927807,
+              "early": 0.820249,
+              "late": 1.0420226
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.3609205,
+            "release_same_edge_ns": 0.1274683,
+            "release_if_held_one_cycle_ns": 20.7104683
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.6959625,
+              "off": 0.7007259,
+              "early": 0.8211054,
+              "late": 1.0421532
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.3461907,
+            "release_same_edge_ns": 0.1203795,
+            "release_if_held_one_cycle_ns": 20.7033795
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.681543,
+              "off": 0.6942664,
+              "early": 0.8211054,
+              "late": 1.0421532
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.3606102,
+            "release_same_edge_ns": 0.126839,
+            "release_if_held_one_cycle_ns": 20.709839
+          }
+        ]
+      }
+    },
+    "typ_1p20V_25C": {
+      "log_sha256": "e99a00ffdd56339bdf5481e66c90a443f2bb15d0b208161bca864425a998a8ab",
+      "cells_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+      "sram_sha256": "5592828b5fbce6d368f870ce725ebe9e14d980061a535604e8ad9ada68b219c6",
+      "pins": [
+        {
+          "pin": 0,
+          "arrivals_ns": {
+            "on": 0.3334385,
+            "off": 1.2166251,
+            "early": 0.3137117,
+            "late": 1.2402468
+          },
+          "launch": {
+            "on": "_43626_",
+            "off": "_43209_",
+            "early": "_43633_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.9068083,
+          "release_same_edge_ns": -0.9029134,
+          "release_if_held_one_cycle_ns": 19.6800866
+        },
+        {
+          "pin": 1,
+          "arrivals_ns": {
+            "on": 0.3354069,
+            "off": 1.2194166,
+            "early": 0.3143024,
+            "late": 1.2420808
+          },
+          "launch": {
+            "on": "_43625_",
+            "off": "_43209_",
+            "early": "_43632_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.9066739,
+          "release_same_edge_ns": -0.9051142,
+          "release_if_held_one_cycle_ns": 19.6778858
+        },
+        {
+          "pin": 2,
+          "arrivals_ns": {
+            "on": 0.3373478,
+            "off": 1.2194166,
+            "early": 0.3140945,
+            "late": 1.2420808
+          },
+          "launch": {
+            "on": "_43624_",
+            "off": "_43209_",
+            "early": "_43631_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.904733,
+          "release_same_edge_ns": -0.9053221,
+          "release_if_held_one_cycle_ns": 19.6776779
+        },
+        {
+          "pin": 3,
+          "arrivals_ns": {
+            "on": 0.3241974,
+            "off": 1.2763557,
+            "early": 0.3123493,
+            "late": 1.2463627
+          },
+          "launch": {
+            "on": "_43623_",
+            "off": "_43209_",
+            "early": "_43630_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.9221653,
+          "release_same_edge_ns": -0.9640064,
+          "release_if_held_one_cycle_ns": 19.6189936
+        },
+        {
+          "pin": 4,
+          "arrivals_ns": {
+            "on": 0.3373478,
+            "off": 1.2194166,
+            "early": 0.3140945,
+            "late": 1.2420808
+          },
+          "launch": {
+            "on": "_43622_",
+            "off": "_43209_",
+            "early": "_43629_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.904733,
+          "release_same_edge_ns": -0.9053221,
+          "release_if_held_one_cycle_ns": 19.6776779
+        },
+        {
+          "pin": 5,
+          "arrivals_ns": {
+            "on": 0.3352669,
+            "off": 1.222361,
+            "early": 0.3145539,
+            "late": 1.2421651
+          },
+          "launch": {
+            "on": "_43621_",
+            "off": "_43209_",
+            "early": "_43628_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.9068982,
+          "release_same_edge_ns": -0.9078071,
+          "release_if_held_one_cycle_ns": 19.6751929
+        },
+        {
+          "pin": 6,
+          "arrivals_ns": {
+            "on": 0.3347806,
+            "off": 1.2202743,
+            "early": 0.3150258,
+            "late": 1.2421651
+          },
+          "launch": {
+            "on": "_43620_",
+            "off": "_43209_",
+            "early": "_43627_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.9073845,
+          "release_same_edge_ns": -0.9052485,
+          "release_if_held_one_cycle_ns": 19.6777515
+        }
+      ],
+      "by_launch": {
+        "firmware": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.3334385,
+              "off": 0.3943511,
+              "early": 0.3137117,
+              "late": 0.3660952
+            },
+            "launch": {
+              "on": "_43626_",
+              "off": "_43626_",
+              "early": "_43633_",
+              "late": "_43633_"
+            },
+            "turn_on_ns": -0.0326567,
+            "release_same_edge_ns": -0.0806394,
+            "release_if_held_one_cycle_ns": 20.5023606
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.3354069,
+              "off": 0.3961242,
+              "early": 0.3143024,
+              "late": 0.3680854
+            },
+            "launch": {
+              "on": "_43625_",
+              "off": "_43625_",
+              "early": "_43632_",
+              "late": "_43632_"
+            },
+            "turn_on_ns": -0.0326785,
+            "release_same_edge_ns": -0.0818218,
+            "release_if_held_one_cycle_ns": 20.5011782
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.3373478,
+              "off": 0.3972578,
+              "early": 0.3140945,
+              "late": 0.3676127
+            },
+            "launch": {
+              "on": "_43624_",
+              "off": "_43624_",
+              "early": "_43631_",
+              "late": "_43631_"
+            },
+            "turn_on_ns": -0.0302649,
+            "release_same_edge_ns": -0.0831633,
+            "release_if_held_one_cycle_ns": 20.4998367
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.3241974,
+              "off": 0.3490961,
+              "early": 0.3123493,
+              "late": 0.3683564
+            },
+            "launch": {
+              "on": "_43623_",
+              "off": "_43623_",
+              "early": "_43630_",
+              "late": "_43630_"
+            },
+            "turn_on_ns": -0.044159,
+            "release_same_edge_ns": -0.0367468,
+            "release_if_held_one_cycle_ns": 20.5462532
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.3373478,
+              "off": 0.3972239,
+              "early": 0.3140945,
+              "late": 0.3676127
+            },
+            "launch": {
+              "on": "_43622_",
+              "off": "_43622_",
+              "early": "_43629_",
+              "late": "_43629_"
+            },
+            "turn_on_ns": -0.0302649,
+            "release_same_edge_ns": -0.0831294,
+            "release_if_held_one_cycle_ns": 20.4998706
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.3352669,
+              "off": 0.3950377,
+              "early": 0.3145539,
+              "late": 0.3680552
+            },
+            "launch": {
+              "on": "_43621_",
+              "off": "_43621_",
+              "early": "_43628_",
+              "late": "_43628_"
+            },
+            "turn_on_ns": -0.0327883,
+            "release_same_edge_ns": -0.0804838,
+            "release_if_held_one_cycle_ns": 20.5025162
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.3347806,
+              "off": 0.3947254,
+              "early": 0.3150258,
+              "late": 0.3684576
+            },
+            "launch": {
+              "on": "_43620_",
+              "off": "_43620_",
+              "early": "_43627_",
+              "late": "_43627_"
+            },
+            "turn_on_ns": -0.033677,
+            "release_same_edge_ns": -0.0796996,
+            "release_if_held_one_cycle_ns": 20.5033004
+          }
+        ],
+        "fast_msb": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.44387,
+              "off": 0.4566,
+              "early": 0.5424426,
+              "late": 0.7091717
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2653017,
+            "release_same_edge_ns": 0.0858426,
+            "release_if_held_one_cycle_ns": 20.6688426
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.4464496,
+              "off": 0.4593916,
+              "early": 0.5432137,
+              "late": 0.7110057
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2645561,
+            "release_same_edge_ns": 0.0838221,
+            "release_if_held_one_cycle_ns": 20.6668221
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.4464496,
+              "off": 0.4593916,
+              "early": 0.5432137,
+              "late": 0.7110057
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2645561,
+            "release_same_edge_ns": 0.0838221,
+            "release_if_held_one_cycle_ns": 20.6668221
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.4910018,
+              "off": 0.5163307,
+              "early": 0.54326,
+              "late": 0.7152876
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2242858,
+            "release_same_edge_ns": 0.0269293,
+            "release_if_held_one_cycle_ns": 20.6099293
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.4464496,
+              "off": 0.4593916,
+              "early": 0.5432137,
+              "late": 0.7110057
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2645561,
+            "release_same_edge_ns": 0.0838221,
+            "release_if_held_one_cycle_ns": 20.6668221
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.4564646,
+              "off": 0.462336,
+              "early": 0.5436624,
+              "late": 0.7110899
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2546253,
+            "release_same_edge_ns": 0.0813264,
+            "release_if_held_one_cycle_ns": 20.6643264
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.4467313,
+              "off": 0.4602494,
+              "early": 0.5436624,
+              "late": 0.7110899
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.2643586,
+            "release_same_edge_ns": 0.083413,
+            "release_if_held_one_cycle_ns": 20.666413
+          }
+        ],
+        "fast_lsb": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.44387,
+              "off": 0.4566,
+              "early": 0.5301076,
+              "late": 0.6759845
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.2321145,
+            "release_same_edge_ns": 0.0735076,
+            "release_if_held_one_cycle_ns": 20.6565076
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.4464496,
+              "off": 0.4593916,
+              "early": 0.5308787,
+              "late": 0.6778184
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.2313688,
+            "release_same_edge_ns": 0.0714871,
+            "release_if_held_one_cycle_ns": 20.6544871
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.4464496,
+              "off": 0.4593916,
+              "early": 0.5308787,
+              "late": 0.6778184
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.2313688,
+            "release_same_edge_ns": 0.0714871,
+            "release_if_held_one_cycle_ns": 20.6544871
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.4910018,
+              "off": 0.5163307,
+              "early": 0.5309251,
+              "late": 0.6821004
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.1910986,
+            "release_same_edge_ns": 0.0145944,
+            "release_if_held_one_cycle_ns": 20.5975944
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.4464496,
+              "off": 0.4593916,
+              "early": 0.5308787,
+              "late": 0.6778184
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.2313688,
+            "release_same_edge_ns": 0.0714871,
+            "release_if_held_one_cycle_ns": 20.6544871
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.4564646,
+              "off": 0.462336,
+              "early": 0.5313273,
+              "late": 0.6779027
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.2214381,
+            "release_same_edge_ns": 0.0689913,
+            "release_if_held_one_cycle_ns": 20.6519913
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.4467313,
+              "off": 0.4602494,
+              "early": 0.5313273,
+              "late": 0.6779027
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.2311714,
+            "release_same_edge_ns": 0.0710779,
+            "release_if_held_one_cycle_ns": 20.6540779
+          }
+        ]
+      }
+    },
+    "fast_1p32V_m40C": {
+      "log_sha256": "752f72682d39e41ccef60d09a01237c0238f7f6a1dc064c8a537236542ea8a42",
+      "cells_sha256": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+      "sram_sha256": "c46525af05ae9c0b99ee9dda0c43a9dffb17b90762e654d635c432d1ad89bb27",
+      "pins": [
+        {
+          "pin": 0,
+          "arrivals_ns": {
+            "on": 0.2300925,
+            "off": 0.8227076,
+            "early": 0.214571,
+            "late": 0.8366767
+          },
+          "launch": {
+            "on": "_43626_",
+            "off": "_43209_",
+            "early": "_43633_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.6065842,
+          "release_same_edge_ns": -0.6081366,
+          "release_if_held_one_cycle_ns": 19.9748634
+        },
+        {
+          "pin": 1,
+          "arrivals_ns": {
+            "on": 0.2314213,
+            "off": 0.8249137,
+            "early": 0.2150979,
+            "late": 0.8380051
+          },
+          "launch": {
+            "on": "_43625_",
+            "off": "_43209_",
+            "early": "_43632_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.6065838,
+          "release_same_edge_ns": -0.6098158,
+          "release_if_held_one_cycle_ns": 19.9731842
+        },
+        {
+          "pin": 2,
+          "arrivals_ns": {
+            "on": 0.2325683,
+            "off": 0.8249137,
+            "early": 0.2150008,
+            "late": 0.8380051
+          },
+          "launch": {
+            "on": "_43624_",
+            "off": "_43209_",
+            "early": "_43631_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.6054368,
+          "release_same_edge_ns": -0.6099129,
+          "release_if_held_one_cycle_ns": 19.9730871
+        },
+        {
+          "pin": 3,
+          "arrivals_ns": {
+            "on": 0.2232847,
+            "off": 0.8606215,
+            "early": 0.2161297,
+            "late": 0.8373526
+          },
+          "launch": {
+            "on": "_43623_",
+            "off": "_43209_",
+            "early": "_43630_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.6140679,
+          "release_same_edge_ns": -0.6444918,
+          "release_if_held_one_cycle_ns": 19.9385082
+        },
+        {
+          "pin": 4,
+          "arrivals_ns": {
+            "on": 0.2325683,
+            "off": 0.8249137,
+            "early": 0.2150008,
+            "late": 0.8380051
+          },
+          "launch": {
+            "on": "_43622_",
+            "off": "_43209_",
+            "early": "_43629_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.6054368,
+          "release_same_edge_ns": -0.6099129,
+          "release_if_held_one_cycle_ns": 19.9730871
+        },
+        {
+          "pin": 5,
+          "arrivals_ns": {
+            "on": 0.2312489,
+            "off": 0.8249413,
+            "early": 0.2152573,
+            "late": 0.8380949
+          },
+          "launch": {
+            "on": "_43621_",
+            "off": "_43209_",
+            "early": "_43628_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.606846,
+          "release_same_edge_ns": -0.609684,
+          "release_if_held_one_cycle_ns": 19.973316
+        },
+        {
+          "pin": 6,
+          "arrivals_ns": {
+            "on": 0.2309755,
+            "off": 0.8251649,
+            "early": 0.2155368,
+            "late": 0.8380949
+          },
+          "launch": {
+            "on": "_43620_",
+            "off": "_43209_",
+            "early": "_43627_",
+            "late": "_43209_"
+          },
+          "turn_on_ns": -0.6071194,
+          "release_same_edge_ns": -0.6096281,
+          "release_if_held_one_cycle_ns": 19.9733719
+        }
+      ],
+      "by_launch": {
+        "firmware": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.2300925,
+              "off": 0.2732337,
+              "early": 0.214571,
+              "late": 0.2522868
+            },
+            "launch": {
+              "on": "_43626_",
+              "off": "_43626_",
+              "early": "_43633_",
+              "late": "_43633_"
+            },
+            "turn_on_ns": -0.0221943,
+            "release_same_edge_ns": -0.0586627,
+            "release_if_held_one_cycle_ns": 20.5243373
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.2314213,
+              "off": 0.2748567,
+              "early": 0.2150979,
+              "late": 0.2540578
+            },
+            "launch": {
+              "on": "_43625_",
+              "off": "_43625_",
+              "early": "_43632_",
+              "late": "_43632_"
+            },
+            "turn_on_ns": -0.0226365,
+            "release_same_edge_ns": -0.0597588,
+            "release_if_held_one_cycle_ns": 20.5232412
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.2325683,
+              "off": 0.2749703,
+              "early": 0.2150008,
+              "late": 0.2537006
+            },
+            "launch": {
+              "on": "_43624_",
+              "off": "_43624_",
+              "early": "_43631_",
+              "late": "_43631_"
+            },
+            "turn_on_ns": -0.0211323,
+            "release_same_edge_ns": -0.0599695,
+            "release_if_held_one_cycle_ns": 20.5230305
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.2232847,
+              "off": 0.2458069,
+              "early": 0.2161297,
+              "late": 0.2540344
+            },
+            "launch": {
+              "on": "_43623_",
+              "off": "_43623_",
+              "early": "_43630_",
+              "late": "_43630_"
+            },
+            "turn_on_ns": -0.0307497,
+            "release_same_edge_ns": -0.0296772,
+            "release_if_held_one_cycle_ns": 20.5533228
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.2325683,
+              "off": 0.2749403,
+              "early": 0.2150008,
+              "late": 0.2537006
+            },
+            "launch": {
+              "on": "_43622_",
+              "off": "_43622_",
+              "early": "_43629_",
+              "late": "_43629_"
+            },
+            "turn_on_ns": -0.0211323,
+            "release_same_edge_ns": -0.0599395,
+            "release_if_held_one_cycle_ns": 20.5230605
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.2312489,
+              "off": 0.2736861,
+              "early": 0.2152573,
+              "late": 0.2535774
+            },
+            "launch": {
+              "on": "_43621_",
+              "off": "_43621_",
+              "early": "_43628_",
+              "late": "_43628_"
+            },
+            "turn_on_ns": -0.0223285,
+            "release_same_edge_ns": -0.0584288,
+            "release_if_held_one_cycle_ns": 20.5245712
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.2309755,
+              "off": 0.2731448,
+              "early": 0.2155368,
+              "late": 0.2538217
+            },
+            "launch": {
+              "on": "_43620_",
+              "off": "_43620_",
+              "early": "_43627_",
+              "late": "_43627_"
+            },
+            "turn_on_ns": -0.0228462,
+            "release_same_edge_ns": -0.057608,
+            "release_if_held_one_cycle_ns": 20.525392
+          }
+        ],
+        "fast_msb": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.3038113,
+              "off": 0.3167616,
+              "early": 0.3705259,
+              "late": 0.4796275
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1758162,
+            "release_same_edge_ns": 0.0537643,
+            "release_if_held_one_cycle_ns": 20.6367643
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.3057166,
+              "off": 0.3189678,
+              "early": 0.3711715,
+              "late": 0.4809559
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1752393,
+            "release_same_edge_ns": 0.0522037,
+            "release_if_held_one_cycle_ns": 20.6352037
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.3057166,
+              "off": 0.3189678,
+              "early": 0.3711715,
+              "late": 0.4809559
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1752393,
+            "release_same_edge_ns": 0.0522037,
+            "release_if_held_one_cycle_ns": 20.6352037
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.3377428,
+              "off": 0.3546756,
+              "early": 0.3712942,
+              "late": 0.4803034
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1425606,
+            "release_same_edge_ns": 0.0166186,
+            "release_if_held_one_cycle_ns": 20.5996186
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.3057166,
+              "off": 0.3189678,
+              "early": 0.3711715,
+              "late": 0.4809559
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1752393,
+            "release_same_edge_ns": 0.0522037,
+            "release_if_held_one_cycle_ns": 20.6352037
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.3125955,
+              "off": 0.3189953,
+              "early": 0.3714056,
+              "late": 0.4810457
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1684502,
+            "release_same_edge_ns": 0.0524103,
+            "release_if_held_one_cycle_ns": 20.6354103
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.3058476,
+              "off": 0.319219,
+              "early": 0.3714056,
+              "late": 0.4810457
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43168_",
+              "late": "_43168_"
+            },
+            "turn_on_ns": -0.1751981,
+            "release_same_edge_ns": 0.0521866,
+            "release_if_held_one_cycle_ns": 20.6351866
+          }
+        ],
+        "fast_lsb": [
+          {
+            "pin": 0,
+            "arrivals_ns": {
+              "on": 0.3038113,
+              "off": 0.3167616,
+              "early": 0.362879,
+              "late": 0.4568982
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.1530869,
+            "release_same_edge_ns": 0.0461174,
+            "release_if_held_one_cycle_ns": 20.6291174
+          },
+          {
+            "pin": 1,
+            "arrivals_ns": {
+              "on": 0.3057166,
+              "off": 0.3189678,
+              "early": 0.3635246,
+              "late": 0.4582266
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.15251,
+            "release_same_edge_ns": 0.0445568,
+            "release_if_held_one_cycle_ns": 20.6275568
+          },
+          {
+            "pin": 2,
+            "arrivals_ns": {
+              "on": 0.3057166,
+              "off": 0.3189678,
+              "early": 0.3635246,
+              "late": 0.4582266
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.15251,
+            "release_same_edge_ns": 0.0445568,
+            "release_if_held_one_cycle_ns": 20.6275568
+          },
+          {
+            "pin": 3,
+            "arrivals_ns": {
+              "on": 0.3377428,
+              "off": 0.3546756,
+              "early": 0.3636473,
+              "late": 0.4575741
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.1198313,
+            "release_same_edge_ns": 0.0089717,
+            "release_if_held_one_cycle_ns": 20.5919717
+          },
+          {
+            "pin": 4,
+            "arrivals_ns": {
+              "on": 0.3057166,
+              "off": 0.3189678,
+              "early": 0.3635246,
+              "late": 0.4582266
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.15251,
+            "release_same_edge_ns": 0.0445568,
+            "release_if_held_one_cycle_ns": 20.6275568
+          },
+          {
+            "pin": 5,
+            "arrivals_ns": {
+              "on": 0.3125955,
+              "off": 0.3189953,
+              "early": 0.3637587,
+              "late": 0.4583164
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.1457209,
+            "release_same_edge_ns": 0.0447634,
+            "release_if_held_one_cycle_ns": 20.6277634
+          },
+          {
+            "pin": 6,
+            "arrivals_ns": {
+              "on": 0.3058476,
+              "off": 0.319219,
+              "early": 0.3637587,
+              "late": 0.4583164
+            },
+            "launch": {
+              "on": "_43106_",
+              "off": "_43106_",
+              "early": "_43161_",
+              "late": "_43161_"
+            },
+            "turn_on_ns": -0.1524688,
+            "release_same_edge_ns": 0.0445397,
+            "release_if_held_one_cycle_ns": 20.6275397
+          }
+        ]
+      }
+    }
+  }
+}

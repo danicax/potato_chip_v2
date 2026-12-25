@@ -1,0 +1,262 @@
+{
+  "complete": true,
+  "level": "integrated RTL, plus mapped area",
+  "select_for_layout": "extended-g3",
+  "signoff": false,
+  "rtl": {
+    "v2/rtl/lane_group.sv": "e989d0ea851801ed726310a19fa8c17d93554fd27d19f7de5b6fc15bf83c926c",
+    "v2/rtl/reaction.sv": "91b33dbf70857442fcb11b3bf7ee9cbca90c6ffda6ddba2527fed68caa592d63",
+    "v2/rtl/tt_lanes.sv": "804a3e5058f63b7bc09ce5971740a1fd688036a5ee00e7caee6b9380d0efbb86"
+  },
+  "matched_gain_clocks": {
+    "strobe": 1,
+    "xor": 1
+  },
+  "frames": 1920,
+  "candidates": [
+    {
+      "variant": "extended",
+      "groups": 3,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "worst": 3,
+      "required_passes": 209,
+      "logic_um2": 347637.604,
+      "estimated_total_um2": 496103.101,
+      "rtl_sha256": "c88e18fbce212405e4072ca629600311969ce07774bd537f48bbc958c9aa1a87",
+      "rejected": []
+    },
+    {
+      "variant": "mirror",
+      "groups": 1,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "worst": 3,
+      "required_passes": null,
+      "logic_um2": 155888.145,
+      "estimated_total_um2": 205376.644,
+      "rtl_sha256": "2d97da0c2620f5182ef272d78b8ed085ea12f5b66bc728b98c96be950b1dac0f",
+      "rejected": [
+        "fixed framing cannot run the independent 13-bit program",
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "extended",
+      "groups": 1,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "worst": 3,
+      "required_passes": 124,
+      "logic_um2": 160122.955,
+      "estimated_total_um2": 209611.454,
+      "rtl_sha256": "351852cf17760a201c5d74237d2a08fde573c9cfa9b5cf0593ede67293cf0ff4",
+      "rejected": [
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "mirror",
+      "groups": 2,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "worst": 3,
+      "required_passes": null,
+      "logic_um2": 250999.673,
+      "estimated_total_um2": 349976.672,
+      "rtl_sha256": "a745899f0a036de2612bfe26ac24601c886ab1dc7edb0fd3632fe31b5616a2e7",
+      "rejected": [
+        "fixed framing cannot run the independent 13-bit program",
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "extended",
+      "groups": 2,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "worst": 3,
+      "required_passes": 159,
+      "logic_um2": 255463.778,
+      "estimated_total_um2": 354440.776,
+      "rtl_sha256": "aee63a60d23a0e7267b3c94e85454c28afa46cce59d99869ca470decdf1a3b5e",
+      "rejected": [
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "mirror",
+      "groups": 3,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 3
+      },
+      "worst": 3,
+      "required_passes": null,
+      "logic_um2": 344043.995,
+      "estimated_total_um2": 492509.493,
+      "rtl_sha256": "2c822d10e5be585fdb9743d6cdf57f63a69b2d5cafd9d955b659b52a8ce3021d",
+      "rejected": [
+        "fixed framing cannot run the independent 13-bit program"
+      ]
+    },
+    {
+      "variant": "fused",
+      "groups": 1,
+      "latency": {
+        "echo": 6,
+        "xor": 6,
+        "state": 6,
+        "register": 10,
+        "lookup": 10
+      },
+      "worst": 10,
+      "required_passes": null,
+      "logic_um2": 141352.722,
+      "estimated_total_um2": 190841.221,
+      "rtl_sha256": "3bca171a0a02100b16cd203afcf6faef0d22a11b0625872c5104def48a227b22",
+      "rejected": [
+        "misses four-clock first capture on at least one local program",
+        "fixed framing cannot run the independent 13-bit program",
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "lean",
+      "groups": 1,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 10
+      },
+      "worst": 10,
+      "required_passes": null,
+      "logic_um2": 143851.037,
+      "estimated_total_um2": 193339.537,
+      "rtl_sha256": "d36283b4234ef581731a202a16e6d909629819c78e643a3c8eb5db170b5c3038",
+      "rejected": [
+        "misses four-clock first capture on at least one local program",
+        "fixed framing cannot run the independent 13-bit program",
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "fused",
+      "groups": 2,
+      "latency": {
+        "echo": 6,
+        "xor": 6,
+        "state": 6,
+        "register": 10,
+        "lookup": 10
+      },
+      "worst": 10,
+      "required_passes": null,
+      "logic_um2": 236235.447,
+      "estimated_total_um2": 335212.445,
+      "rtl_sha256": "bff89f0cb4e3647ad71c6778cf5c8a3bc6823ad86665a8c331e8f38ea79f2f44",
+      "rejected": [
+        "misses four-clock first capture on at least one local program",
+        "fixed framing cannot run the independent 13-bit program",
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "lean",
+      "groups": 2,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 10
+      },
+      "worst": 10,
+      "required_passes": null,
+      "logic_um2": 237265.686,
+      "estimated_total_um2": 336242.684,
+      "rtl_sha256": "c19855df7b398f6454e4e329fb8ecdb0ad46ccd7d3a8ed15af05c610356da019",
+      "rejected": [
+        "misses four-clock first capture on at least one local program",
+        "fixed framing cannot run the independent 13-bit program",
+        "legacy images require more groups or fail their peer checks"
+      ]
+    },
+    {
+      "variant": "lean",
+      "groups": 3,
+      "latency": {
+        "echo": 3,
+        "xor": 3,
+        "state": 3,
+        "register": 3,
+        "lookup": 10
+      },
+      "worst": 10,
+      "required_passes": null,
+      "logic_um2": 331531.817,
+      "estimated_total_um2": 479997.315,
+      "rtl_sha256": "a2ebab8e44b887ec2d718b84a84504a32aeac75e94bd093fa491f344051e6772",
+      "rejected": [
+        "misses four-clock first capture on at least one local program",
+        "fixed framing cannot run the independent 13-bit program"
+      ]
+    },
+    {
+      "variant": "fused",
+      "groups": 3,
+      "latency": {
+        "echo": 6,
+        "xor": 6,
+        "state": 6,
+        "register": 10,
+        "lookup": 10
+      },
+      "worst": 10,
+      "required_passes": null,
+      "logic_um2": 332193.355,
+      "estimated_total_um2": 480658.853,
+      "rtl_sha256": "d279d1b66601108a8480505f2b036eec5721b089237e9169d2cd048b62210946",
+      "rejected": [
+        "misses four-clock first capture on at least one local program",
+        "fixed framing cannot run the independent 13-bit program"
+      ]
+    }
+  ],
+  "next_checks": [
+    "routed setup and hold",
+    "data before output enable",
+    "unfiltered I2C input spikes",
+    "independent rebuild and post-route replay"
+  ]
+}

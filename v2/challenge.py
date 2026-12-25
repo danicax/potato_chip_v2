@@ -141,7 +141,7 @@ def gates(wires,netlist):
                 level="zero-delay mapped gates, behavioral SRAM")
 
 
-def run(mapped=False):
+def run(mapped=False, map_report=None):
     source_hash=sha256(fixed_rtl("extended",3).encode()).hexdigest()
     if pin_judge.selftest()!=12:
         raise ValueError("wire judge calibration failed")
@@ -160,7 +160,7 @@ def run(mapped=False):
         measured=json.loads((net.parent/"stats.json").read_text())["design"]
         if not measured["area"] or digest(net.parent/"project.sv")!=source_hash:
             raise ValueError("map sources differ")
-        evidence=json.loads((ROOT/"evidence/physical.json").read_text())
+        evidence=json.loads((map_report or ROOT/"evidence/physical.json").read_text())
         row,=(r for r in evidence["rows"] if r["architecture"]=="extended" and r["groups"]==3)
         if row["rtl_sha256"]!=source_hash or row["netlist_sha256"]!=digest(net):
             raise ValueError("mapped evidence is stale")
@@ -172,8 +172,9 @@ if __name__=="__main__":
     ap=ArgumentParser()
     ap.add_argument("--mapped",action="store_true")
     ap.add_argument("--output",type=Path)
+    ap.add_argument("--map-report",type=Path,help="use the live synthesis report for this iteration")
     args=ap.parse_args()
-    result=run(args.mapped)
+    result=run(args.mapped,args.map_report)
     if args.output:
         args.output.parent.mkdir(exist_ok=True,parents=True)
         args.output.write_text(json.dumps(result,indent=2)+"\n")

@@ -28,9 +28,15 @@ challenge:
 map:
 	$(PY) -m v2.physical sweep --jobs $(JOBS)
 gates: map
-	$(PY) -m v2.challenge --mapped --output build/challenge.json
-verify: check formal host compare lab bench challenge stress
-cycle: verify gates
+	$(PY) -m v2.challenge --mapped --map-report build/physical/results.json --output build/challenge.json
+verify: check formal host compare lab bench challenge stress protocols
+# Exploratory runs regenerate their own reports instead of requiring the
+# candidate to match the previous frozen checkpoint before it can be tested.
+cycle: formal host compare lab bench challenge stress protocols gates
+	$(PY) -m v2.iterate --output build/iteration.json
+.PHONY: shortlist
+shortlist:
+	$(PY) -m v2.iterate --archived --output build/iteration.json
 dashboard:
 	$(PY) -m v2.report
 images:
@@ -39,3 +45,10 @@ images:
 	$(PY) -m v2.tool tidal --output build/tidal.bin
 bundle:
 	$(PY) -m v2.physical bundle build/route --name extended --groups 3
+
+.PHONY: protocols events
+protocols:
+	$(PY) -m v2.spi_modes --output build/spi.json
+	$(PY) -m v2.handshake --output build/handshake.json
+events:
+	$(PY) -m experiments.events --map --output build/events.json
