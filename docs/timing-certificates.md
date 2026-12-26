@@ -20,6 +20,18 @@ Every path must start with one receive, produce one reply and rearm. The checker
 
 For the [example handler](../examples/handler.asm) with four lanes, the slower of two paths visits PCs 1, 5, 6 and 7. Three clocks of input and output logic, three clocks of alignment and three extra turns give an 18-clock upper bound. A branch that invokes firmware on an image with zero mailbox budget is rejected even if the caller still labels it a three-clock local rule.
 
+### Cross-check at the digital pins
+
+The [RTL regression](../tests/test_certify.py) sends all 256 byte values at every scheduler phase with one, two and four lanes, with filtering off and on. The worst observed first drive equaled the predicted bound in all 18 combinations across **10,752 frames**. Entries below are chip clocks for 1 / 2 / 4 lanes.
+
+| Program | Direct | Filtered |
+|---|---|---|
+| Local XOR | 3 / 3 / 3 | 5 / 5 / 5 |
+| Local XOR or firmware table lookup | 5 / 6 / 10 | 7 / 8 / 12 |
+| Two-path firmware handler | 6 / 10 / 18 | 8 / 12 / 20 |
+
+This sweep checks the digital schedule with ideal sampled inputs. Direct cases use 10 clocks per bit. Filtered cases use 16 and a 135 ns release limit to allow for the two extra clocks. The external timing budget below is calculated separately.
+
 ## From clocks to external pins
 
 The [example board](../examples/board.json) is an **assumption**, with delays in integer picoseconds. Each pair is [minimum, maximum]. The five paths cover incoming serial clock, command data and select, plus outgoing data and driver enable. Supply your own pad, mux, cable and receiver bounds. Include clock and data skew in those intervals. The checker adds checkpoint 10's separate routed data and enable arrivals for the actual output pin, taking the extrema over both polarities and all nine SDF selections. It uses exact 48 MHz arithmetic and rounds margins down. Jitter is the maximum deviation per external event. Two independent events can move in opposite directions. Aperture bounds how early or late each input can be recognized at a sampling edge. The checker charges it twice between two inputs and once from an input to a peer deadline. For open drain give a positive maximum rise time from release to a valid high. The release limit measures time to high impedance from external deselection.

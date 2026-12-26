@@ -200,3 +200,47 @@ class Contract(TestCase):
                 self.assertEqual(raw[-1],3)
                 releases.append(next(i for i in range(-6,16) if not raw[3*(t+i)+1]))
             self.assertEqual(releases,expected)
+
+    def test_all_bytes_and_scheduling_phases(self):
+        """End-to-end comparison with the frozen digital pins, under ideal sampling."""
+        frames = 0
+        for filtered in (False,True):
+            frame = Frame(glitch_filter=filtered)
+            period = 16 if filtered else 10
+            board = dict(self.board,release_limit=135000) if filtered else self.board
+            for lanes in (1,2,4):
+                for name in ("xor","mixed","handler"):
+                    if name=="handler":
+                        p = compile_assembly((ROOT/"examples/handler.asm").read_text(),
+                                             lanes=lanes,frame=frame,earliest_capture=24)
+                    else:
+                        p = example(name,lanes=lanes,frame=frame)
+                    proof = certify.certify(p.image,period,board)
+                    wire = Wire(p)
+                    acc = 0
+                    for phase in range(lanes):
+                        for x in range(256):
+                            if name=="handler":
+                                if x&128:
+                                    acc = (acc+(x&127))%256
+                                    reply = acc
+                                else:
+                                    reply = ((x^0x33)+5)&255
+                            elif name=="mixed" and x&128:
+                                reply = ((x&15)*73+41)&255
+                            else:
+                                reply = x^0xa5
+                            wire.send(x,reply,proof["first_ticks"],phase=phase,period=period)
+                            # The generic bench drops DI at the first response
+                            # capture. Here, follow the certificate's stricter peer.
+                            tr = wire.transactions[-1]
+                            for t in range(tr.captures[0],tr.captures[-1]+period//2):
+                                wire.stream[3*t+1] |= x&1
+                            for t in range(tr.captures[-1]+period//2,tr.end+1):
+                                wire.stream[3*t+1] = wire.idle | (x&1)
+                    raw = position.simulate(wire)
+                    observed = wire.judge(list(zip(raw[::3],raw[1::3])),raw[2::3])
+                    self.assertEqual(len(observed),lanes*256)
+                    self.assertEqual(max(observed),proof["worst_clocks"])
+                    frames += len(observed)
+        self.assertEqual(frames,10752)
