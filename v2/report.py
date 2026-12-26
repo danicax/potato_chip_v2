@@ -80,6 +80,9 @@ def validate():
     joint_grid.validate(read("joint-grid-09"), read("hold-final")["stress"])
     # Includes the parent build checks and all placement trials.
     joint_repeat.validate(read("joint-repeat"))
+    from physical import sram_clock, sram_trials
+    sram_clock.validate(read("sram-clock-10"), read("joint-final")["stress"])
+    sram_trials.validate(read("sram-trials"))
     oe_preflight.validate(read("oe-preflight"))
     from v2 import profile_eval, sensor_alarms
     sensor_alarms.validate(read("sensor-alarms"), read("joint-final")["route"]["hashes"]["nl"])
@@ -371,6 +374,49 @@ def hold_tables():
     return a, e
 
 
+def sram_tables():
+    from physical import joint_review, margins, sram_clock
+    baseline = read("joint-final")["stress"]
+    results = read("sram-trials")
+    labels = dict(parent="Checkpoint 10", down="Outbound", up="Return", both="Both")
+    controls = dict(name="parent", cap_ff=results["cap_ff"], stress=baseline, moves={})
+    designs, checks = [], []
+    for row in [controls, *results["trials"]]:
+        name = labels[row["name"]]
+        if row["name"] == results["repair_seed"]:
+            name += " · delay trial seed"
+        stress = row["stress"]
+        def ps(ps, bp, edge):
+            return f'{1000*joint_review.minimum(stress, ps, bp, edge):+.2f}'
+        designs.append([name, len(row["moves"]),
+                        *[f'{sum(row["cap_ff"][k].values()):.2f}' for k in ("down", "up")],
+                        ps(250, 500, "setup"), ps(250, 500, "hold")])
+        setup = margins.point(stress, "slow", 300, 750)["setup"]
+        hold = margins.point(stress, "fast", 300, 750)["hold"]
+        checks.append([labels[row["name"]], ps(300, 750, "setup"), setup["violations"],
+                       ps(300, 750, "hold"), hold["violations"]])
+    a = '<h2>SRAM wiring · placement trials before fill</h2>'
+    a += ('<p>All 47 paths with under 1 ns of setup margin in the reference report crossed the same two '
+          'buffer chains. Each trial moves existing buffers between the memory blocks. Both gate netlists '
+          'remain unchanged. Slack is measured at 48 MHz with 250 ps uncertainty and ±5% delay variation.</p>')
+    a += table(["Placement", "Moved", "Outbound fF", "Return fF", "Setup ps", "Hold ps"], designs)
+    e = '<h2>SRAM stress · 300 ps uncertainty and ±7.5% variation</h2>'
+    e += table(["Placement", "Setup ps", "Slow setup failures", "Hold ps", "Fast hold failures"], checks)
+    e += ('<p>Positive slack means the check passes. A placement chosen to test added delays is still '
+          'experimental. The verified layout remains checkpoint 10.</p>')
+    data = read("sram-clock-10")
+    e += '<h2>Checkpoint 10 · clock sweep after fill</h2>'
+    e += ('<p>Only the clock period changes. OpenSTA checks the same 3,333 endpoints at three corners '
+          'with nominal wiring and fixed I/O constraints. The firmware target remains 48 MHz.</p>')
+    rows = []
+    for rate in sram_clock.MHZ:
+        setup = sram_clock.worst(data, rate)
+        rows.append([rate, f'{sram_clock.period(rate):.4f}', f'{1000*setup["worst_ns"]:+.2f}',
+                     setup["violations"]])
+    e += table(["MHz", "Period ns", "Worst setup ps", "Failures at limiting corner"], rows)
+    return a, e
+
+
 def registered_layout():
     data = read("oe-route")
     route, window, wave = data["route"], data["windows"], data["waveforms"]
@@ -622,8 +668,9 @@ def render():
     reply_arch,reply_tests=release_tables()
     io_arch,io_tests=io_tables()
     fresh, checks = registered_layout()
-    a+=fresh+io_arch+route_arch+reply_arch+arch+filter_arch
-    e=checks+'<h2>Application and architecture checks</h2>'+e+io_tests+reply_tests+route_tests+filter_tests+tests
+    placement, stress = sram_tables()
+    a+=placement+fresh+io_arch+route_arch+reply_arch+arch+filter_arch
+    e=stress+checks+'<h2>Application and architecture checks</h2>'+e+io_tests+reply_tests+route_tests+filter_tests+tests
     links=" · ".join(f'<a href="../evidence/{p.name}">{escape(p.stem)}</a>' for p in sorted(EVIDENCE.glob("*.json")))
     return (ROOT/"docs/template.html").read_text().replace("{{designs}}",a).replace("{{evals}}",e).replace(
         "{{sources}}",links).replace("{{frames}}",f'{t["frames"]:,}').replace("{{hash}}",read("oe-route")["route"]["variant"]["rtl_sha256"][:12])

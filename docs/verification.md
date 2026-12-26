@@ -4,6 +4,8 @@ The comparison uses a frozen S13 workload and an integrated V2 top. A successful
 
 | Check | Results | Limits |
 |---|---|---|
+| [Mixed dispatch](../tests/test_io_regression.py) | All 256 commands at four scheduling phases on both RTLs. With one uninterrupted program, local XOR replies took three clocks and firmware lookup replies took seven to ten. | Digital first-bit latency with four lanes and a 12-clock capture gap. |
+| [SRAM path](../physical/oe_margin/sram.md) | A 27-run clock sweep on checkpoint 10 and three new placements at 48 MHz. The original first misses setup at 49 MHz in this sweep. | The placements use extracted wiring before fill. No change to the clock target. |
 | [Checkpoint 10](../physical/oe_margin/joint.md) | Four physical trials. The selected placement passes at 300 ps with ±6% variation and 310 ps with ±5%. Worst release slack is +305.86 ps setup and +63.48 ps hold. | At 300 ps uncertainty, the first sampled setup failure is at ±6.15%. |
 | [Checkpoint 10 repeat](../evidence/joint-repeat.json) | Both runs passed ten prechecks, power connectivity, LVS and antenna checks. All 30 timing logs and nine timed pin traces matched. | Same VM, tools and PDK. The second edit started with the separately rebuilt checkpoint 09 database. |
 | [Alarm settings](#sensor-alarm-bits) | 56 live bus cases, 168 status reads and 392 wrong expectations checked. | Explicit flags. Seven original failures remain in the frozen results. |

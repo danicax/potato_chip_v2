@@ -6,6 +6,8 @@ A programmable protocol emulator for the Jane Street ASIC competition. A small e
 
 **What changed since [checkpoint 09](physical/oe_margin/README.md).** The earlier layout failed hold on six paths at 300 ps of clock uncertainty with ±6% delay variation, and 18 paths at 310 ps with ±5%. The new placement passes both tests. Adding 29 delays and a smaller buffer uses 488 µm² of cell area inside the same die. Moving two of those cells preserved setup margin on an SRAM path. The [dashboard](docs/report.html) compares all four trials. The release settings remain 250 ps and ±5%.
 
+**Experimental SRAM routing.** A [clock sweep and three buffer placements](physical/oe_margin/sram.md) probe the limit above 48 MHz. The new placement results are pre-fill estimates. Checkpoint 10 remains the verified layout.
+
 **The two pin regressions passed.** The earlier layout could [drive briefly at START](docs/io-regression.md) or [pull a high reply low during release](physical/release.md). Neither pulse recurred in 1,008 timed cases per test on the new layout. The broader output-path test passed 18,144 simulations. The full gate netlist also passed 568 protocol frames and a separate firmware replay. The image builder still rejects conflicting preloads and unsupported timing.
 
 **Sensor alarms.** The [live bus test](docs/verification.md#sensor-alarm-bits) checks all eight alarm states against seven incorrect addresses on both RTL and gates. The original seven failures remain in the score. Their default firmware sets the three alarm bits and their expected replies clear them. Explicitly programming the required state passes all seven.
