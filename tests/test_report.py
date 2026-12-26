@@ -28,6 +28,11 @@ class TestReport(TestCase):
         self.assertIn("18,144 simulations", evals)
         self.assertIn("18,648 exact matches", evals)
         self.assertIn("Registered G3 rebuild", evals)
+        self.assertIn("21 delays + buffer", designs)
+        self.assertIn("Verified after fill", designs)
+        self.assertIn("Four-delay layout · checks after fill", evals)
+        self.assertIn("3,333 endpoints", evals)
+        self.assertNotIn("21 delays + buffer", evals)
 
     def test_return_and_bit_budget(self):
         self.assertEqual(timing(example("xor"),8)["following_setup"],1)

@@ -2,6 +2,8 @@
 
 **Latest layout.** The [registered G3 route](oe_eco/README.md) has separate data and enable registers. It passed the timed START and release tests. Use its reproduction steps for the current candidate.
 
+**Hold stress.** The [uncertainty sweep and targeted delay trials](oe_margin/README.md) compare three edits of the registered layout. The four-delay version has separate [post-fill evidence](../evidence/hold-final.json). It retains the same clock constraints, firmware and interface.
+
 **Earlier Extended layout.** The [timed release test](release.md) found a short low pulse on some high replies during forced release. The static results below for that layout remain conditional on data stability.
 
 The independent variable is the complete production design, including the image and

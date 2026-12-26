@@ -74,7 +74,10 @@ def validate():
     from experiments import registered
     from experiments import registered_oe, oe_apps
     from physical import startup, oe_preflight, oe_review
+    from physical import hold_final, margins
     oe_review.validate(read("oe-route"))
+    margins.check_checkpoint(read("oe-margin"), read("oe-route"))
+    hold_final.validate(read("hold-final"))
     oe_preflight.validate(read("oe-preflight"))
     from v2 import profile_eval
     profile_eval.validate(read("fast-profiles"))
@@ -227,6 +230,70 @@ def gate_checks(net):
              and r["frames"]==568 and r["clocks"]==133693,"wrong gate matrix data for "+name)
 
 
+def uncertainty_table():
+    from physical.margins import point
+    data = read("oe-margin")
+    rows = []
+    for bp, cases in ((500, (250, 275, 286, 287, 300, 310, 350, 555, 556, 600)),
+                      (600, (250, 300)), (750, (250, 300)), (1000, (250, 300))):
+        for ps in cases:
+            hold = point(data, "fast", ps, bp)["hold"]
+            setup = point(data, "slow", ps, bp)["setup"]
+            rows.append([f"{bp/100:g}%", ps, f'{1000*hold["worst_ns"]:+.2f}', hold["violations"],
+                         f'{1000*setup["worst_ns"]:+.2f}', setup["violations"]])
+    html = '<h2>Clock uncertainty and delay variation</h2>'
+    html += '<p>Checkpoint 08 uses 250 ps of clock uncertainty and ±5% delay variation. The other rows deliberately stress the layout. OpenSTA checked the same 3,333 endpoints at each of three corners and returned to the original uncertainty after each sweep.</p>'
+    html += table(["Variation", "Uncertainty ps", "Fast hold ps", "Hold failures",
+                   "Slow setup ps", "Setup failures"], rows)
+    return html
+
+
+def hold_tables():
+    from physical.margins import point
+    trials, final = read("hold-comparison"), read("hold-final")
+    names = {"hold50": "4 delays", "hold60": "22 delays", "balanced": "21 delays + buffer"}
+
+    def timing(label, area, corners, state):
+        setup = 1000*min(t["setup_ns"] for t in corners.values())
+        hold = 1000*min(t["hold_ns"] for t in corners.values())
+        return [label, f"{area:.2f}", f"{setup:+.3f}", f"{hold:+.3f}", state]
+
+    rows = [timing("Checkpoint 08", 0, read("oe-route")["route"]["corners"], "Reference after fill")]
+    for trial in trials["trials"]:
+        name = trial["name"]
+        state = "Selected for fill" if name == trials["selected"] else "Over setup budget"
+        rows.append(timing(names[name], trial["extra_area_um2"], trial["timing"], state))
+    winner, = [r for r in trials["trials"] if r["name"] == final["selected"]]
+    rows.append(timing(names[winner["name"]], winner["extra_area_um2"], final["route"]["corners"],
+                       "Verified after fill"))
+    a = '<h2>Hold margin at 48 MHz</h2><p>Same firmware and first-bit latency. The three trials each start from checkpoint 08 before fill. The selection rule requires more than 50 ps of hold slack and allows up to 1 ps of lost setup slack. Area counts added cells only.</p>'
+    a += table(["Layout", "Extra µm²", "Setup ps", "Hold ps", "Result"], rows)
+    a += '<p>The larger edits bought more hold margin. A smaller buffer on the SRAM path recovered most of the setup loss, but still missed the 1 ps budget.</p>'
+    e = '<h2>Four-delay layout · checks after fill</h2>'
+    e += '<p>At 300 ps of uncertainty, the edit clears all four failing hold paths. Another 10 ps breaks timing. Combining 300 ps with wider delay variation also exposes failures. The release setting stays at 250 ps and ±5%.</p>'
+    rows = []
+    for ps, bp in ((250, 500), (300, 500), (310, 500), (350, 500), (250, 600), (300, 600)):
+        old, new = [point(data, "fast", ps, bp)["hold"] for data in (read("oe-margin"), final["stress"])]
+        rows.append([ps, f"±{bp/100:g}%", f'{1000*old["worst_ns"]:+.2f}', old["violations"],
+                     f'{1000*new["worst_ns"]:+.2f}', new["violations"]])
+    e += table(["Uncertainty ps", "Variation", "08 hold ps", "08 failures", "New hold ps", "New failures"], rows)
+    events = final["waveforms"]["rows"]
+    e += table(["Check", "Coverage", "Result"], [
+        ["Layout and power", f'{final["supply_terminals"]} diode and added cell supply pins',
+         f'LVS matched · {final["route"]["prechecks"]} prechecks passed'],
+        ["Signal wiring", f'{final["connectivity"]["terminals"]:,} functional terminals', "Preserved"],
+        ["Reset and disable", f'{len(final["cold"]["rows"])} cold starts · two guards',
+         "First-edge reset and binary equivalence proved"],
+        ["Gate replay", f'{final["gates"]["frames"]} frames · {final["firmware"]["packets"]} SPI packets',
+         f'{final["firmware"]["requests"]} handshakes · firmware outputs matched'],
+        ["Timed pin replay", f'{sum(r["events"] for r in events):,} event times checked',
+         f'{min(r["minimum_gap_ps"] for r in events)} ps minimum observed data lead'],
+        ["Load and skew", f'{len(final["loads"]["rows"])} corner and load combinations',
+         "350 ps margin through 12 fF · heavy-load failure reproduced"]])
+    e += '<p>This additional layout has one completed physical run. Its full gate replays use behavioral SRAM. Timing simulation covers the clock and output paths. External loads and board timing still need measurements.</p>'
+    return a, e
+
+
 def registered_layout():
     data = read("oe-route")
     route, window, wave = data["route"], data["windows"], data["waveforms"]
@@ -277,7 +344,8 @@ def registered_layout():
     e += table(["Data fF", "Enable fF", "Data first (ps)", "Electrical violations", "Passing skew tests (ps)"],
                [[p["data_ff"], p["enable_ff"], f'{1000*p["turn_on_ns"]:+.1f}', p["violations"],
                  ", ".join(map(str, p["passing_skew_ps"])) or "None"] for p in data["loads"]["summary"]])
-    return a, e
+    options, stress = hold_tables()
+    return a + options, stress + e + uncertainty_table()
 
 
 def io_tables():
