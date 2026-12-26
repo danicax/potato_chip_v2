@@ -1,0 +1,67 @@
+{
+  "name": "Signed position register",
+  "source": "Claude Code supplied the specification and literal vectors after checkpoint 10. The author saw the RTL.",
+  "selection": "From tally, credit meter, histogram and delta accumulator, the first byte of the routed netlist digest modulo four selected the last option. This is a constrained custom exercise, not a blind draw of real standards.",
+  "netlist_sha256": "4b3fdd190a8ff43d26184a5743d7b1f5c5c5c80805d427d213f78f4f675e9191",
+  "clock": "Idle high. Active high select. Both ends sample falling edges, least significant bit first. Leave at least 12 clocks idle between transactions.",
+  "request": "7-bit two's-complement displacement. Commit on the seventh falling edge even if the reply is cut short. Ignore additional clocks after one reply until select drops.",
+  "reply": "8-bit position after adding displacement modulo 256. Start at zero and preserve position across selects. Begin sampling the reply four clocks after the final request bit.",
+  "hex_vectors": [
+    [
+      "00",
+      "00"
+    ],
+    [
+      "3f",
+      "3f"
+    ],
+    [
+      "3f",
+      "7e"
+    ],
+    [
+      "3f",
+      "bd"
+    ],
+    [
+      "3f",
+      "fc"
+    ],
+    [
+      "05",
+      "01"
+    ],
+    [
+      "7e",
+      "ff"
+    ],
+    [
+      "00",
+      "ff"
+    ],
+    [
+      "40",
+      "bf"
+    ],
+    [
+      "40",
+      "7f"
+    ],
+    [
+      "13",
+      "92"
+    ],
+    [
+      "64",
+      "76"
+    ],
+    [
+      "13",
+      "89"
+    ]
+  ],
+  "cuts": [
+    "Send six bits, deselect, then query 00. Expect 89.",
+    "Send 01, deselect after three reply bits, then query 00. Expect 8a."
+  ]
+}
