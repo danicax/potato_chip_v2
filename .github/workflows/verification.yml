@@ -13,16 +13,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: YosysHQ/setup-oss-cad-suite@c7845bc0d335c8076aa22047e85972caa8a916df # v4
-        with:
-          github-token: ${{ github.token }}
-          version: '2026-05-15'
-      - name: Make the CAD suite visible to the legacy test harness
-        run: |
-          mkdir -p .tools
-          ln -s "$(dirname "$(dirname "$(command -v yosys)")")" .tools/oss-cad-suite
-          verilator --version
-          yosys -V
+      - run: bash .github/setup-cad.sh
       - run: make check formal io-proof boundary monitor position
       - run: python3 -B -m experiments.ecp5 --memory-only
       - name: Archive checked results
@@ -55,10 +46,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: YosysHQ/setup-oss-cad-suite@c7845bc0d335c8076aa22047e85972caa8a916df # v4
-        with:
-          github-token: ${{ github.token }}
-          version: '2026-05-15'
+      - run: bash .github/setup-cad.sh
       - run: make timed
       - uses: actions/upload-artifact@v7
         if: always()
