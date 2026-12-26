@@ -13,8 +13,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: YosysHQ/setup-oss-cad-suite@v4
+      - uses: YosysHQ/setup-oss-cad-suite@c7845bc0d335c8076aa22047e85972caa8a916df # v4
         with:
+          github-token: ${{ github.token }}
           version: '2026-05-15'
       - name: Make the CAD suite visible to the legacy test harness
         run: |
@@ -54,8 +55,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: YosysHQ/setup-oss-cad-suite@v4
+      - uses: YosysHQ/setup-oss-cad-suite@c7845bc0d335c8076aa22047e85972caa8a916df # v4
         with:
+          github-token: ${{ github.token }}
           version: '2026-05-15'
       - run: make timed
       - uses: actions/upload-artifact@v7
