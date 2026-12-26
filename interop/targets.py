@@ -1,4 +1,5 @@
 """Externally clocked targets. The peer never supplies the answer."""
+import random
 from .rig import (bits, check, decode, image, quiet, records_of, reject, run, summary, values)
 
 HZ = 48_000_000
@@ -14,31 +15,44 @@ def token(header,arg):
     return prefix<<8 | dividend<<1 | 1
 
 
-def sd_peer(commands,half=60,offset=180):
+def sd_peer(commands,half=60,offset=180,rng=None):
     stimuli = bytearray([1])*offset
     windows = []
+    def cell(data):
+        if rng:
+            period = rng.randrange(120,201)
+            low = rng.randrange(45,period-44)
+            high = period-low
+        else:
+            low = high = half
+        stimuli.extend(bytes([data])*low+bytes([data|2])*high)
     for command in commands:
         for b in bits(command,48):
-            stimuli.extend(bytes([b])*half+bytes([b|2])*half)
+            cell(b)
         for _ in range(3):
-            stimuli.extend(bytes([1])*half+bytes([3])*half)
+            cell(1)
         begin = len(stimuli)
         for _ in range(48):
-            stimuli.extend(bytes([1])*half+bytes([3])*half)
+            cell(1)
         windows.append((begin,len(stimuli)))
-        stimuli.extend(bytes([1])*(4*half))
+        stimuli.extend(bytes([1])*(rng.randint(111,378) if rng else 4*half))
     return bytes(stimuli),windows
 
 
 def sd_pins(inputs,windows,half,answers,out,enable):
     """Grade full command ownership, setup, hold, release and all response bits."""
+    check(len(windows)==len(answers),"SD response count")
     expected = bytearray(len(inputs))
     for (start,end),answer in zip(windows,answers):
         if answer is None:
             continue
         expected[start+5:end+4] = bytes([1])*(end-start-1)
-        for k,bit in enumerate(bits(answer,48)):
-            edge = start+half+2*k*half
+        # Derive captures from the real clock, including the irregular-duty run.
+        edges = [t for t in range(start,end) if inputs[t]&2 and not inputs[t-1]&2]
+        check(len(edges)==48,"SD response clocks")
+        if half:
+            check(edges==list(range(start+half,end,2*half)),"SD clock period")
+        for edge,bit in zip(edges,bits(answer,48)):
             check(out[edge-4:edge+5]==bytes([bit])*9,"SD response bit or setup/hold")
     check(enable==expected,"SD CMD ownership or release")
     # Idle wire is pulled high. Only the card may drive during a response.
@@ -60,8 +74,13 @@ def sdcard_sd():
     program = image("sdcard_sd",["cmd","clk"],"ZZ")
     check(token(0x48,0x1aa)==0x48000001aa87 and token(8,0x1aa)==0x08000001aa13,"SD golden CRC")
     controls = []
-    for half,patterns in ((60,range(256)),(120,[0xaa,0,255,85])):
-        inputs,windows = sd_peer([token(0x48,256+x) for x in patterns],half)
+    seed = 20261226
+    rng = random.Random(seed)
+    shuffled = list(range(256))
+    rng.shuffle(shuffled)
+    for half,patterns in ((60,range(256)),(120,[0xaa,0,255,85]),(None,shuffled)):
+        inputs,windows = sd_peer([token(0x48,256+x) for x in patterns],half,
+                                 offset=180 if half else 151,rng=None if half else rng)
         answers = [token(8,256+x) for x in patterns]
         out,oe,host = run("sdcard_sd",program,inputs,HZ,save=half==120)
         check(records_of(host)==[(1,x) for x in patterns],"SD received pattern")
@@ -95,7 +114,8 @@ def sdcard_sd():
         sd_pins(full,w,60,[token(8,0x1aa)],out[len(prefix):],oe[len(prefix):])
         check(records_of(host)==([(1,170)] if cut>w[0][0] else [])+[(4,1),(1,170)],"SD stopped clock")
         controls.append(reason)
-    return summary(program,260,controls,patterns=256,clock_hz=[400000,200000],gap_clocks=3)
+    return summary(program,516,controls,patterns=256,clock_hz=[400000,200000],gap_clocks=3,
+                   varying_clock=dict(seed=seed,messages=256,min_phase_ticks=45,period_ticks=[120,200]))
 
 
 class MemoryPeer:

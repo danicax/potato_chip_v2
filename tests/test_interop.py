@@ -22,7 +22,7 @@ class ProtocolExpansion(TestCase):
             self.assertEqual(row["role"],role)
             self.assertEqual(row["status"],"pass")
             self.assertGreaterEqual(len(row["controls"]),2)
-        self.assertEqual(sum(r["messages"] for r in result["roles"].values()),1571)
+        self.assertEqual(sum(r["messages"] for r in result["roles"].values()),1827)
         self.assertEqual(sum(len(r["controls"]) for r in result["roles"].values()),30)
 
     def test_sd_every_crc_bit_and_recovery(self):
@@ -72,3 +72,15 @@ class ProtocolExpansion(TestCase):
         timestamps(pads,records,1,lambda i:[2])
         with self.assertRaisesRegex(ValueError,"timestamps"):
             timestamps(pads,records,1,lambda i:[1])
+
+    def test_sd_short_phase_after_end_bit(self):
+        # Minimized from the 68th request of seed 20261226. End-bit high
+        # lasts 45 clocks, then the peer holds the clock low for 58 clocks.
+        # The former post-frame CRC loop slipped by one response clock.
+        program = image("sdcard_sd",["cmd","clk"],"ZZ")
+        full,windows = targets.sd_peer([targets.token(0x48,0x11b)])
+        last = 180+47*120
+        pads = full[:last]+bytes([1])*75+bytes([3])*45+bytes([1])*58+bytes([3])*62+full[last+240:]
+        out,enable,host = run("sdcard_sd",program,pads,targets.HZ)
+        self.assertEqual(records_of(host),[(1,0x1b)])
+        targets.sd_pins(pads,windows,60,[targets.token(8,0x11b)],out,enable)

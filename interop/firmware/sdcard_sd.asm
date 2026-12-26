@@ -20,26 +20,14 @@ st S A 0
 add A 1
 put A 0
 set B 16
-if A < 3 bit
+if A < 2 bit
+if A == 2 pattern
 ld A 0 0
 set B 0x4800
 if A != B reject
 ld A 0 1
 if A != 1 reject
-mov B S
-shr B 8
-; CRC7 remainder after 48 00 00 01 is 0x58. Fold in the live byte.
-set S 88
-set A 8
-crc: shl S 1
-if B & 128 flip
-goto reduce
-flip: xor S 128
-reduce: if S < 128 next
-xor S 137
-next: shl B 1
-sub A 1
-if A != 0 crc
+get S 3
 shl S 1
 or S 1
 ld B 0 2
@@ -88,3 +76,27 @@ goto idle
 timeout: drive cmd Z
 host timeout 1
 goto idle
+
+; Compute CRC as each check-pattern bit arrives. Deferring all eight
+; iterations until the end missed the first gap clock on short phases.
+; CRC7 remainder after the supported 48 00 00 01 prefix is 0x58.
+pattern: set B 8
+set A 88
+put A 3
+incoming: now A
+add A 1200
+waitt clk 0 A timeout
+waitt clk 1 A timeout
+in cmd
+get A 3
+shl A 1
+if S & 1 flip
+goto reduce
+flip: xor A 128
+reduce: if A < 128 next
+xor A 137
+next: put A 3
+sub B 1
+if B != 0 incoming
+set B 8
+goto bit

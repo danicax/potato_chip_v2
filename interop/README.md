@@ -6,7 +6,7 @@ Two devices respond to an external controller, three receivers report what they 
 
 | Role | What passed | Chip clock | Wire rate | Image bytes |
 |---|---|---:|---:|---:|
-| [SD card](firmware/sdcard_sd.asm) | 260 native CMD8 → R7 exchanges | 48 MHz | 400 and 200 kHz | 872 |
+| [SD card](firmware/sdcard_sd.asm) | 516 native CMD8 → R7 exchanges | 48 MHz | 400 kHz, 200 kHz and variable | 908 |
 | [Microwire memory](firmware/microwire.asm) | 131 commands, all 64 addresses | 48 MHz | 750 kHz | 800 |
 | [Digital caliper](firmware/caliper.asm) | 28 signed metric and inch readings | 250 kHz | 8.93–12.5 kHz | 137 |
 | [SDQ](firmware/sdq.asm) | Every byte value after a break | 10 MHz | 100 kbit/s | 93 |
@@ -15,11 +15,13 @@ Two devices respond to an external controller, three receivers report what they 
 | [RC6 infrared](firmware/ir_rc6.asm) | 256 mode-0 address and command pairs | 1 MHz | 444 µs half-bit | 680 |
 | [XY2-100 scanner interface](firmware/xy-axis.asm) | 256 pairs of simultaneous 16-bit positions | 48 MHz | 2 MHz bit clock | 1,465 |
 
-The 1,571 total counts the units in the table. They differ in length and complexity. The [30 additional controls](results.json) include damaged traces, invalid requests, interrupted transfers and boundary cases. Image sizes include initialized data RAM. Transmitters reload between bursts. All eight use the same unmodified chip. The reaction engine is idle.
+The 1,827 total counts the units in the table. They differ in length and complexity. The [30 additional controls](results.json) include damaged traces, invalid requests, interrupted transfers and boundary cases. Image sizes include initialized data RAM. Transmitters reload between bursts. All eight use the same unmodified chip. The reaction engine is idle.
 
 ## Two devices with a controller on the other end
 
 **SD card.** The [peer](targets.py) sends `48 00 00 01 AA 87`, then lets go of CMD. V2 checks the header, voltage field, CRC7 and end bit, leaves three clocks free, and returns `08 00 00 01 AA 13`. One image covers all 256 check bytes at 400 kHz plus four at 200 kHz. The firmware starts with the CRC remainder of the fixed four-byte prefix and folds in the incoming byte. Flipping the direction bit changes the outgoing CRC/end byte by a constant XOR of 0x94. The independent judge recomputes [CRC7](https://www.sdcard.org/cms/wp-content/themes/sdcard-org/dl.php?f=Part1_Physical_Layer_Simplified_Specification_Ver7.10.pdf#page=104) over each complete prefix.
+
+The first firmware passed the fixed-rate cases and failed on the 68th request of a second sweep. We shuffled all 256 patterns with seed 20261226, varied each clock period between 120 and 200 chip ticks and allowed either phase to shrink to 45 ticks. With pattern 0x1B the last high phase lasted 45 ticks and the next low phase lasted 58. The firmware was still calculating CRC when it should have been counting turnaround clocks. In the [minimized regression](../tests/test_interop.py), the prior image asserted CMD at tick 6,425 instead of 6,305. Folding CRC into reception fixed it. The same image now passes all 516 exchanges. This sweep stresses digital timing and makes no claim about the electrical compliance of the generated clock.
 
 The tests check direction on every clock, the nine samples around each response bit, and the reported check byte. The target ignores bad CRCs, an incorrect end bit, a different voltage code, command or sender. A stopped clock during reception or transmission triggers the firmware timeout. A fresh request then works without a reset. This covers native CMD8, voltage code 1 and R7 only. It omits initialization sequencing, DAT lines and block transfers.
 

@@ -2,9 +2,9 @@
   "rtl_sha256": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
   "roles": {
     "sdcard_sd": {
-      "messages": 260,
-      "image_bytes": 872,
-      "image_sha256": "261d22937dd8e2a2388f803d719a2238117545de1614243c377039673dd6c1c2",
+      "messages": 516,
+      "image_bytes": 908,
+      "image_sha256": "a89584ec7628fe8c1ba9ef03d726b73c12385495273e48bd5c2cd5afd4392173",
       "controls": [
         "drive during turnaround",
         "corrupt R7 CRC",
@@ -22,9 +22,18 @@
         200000
       ],
       "gap_clocks": 3,
+      "varying_clock": {
+        "seed": 20261226,
+        "messages": 256,
+        "min_phase_ticks": 45,
+        "period_ticks": [
+          120,
+          200
+        ]
+      },
       "role": "target",
       "status": "pass",
-      "trace_sha256": "7c87e02a3fa56c7d5082b41e06b7cd22244c8b3d76adb78685a86b126ffa6ac7"
+      "trace_sha256": "1415edd3ae294da7d59bb6b352689736b07f3d2be26e28f73ba31dcce0385a95"
     },
     "microwire": {
       "messages": 131,
@@ -152,6 +161,6 @@
       "trace_sha256": "46e8d5c2230ab2995a6d954338ced722d34441d2e4d70ad33d20d0bfb19d622a"
     }
   },
-  "messages": 1571,
+  "messages": 1827,
   "controls": 30
 }
