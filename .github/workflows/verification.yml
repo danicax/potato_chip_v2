@@ -28,6 +28,7 @@ jobs:
             build/usb/usb-monitor.bin
             build/position/report.json
             build/position/position*.bin
+            build/last-bit/msb.bin
             build/formal.json
             build/registered-oe/proof.json
   layout:
@@ -54,9 +55,29 @@ jobs:
           name: timed-checkpoint10
           if-no-files-found: error
           path: |
+            build/last-bit/report.json
             build/timed/report.json
             build/timed/position.json
             build/timed/**/compile.log
             build/timed/**/run.log
             build/timed/**/events
             build/timed/**/out
+  board:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash .github/setup-cad.sh
+      - run: make board
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ulx3s-25mhz-prototype
+          if-no-files-found: error
+          path: |
+            build/ulx3s/ulx3s.bit
+            build/ulx3s/route.json
+            build/ulx3s/phase-*.log
+            build/ulx3s/*.py
+            fpga/README.md

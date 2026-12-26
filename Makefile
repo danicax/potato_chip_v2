@@ -148,6 +148,14 @@ monitor:
 	$(PY) -m v2.usb_eval --check
 position:
 	$(PY) -m v2.position --check
+	$(PY) -m v2.last_bit --check
 timed:
 	$(PY) -m physical.timed_gls --check
 	$(PY) -m physical.position_gls --check
+	$(PY) -m v2.last_bit --timed --check
+
+.PHONY: board-test board
+board-test:
+	$(PY) -m fpga.bench
+board:
+	$(PY) -m fpga.bench --route
