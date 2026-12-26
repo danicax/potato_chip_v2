@@ -38,6 +38,36 @@ class Monitor(TestCase):
         with self.assertRaises(ValueError):
             position.validate(bad)
 
+    def test_position_ownership_and_interrupted_reply(self):
+        w,cut = position.interruptions()
+        actual = position.simulate(w)
+        position.judge(w,actual,True)
+        first = w.transactions[0]
+        extended = w.transactions[12]
+        partial = w.transactions[-2]
+        self.assertEqual(len(partial.captures),3)
+        # A pulse on UIO5 during boot, a request, excess clocks or the first
+        # aborted command used to escape the per-frame capture check.
+        for edge in (2, first.start-48, first.end+1, extended.end+16, cut-8,
+                     partial.captures[-1]+7, partial.end, w.t-1):
+            with self.subTest(edge=edge):
+                bad = bytearray(actual)
+                bad[3*edge+1] ^= 32
+                with self.assertRaisesRegex(ValueError,"ownership"):
+                    position.judge(w,bad,True)
+        # Catch a wrong partial response even if the next full query succeeds.
+        for edge in partial.captures:
+            bad = bytearray(actual)
+            bad[3*edge] ^= 32
+            with self.assertRaisesRegex(ValueError,"wrong bit"):
+                position.judge(w,bad,True)
+        # A spurious commit without a second reply must fail the zero read.
+        bad = bytearray(actual)
+        readback = w.transactions[13].captures[0]
+        bad[3*readback] ^= 32
+        with self.assertRaisesRegex(ValueError,"wrong bit"):
+            position.judge(w,bad,True)
+
     def test_timing_display(self):
         self.assertEqual(demo.render(83,4).count("miss"),2)
         self.assertEqual(demo.render(83,8).count("pass"),3)

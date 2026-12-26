@@ -37,10 +37,27 @@ def profile(background=True, firmware=False):
     return replace(p, image=p.image+blob[first:])
 
 
-def judge(w, raw, abort=False):
+def ownership(w, raw):
+    """Grade every enable sample, including boot, incomplete requests and idle."""
     check(len(raw) == len(w.stream), "truncated DUT trace")
+    expected = bytearray(w.t)
+    for t in w.transactions:
+        # All frames here have an 8-clock bit cell. The final falling edge
+        # incl. the last captured bit before an abort is followed by a rising
+        # edge or deselection four clocks later. Allow three clocks to release.
+        first = t.start + 3
+        release = t.captures[-1] + 4 + 3
+        check(first < release <= t.end, "invalid reply window")
+        expected[first:release] = bytes([1 << 5]) * (release-first)
+    enables = raw[1::3]
+    if enables != expected:
+        i = next(i for i,(a,b) in enumerate(zip(enables,expected)) if a!=b)
+        raise ValueError(f"ownership at clock {i}: {enables[i]:02x} != {expected[i]:02x}")
+
+
+def judge(w, raw, abort=False):
+    ownership(w,raw)
     pins = list(zip(raw[::3], raw[1::3]))
-    check(not any(o & ~32 for _,o in pins), "unexpected driver outside reply pin")
     latencies = []
     for t in w.transactions:
         latencies.append(pin_judge.check(pins,t.start,t.captures,t.end,t.expected,5,True))
@@ -54,39 +71,59 @@ def simulate(w):
     return subprocess.check_output([oe.rtl_exe()],input=w.stream,timeout=60)
 
 
-def frozen_cases():
+def interruptions():
     spec = oe.read(SPEC)
     check(spec["netlist_sha256"] == oe.read(ROOT/"evidence/joint-final.json")["route"]["hashes"]["nl"],
           "different post-freeze baseline")
     w = Wire(profile(False))
     for cmd,reply in spec["hex_vectors"]:
         w.send(int(cmd,16), int(reply,16), 4)
+    # Hold select after the final vector. Sixteen surplus falling edges
+    # carry ones, enough to accept a second delta (-1) and drive a reply.
+    del w.stream[-3*12:]
+    for _ in range(16):
+        w.tick(w.state(0,1),4)
+        w.tick(w.state(1,1),4)
+    w.tick(n=12)
+    w.send(0,0x89,4)
     # Six command bits do not commit. A complete command followed by only
     # three reply bits must commit exactly once. No resets between cases.
     w.send(0x3f,0,4)
     tr = w.transactions.pop()
     del w.stream[3*(tr.start-4):]
     w.tick(n=16)
+    first_cut = w.t-1
     w.send(0,0x89,4)
     w.send(1,0x8a,4)
     tr = w.transactions.pop()
     del w.stream[3*(tr.captures[2]+4):]
     w.tick(n=16)
+    w.transactions.append(replace(tr,captures=tr.captures[:3],expected=tr.expected & 7,end=w.t-1))
     w.send(0,0x8a,4)
+    return w,first_cut
+
+
+def frozen_cases():
+    w,first_cut = interruptions()
+    n = len(oe.read(SPEC)["hex_vectors"])
     raw = simulate(w)
     pins = judge(w,raw,True)
-    check(all(raw[t.end*3+2]==3 for t in w.transactions[:13]), "bad status before cuts")
-    return dict(vectors=len(spec["hex_vectors"]), cuts=2, samples=len(pins),
+    check(all(raw[t.end*3+2]==3 for t in w.transactions[:n+1]), "fault before cuts")
+    check(raw[first_cut*3+2] == 0x43 and all(raw[t.end*3+2]==0x43 for t in w.transactions[n+1:]),
+          "abort flag missing or unexpected fault")
+    return dict(vectors=n, cuts=2, extra_edges=16, partial_reply_bits=3, samples=len(pins),
                 trace_sha256=sha256(raw).hexdigest())
 
 
 def monitor_cases():
     capture = usb_eval.Capture(774)
-    for i in range(5):
+    for i,rate in enumerate((1,1.015,0.985,1.015,0.985)):
+        # First transaction ideal, then both drift directions at both skews.
+        timing = dict(period=32/rate, phase=i/5, skew=(0,1,1,-1,-1)[i], jitter=int(i>0))
         x = bytes([0xff,0xfa,0,0x7e,0x80,i])
-        capture.add(usb.token(27,i), ("IN",27,i))
-        capture.add(usb.wire(x), ("DATA0",x))
-        capture.add(usb.ack(), ("ACK",))
+        capture.add(usb.token(27,i), ("IN",27,i), **timing)
+        capture.add(usb.wire(x), ("DATA0",x), **timing)
+        capture.add(usb.ack(), ("ACK",), **timing)
     return capture
 
 
@@ -181,7 +218,7 @@ def exhaustive():
     for i,(cmd,reply) in enumerate(tour()):
         w.send(cmd,reply,4,phase=i%4)
     raw = simulate(w)
-    check(not any(x & ~32 for x in raw[1::3]), "unexpected output")
+    ownership(w,raw)
     for t in w.transactions:
         base = t.start-1
         # Limit storage to one frame. The chip itself runs without reloads.
@@ -219,7 +256,9 @@ def validate(r):
           "stale position demo")
     check(r["bytes"] == len(profile().image) and r["image"] == sha256(profile().image).hexdigest(),
           "wrong combined image")
-    check(r["cases"]["vectors"]==13 and r["cases"]["cuts"]==2 and r["tour"]["frames"]==32768
+    check(r["cases"]["vectors"]==13 and r["cases"]["cuts"]==2
+          and r["cases"]["extra_edges"]==16 and r["cases"]["partial_reply_bits"]==3
+          and r["tour"]["frames"]==32768
           and r["controls"] == [[3]*4,[5,4,3,6]], "missing controls")
     rows = r["together"]
     check([a["phase"] for a in rows] == list(range(32)) and

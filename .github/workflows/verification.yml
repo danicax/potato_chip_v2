@@ -23,6 +23,7 @@ jobs:
           verilator --version
           yosys -V
       - run: make check formal io-proof boundary monitor position
+      - run: python3 -B -m experiments.ecp5 --memory-only
       - name: Archive checked results
         uses: actions/upload-artifact@v7
         with:

@@ -18,11 +18,13 @@ Claude Code chose a signed position register from four proposed custom exercises
 
 The command is a seven-bit two’s-complement delta, LSB first. Both endpoints sample falling edges. The sign bit selects a transform. For a negative displacement the rule sets bit seven before the eight-bit addition. The result updates the accumulator and feeds the reply shifter. This is why 0x7E means −2 and 0x00 reads the position. The first response bit must already be stable at clock three. Subsequent bits have eight clocks each.
 
-There are 256 positions and 128 commands. Treat each position as a vertex and each command as a directed edge to the next position. Every vertex has the same number of incoming and outgoing edges. An Euler circuit visits all 32,768 transitions in 4,358,218 chip clocks without a reload. It exposes stale state that resetting between cases would hide. The pin judge checks every reply, ownership, first-bit latency, setup and release. The separate interrupted frames distinguish committing a request from finishing its response.
+There are 256 positions and 128 commands. Treat each position as a vertex and each command as a directed edge to the next position. Every vertex has the same number of incoming and outgoing edges. An Euler circuit visits all 32,768 transitions in 4,358,218 chip clocks without a reload. It exposes stale state that resetting between cases would hide. The pin judge checks every reply, ownership, first-bit latency, setup and release. The judge compares the complete eight-bit enable mask on every clock, including boot and gaps. In these eight-clock bit cells the registered driver releases seven clocks after the final capture.
+
+We also hold select through 16 extra falling edges carrying ones. A second command would decrement the position. The driver must stay off and a zero read must still return 0x89. Deselecting after six command bits must also leave 0x89 intact. When we send +1 and cut the reply after three bits, those bits must be 0, 1, 0 in order, the pin must release and the next read must return 0x8A. [Mutation tests](../tests/test_timed_monitor.py) inject stray enables and corrupt the interrupted reply and readback to check the judge.
 
 ## Testing interference
 
-The [RTL replay](../evidence/position.json) shifts the start by 0 through 31 clocks relative to the monitor. For each offset we run three controls.
+The [RTL replay](../evidence/position.json) shifts the start by 0 through 31 clocks relative to the monitor. At each offset the first USB transaction uses nominal timing. The next four cover both ±1.5% rate offsets at both signs of one-clock line skew, with up to one clock of jitter per edge. We replay exactly the same inputs in three configurations.
 
 1. A foreground-only image processes 192 requests. We align output enables and driven samples at RUN to account for the different load length.
 2. A second run holds select inactive while the monitor decodes five IN, DATA0 and ACK sequences. All reply drivers must remain off.
@@ -53,3 +55,22 @@ The [first test](../evidence/timed-gls.json) includes local replies, firmware SR
 The [combined subset](../evidence/position-gls.json) covers 13 position replies, a DATA0 packet ending in a stuffed bit, eight host records, 1,748 post-start host samples and 82 output transitions per corner. The checker predicts transitions independently from RTL and the previously summed output paths. It allows unknown initial state through the first reset edge. The disabled data pins may settle through the second edge. The event log subsequently checks raw data and enables, including changes between sampled edges.
 
 These are four-state, inertial propagation simulations. The functional SRAM model sees delayed ports. There are no simulator setup/hold notifiers. The [static timing reports](../physical/oe_margin/joint.md) cover those constraints separately. Stimulus changes at the falling edge. The tests exclude analog pulse response, metastability, unmodeled pad and board delay and real power cycles. See the [hosted run provenance](checkpoint10-hosted.json) and [precheck results](checkpoint10-precheck.xml) for the pinned layout.
+
+## FPGA feasibility
+
+For an offline fit we picked an ECP5-85F in CABGA381. The [inferred memory](../experiments/ecp5_ram.sv) maps each single-port SRAM to two 16-bit banks. The frozen top always writes whole halfwords, never reads while writing and ties off BIST. With that substitution the RTL matched the original memory model on both the 7,389-clock lookup and recovery trace and a 26,008-clock combined trace. We check driven bits and enables after the first reset edge and host data after the second.
+
+| Device speed grade | Routed internal clock estimate | Target | Longest synchronous path |
+|---|---:|---:|---|
+| 6 | 40.75 MHz | Missed 48 MHz | Block RAM to output data |
+| 8 | 53.24 MHz | Met 48 MHz | Block RAM to output enable |
+
+Both runs use 11,436 combinational cells, 2,441 flip-flops and six block RAMs. [Results](ecp5-fit.json) use Yosys 0.65+11, nextpnr-ecp5 0.10-70-g2669f0d9 and seed 1. Reproduce from the repository root with the OSS CAD Suite on PATH.
+
+```sh
+python3 -m experiments.ecp5 --memory-only
+python3 -m experiments.ecp5 --speed 8
+python3 -m experiments.ecp5 --speed 6  # exits nonzero on the missed constraint
+```
+
+The [fit script](../experiments/ecp5.py) leaves logs and reports under `build/fpga`. The fit keeps the ASIC interface, including separate input, output and enable ports. Board pins are unconstrained. No bitstream is produced. A board test still needs a 48 MHz clock, pin constraints, bidirectional buffers and an external controller. Measure the final request edge, first driven bit and release at the connector. For the combined run, use a digital receiver for the USB signals and a host that can drain the records on time. Slowing the core without changing the monitor firmware would move its sample points.

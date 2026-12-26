@@ -1,0 +1,80 @@
+[
+  {
+    "device": "ECP5-85F",
+    "package": "CABGA381",
+    "seed": 1,
+    "speed": 6,
+    "board_io": "unconstrained",
+    "clock_mhz": {
+      "achieved": 40.75477600097656,
+      "constraint": 48
+    },
+    "start": "sram0.lo.0.0",
+    "end": "bank.level_TRELLIS_FF_Q_2",
+    "resources": {
+      "DCCA": {
+        "available": 56,
+        "used": 1
+      },
+      "DP16KD": {
+        "available": 208,
+        "used": 6
+      },
+      "TRELLIS_COMB": {
+        "available": 83640,
+        "used": 11436
+      },
+      "TRELLIS_FF": {
+        "available": 83640,
+        "used": 2441
+      },
+      "TRELLIS_IO": {
+        "available": 365,
+        "used": 43
+      },
+      "TRELLIS_RAMW": {
+        "available": 10455,
+        "used": 42
+      }
+    }
+  },
+  {
+    "device": "ECP5-85F",
+    "package": "CABGA381",
+    "seed": 1,
+    "speed": 8,
+    "board_io": "unconstrained",
+    "clock_mhz": {
+      "achieved": 53.239627838134766,
+      "constraint": 48
+    },
+    "start": "sram0.hi.0.0",
+    "end": "bank.drive_TRELLIS_FF_Q_1",
+    "resources": {
+      "DCCA": {
+        "available": 56,
+        "used": 1
+      },
+      "DP16KD": {
+        "available": 208,
+        "used": 6
+      },
+      "TRELLIS_COMB": {
+        "available": 83640,
+        "used": 11436
+      },
+      "TRELLIS_FF": {
+        "available": 83640,
+        "used": 2441
+      },
+      "TRELLIS_IO": {
+        "available": 365,
+        "used": 43
+      },
+      "TRELLIS_RAMW": {
+        "available": 10455,
+        "used": 42
+      }
+    }
+  }
+]

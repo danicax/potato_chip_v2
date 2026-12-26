@@ -24,7 +24,7 @@ The first command runs your own displacements in the registered RTL. The second 
 
 The [full position test](evidence/position.json) visits **all 32,768 state/request pairs** with one image and no reset. An incomplete request leaves the old value intact. A complete request commits even if the controller abandons the reply.
 
-We then gave two other execution groups an unrelated job. One decoded a low-speed USB stream and removed stuffed bits. The other timed packet boundaries. In 32 runs with different start offsets, **all 6,144 position replies still began at clock three**. The 480 packets produced exactly the same 4,000 records, including timestamps, as the monitor running alone. A [shorter replay](evidence/position-gls.json) also passed on the routed gate netlist at three corners. [See the pin assignments, controls and limits](docs/demonstration.md).
+We then gave two other execution groups an unrelated job. One decoded a low-speed USB stream and removed stuffed bits. The other timed packet boundaries. In 32 runs with different start offsets, **all 6,144 position replies still began at clock three**. The 480 packets produced exactly the same 4,000 records, including timestamps, as the monitor running alone. A [shorter replay](evidence/position-gls.json) also passed on the routed gate netlist at three corners. [See the pin assignments, controls and limits](docs/demonstration.md). An [offline FPGA fit](docs/demonstration.md#fpga-feasibility) met the internal 48 MHz target on one of two speed grades. Board testing remains open.
 
 ## What runs in three clocks?
 
