@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "rtl": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
+  "layout_sha256": "73a721944fd627c33a3baaba418bdbbeda231ccd0321cfc33bd29dd9a6139abe",
+  "period_ticks": 10,
+  "contract_ps": {
+    "clock_in": [
+      2500,
+      5000
+    ],
+    "data_in": [
+      2500,
+      5000
+    ],
+    "select_in": [
+      2500,
+      5000
+    ],
+    "data_out": [
+      2500,
+      5000
+    ],
+    "enable_out": [
+      2500,
+      5000
+    ],
+    "peer_setup": 2500,
+    "peer_hold": 1500,
+    "aperture": 500,
+    "jitter": 250,
+    "release_limit": 85000,
+    "pullup": 0
+  },
+  "chip_hz": 48000000,
+  "idle_ticks": 13,
+  "data_path_ps": [
+    3756,
+    7984
+  ],
+  "enable_path_ps": [
+    4558,
+    9849
+  ],
+  "slack_ps": {
+    "clock_pulse": 17333,
+    "input_setup": 100666,
+    "input_hold": 79833,
+    "select_lead": 79833,
+    "select_trail": 79833,
+    "first_setup": 2984,
+    "peer_hold": 150089,
+    "release": 7151,
+    "watchdog": 1871500,
+    "following_setup": 25682
+  },
+  "lanes": 4,
+  "base": 3,
+  "first_ticks": 4,
+  "worst_clocks": 3,
+  "firmware_reachable": false,
+  "reply_paths": 1,
+  "slowest_pcs": [
+    1
+  ],
+  "mailbox_needed": 0,
+  "rearm_ticks": 8,
+  "image_sha256": "76c2ee30cef332d8a4febf977ff06206b2134b90b6c0c14b9c824ab735e12a71"
+}

@@ -1,0 +1,13 @@
+{
+  "clock_in": [2500, 5000],
+  "data_in": [2500, 5000],
+  "select_in": [2500, 5000],
+  "data_out": [2500, 5000],
+  "enable_out": [2500, 5000],
+  "peer_setup": 2500,
+  "peer_hold": 1500,
+  "aperture": 500,
+  "jitter": 250,
+  "release_limit": 85000,
+  "pullup": 0
+}
