@@ -28,6 +28,10 @@ We then gave two other execution groups an unrelated job. One decoded a low-spee
 
 [How V2 compares with ten public designs](docs/field-comparison.md) includes a stricter test. Swapping just the final request bit must change the very first reply bit. All 512 paired cases and 1,024 readbacks passed in RTL. Two pairs also passed three-corner propagation replay.
 
+## Can it learn an unfamiliar protocol?
+
+A [public draw](blind/RESULTS.md) selected six new tasks after we froze the RTL. One firmware lane handled all six roles in separate runs. A third-party decoder recovered every one of 20 messages from the simulated pins. For the AM230x sensor, the same image waited for an external request, answered 30 µs after release and stayed silent for a short pulse. The [results](blind/results.json) include the 64 negative controls.
+
 ## What runs in three clocks?
 
 | Component | Job |
@@ -37,6 +41,8 @@ We then gave two other execution groups an unrelated job. One decoded a low-spee
 | [Host and I/O](v2/rtl/tt_lanes.sv) | The host loads a new personality, reads timestamped records and inspects sticky faults. A rule miss goes through a single-entry mailbox to group zero. The other groups keep their slots. |
 
 The useful distinction is **which requests need firmware**. In an [87-byte mixed program](docs/programming.md), a clear high bit selects a local XOR. Setting the high bit selects a firmware lookup that needs 7–10 clocks. The builder rejects a four-clock capture deadline for that mixed image. Only one transaction can occupy the reaction engine at a time.
+
+The [timing checker](docs/timing-certificates.md) reads the emitted bytes, follows both branches of bounded handlers and budgets pin delays. With [illustrative board limits](examples/board.json), the three-clock XOR has 2,984 ps to spare at the first sample. Recheck the image with measured limits before relying on that number.
 
 ## What changed from V1?
 

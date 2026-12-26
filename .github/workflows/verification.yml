@@ -81,3 +81,23 @@ jobs:
             build/ulx3s/phase-*.log
             build/ulx3s/*.py
             fpga/README.md
+  challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash .github/setup-cad.sh
+      - run: python3 -B -m blind.fetch_decoders
+      - run: make blind certificates
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: blind-and-timing
+          if-no-files-found: error
+          path: |
+            build/blind/*.bin
+            build/blind/*.json
+            build/cert/*.bin
+            build/cert/*.json

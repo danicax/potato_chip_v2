@@ -159,3 +159,13 @@ board-test:
 	$(PY) -m fpga.bench
 board:
 	$(PY) -m fpga.bench --route
+
+.PHONY: blind certificates
+blind:
+	$(PY) -m blind.run --check
+certificates:
+	mkdir -p build/cert
+	$(PY) -m v2.certify xor --board examples/board.json --output build/cert/xor.bin >build/cert/xor.json
+	$(PY) -m v2.certify examples/handler.asm --board examples/board.json --output build/cert/handler.bin >build/cert/handler.json
+	$(PY) -m v2.certify build/cert/handler.bin --board examples/board.json --verify evidence/certificates/handler.json
+	$(PY) -m v2.certify build/cert/xor.bin --board examples/board.json --verify evidence/certificates/xor.json

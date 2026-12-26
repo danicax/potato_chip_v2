@@ -33,6 +33,10 @@ For a custom fallback, pass the source of [handler.asm](../examples/handler.asm)
 
 The ALU functions are add, and, or and xor. RXALU, TXALU, RXIF and RXLD use opcodes 41–44. The transmit flag is bit 14. The V2 mailbox is private to the responder. TAKE, PUT, POST and all eight shared registers retain their V1 meaning. The checked subset also accepts ordinary arithmetic, set, mov, if, goto and labels. The bounded images dispatch lane zero to the handler. Other scheduled lanes run a background loop.
 
+## Check the binary against a board
+
+Use `make certificates` for the local XOR and a two-path firmware program. The [certificate guide](timing-certificates.md) shows how to supply pad, mux, board and peer limits, verify an existing binary and interpret slack. These bounds cover a restricted single-group reaction profile. Ordinary lane applications, including the [six drawn roles](../blind/RESULTS.md), use separate pin tests.
+
 ## Wire and timing contract
 
 Pins are DI, serial clock, select and DO in that order. They must be distinct, from UIO 0 through 6. Assert select with the clock at its idle level. The default samples rising edges. Falling-edge profiles invert the clock convention. Hold each command bit stable before its sample. The last sample commits exactly one command. The opposite edges between response samples advance DO. Release select before starting another command.
