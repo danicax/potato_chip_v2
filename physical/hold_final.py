@@ -86,8 +86,9 @@ def validate(data):
             == chosen["name"], "lost margin after fill")
     require(all(margins.point(stress, c.split("_")[1], 300)[e]["worst_ns"] > 0
                 for c in corners for e in ("setup", "hold"))
-            and margins.point(stress, "fast", 310)["hold"]["violations"] > 0,
-            "missing 300 ps pass or 310 ps failure control")
+            and margins.point(stress, "fast", 310)["hold"]["violations"] == 18
+            and margins.point(stress, "fast", 300, 600)["hold"]["violations"] == 6,
+            "missing 300 ps pass or stress failure controls")
 
 
 def replay(final, before, checks):
@@ -100,7 +101,7 @@ def replay(final, before, checks):
     wave.run(final, checks/"waveforms")
 
 
-def collect(powered, antenna, postfill, checks, stress):
+def collect(powered, antenna, postfill, checks, stress, *, repeat=False):
     ref, chosen = selection()
     require(digest(powered/"rerouted.odb") == ref["chain"]["databases"]["powered"], "wrong parent")
     finish = postfill/"finish"
@@ -111,7 +112,20 @@ def collect(powered, antenna, postfill, checks, stress):
     for name in ("rerouted.odb", "rerouted.def", review.NET, oe_chain.PNL, "edit.log"):
         require(digest(postfill/name) == digest(finish/"input"/name), "wrong fill input " + name)
     require(digest(postfill/review.NET) == chosen["windows"]["netlist_sha256"]
-            and digest(postfill/"edit.log") == chosen["route_log"], "unrelated pre-fill trial")
+            and digest(postfill/"rerouted.odb") == chosen["database"], "unrelated pre-fill trial")
+    # Wall time and memory make the router log run-specific. A repeat must
+    # have its own clean log and the same database, recipe and checked nets.
+    require((digest(postfill/"edit.log") != chosen["route_log"]) == repeat, "wrong trial log")
+    oe_chain.final_count(postfill)
+    log = (postfill/"edit.log").read_text()
+    require((postfill/"rerouted.drc").stat().st_size == 0 and
+            all(f"Found 0 {kind} violations." in log for kind in ("net", "pin")) and
+            all(f"All shapes on net {rail} are connected." in log for rail in oe_chain.SUPPLIES.values()),
+            "incomplete delay edit")
+    require(int((postfill/"threshold-ps").read_text()) == chosen["threshold_ps"] and
+            digest(postfill/"hold.sh") == digest(hc.SCRIPTS/"hold.sh") and
+            (postfill/"hold.tcl").read_text() == (hc.balanced.recipe() if chosen["name"] == "balanced"
+                                                 else (hc.SCRIPTS/"hold.tcl").read_text()), "wrong recipe")
     pnl = final/"pnl"/oe_chain.PNL
     old = (powered/oe_chain.PNL).read_text()
     for path in (postfill/oe_chain.PNL, pnl):

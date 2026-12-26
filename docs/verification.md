@@ -4,10 +4,12 @@ The comparison uses a frozen S13 workload and an integrated V2 top. A successful
 
 | Check | Results | Limits |
 |---|---|---|
-| [Registered G3 layout](../physical/oe_eco/README.md) | Ten Tiny Tapeout prechecks, separate power connectivity, LVS and antenna checks. Setup +306 ps and hold +36 ps at worst. | Three PVT corners with nominal RC. A same-source rebuild of this revision is open. |
+| [Registered G3 layout](../physical/oe_eco/README.md) | Ten Tiny Tapeout prechecks, separate power connectivity, LVS and antenna checks. Setup +306 ps and hold +36 ps at worst. | Three PVT corners with nominal RC. |
+| [Checkpoint 08 rebuild](../evidence/oe-rebuild.json) | A fresh checkout reproduced all 16 placement stages, 29 routing-pass counts, the gate netlists, layout and all nine timed traces. | Same VM and PDK. Dates are excluded from GDS, SPEF and SDF comparisons. |
 | [Clock stress](../evidence/oe-margin.json) | 3,333 setup and hold endpoints per condition. The first sampled hold failure occurs at 287 ps uncertainty, the first setup failure at 556 ps. | 48 combinations across three corners. The release uses 250 ps and ±5% delay variation. |
 | [Three hold repairs](../evidence/hold-comparison.json) | Four added delays kept setup within 1 ps of the baseline. Both 22-cell variants lost more setup slack. | Same RTL and fixed placement. Selection used extracted wiring before fill. |
-| [Four-delay final layout](../evidence/hold-final.json) | Setup +304.99 ps and hold +51.25 ps at worst. Ten prechecks, fresh gate replay and independent path sums passed. | One physical run. Timing at 300 ps passes with ±5% variation and fails with ±6%. |
+| [Four-delay final layout](../evidence/hold-final.json) | Setup +304.99 ps and hold +51.25 ps at worst. Ten prechecks, fresh gate replay and independent path sums passed. | Timing at 300 ps passes with ±5% variation and fails with ±6%. |
+| [Four-delay rebuild](../evidence/hold-rebuild.json) | Both physical runs matched, including all 12 OpenSTA stress logs and nine timed traces. | Same VM and PDK. The repeat started with the independently rebuilt checkpoint 08 database. |
 | [Registered pin timing](../evidence/oe-route.json) | Zero unexpected pulses across 18,144 timed trials. An analytical sum matched all 18,648 simulated output events. | Each timing trial covers the clock tree and output paths. The full chip gate replay uses zero delays. |
 | [Registered cold starts](../physical/oe_reset.py) | All nine first edges clear after adding two equivalent guards. Gate-level SAT proof over 1,530 independent binary inputs. | Synchronous reset. Four-state uncertainty before the first clock is allowed. |
 | [Registered output load limits](../physical/oe_eco/README.md#output-load-limits) | All 39 trials with loads up to 48 fF cleared 500 ps of relative skew. | With a 3 fF enable load, 192 fF of data load missed the 350 ps target and 384 fF failed at all three corners. These are digital port loads. |

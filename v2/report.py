@@ -74,10 +74,11 @@ def validate():
     from experiments import registered
     from experiments import registered_oe, oe_apps
     from physical import startup, oe_preflight, oe_review
-    from physical import hold_final, margins
+    from physical import hold_rebuild, margins
     oe_review.validate(read("oe-route"))
     margins.check_checkpoint(read("oe-margin"), read("oe-route"))
-    hold_final.validate(read("hold-final"))
+    # Checks both original reports and the two fresh runs.
+    hold_rebuild.validate(read("hold-rebuild"))
     oe_preflight.validate(read("oe-preflight"))
     from v2 import profile_eval
     profile_eval.validate(read("fast-profiles"))
@@ -266,7 +267,7 @@ def hold_tables():
     winner, = [r for r in trials["trials"] if r["name"] == final["selected"]]
     rows.append(timing(names[winner["name"]], winner["extra_area_um2"], final["route"]["corners"],
                        "Verified after fill"))
-    a = '<h2>Hold margin at 48 MHz</h2><p>Same firmware and first-bit latency. The three trials each start from checkpoint 08 before fill. The selection rule requires more than 50 ps of hold slack and allows up to 1 ps of lost setup slack. Area counts added cells only.</p>'
+    a = '<h2>Hold margin at 48 MHz</h2><p>Four added delays improved hold slack by 41.6% with the same firmware and first-bit latency. The three trials each start from checkpoint 08 before fill. The selection rule requires more than 50 ps of hold slack and allows up to 1 ps of lost setup slack. Area counts added cells only.</p>'
     a += table(["Layout", "Extra µm²", "Setup ps", "Hold ps", "Result"], rows)
     a += '<p>The larger edits bought more hold margin. A smaller buffer on the SRAM path recovered most of the setup loss, but still missed the 1 ps budget.</p>'
     e = '<h2>Four-delay layout · checks after fill</h2>'
@@ -290,7 +291,14 @@ def hold_tables():
          f'{min(r["minimum_gap_ps"] for r in events)} ps minimum observed data lead'],
         ["Load and skew", f'{len(final["loads"]["rows"])} corner and load combinations',
          "350 ps margin through 12 fF · heavy-load failure reproduced"]])
-    e += '<p>This additional layout has one completed physical run. Its full gate replays use behavioral SRAM. Timing simulation covers the clock and output paths. External loads and board timing still need measurements.</p>'
+    repeat = read("hold-rebuild")
+    e += '<h2>Four-delay layout · clean rebuild</h2>'
+    e += table(["Compared with the first run", "Result"], [
+        ["Edited database and five final design files", "Byte-identical"],
+        ["Mask, wiring parasitics and three delay files", "Only date fields differed"],
+        ["Timing stress", f'{len(repeat["sweeps"])} identical OpenSTA logs · 48 conditions'],
+        ["Functional behavior", f'{len(repeat["traces"])} identical pin traces · firmware output matched']])
+    e += '<p>The repeat used the fresh checkpoint 08 database on the same VM and PDK. Full gate replay uses behavioral SRAM. Timing simulation covers the clock and output paths. External loads and board timing still need measurements.</p>'
     return a, e
 
 
@@ -306,7 +314,7 @@ def registered_layout():
         held = min(p["release_if_held_one_cycle_ns"] for p in spec["pins"])
         timing.append([label, f'{corner["setup_ns"]:+.4f}', f'{corner["hold_ns"]:+.4f}',
                        f'{prior["turn_on_ns"]:+.4f}', f'{gap:+.4f}', f'{held:+.4f}'])
-    a = '<h2>Registered G3 · 48 MHz layout</h2><p>Three SRAMs in an 8 × 4 tile block. Fourteen registers drive seven data pins and seven enables. Only buffers and delays follow those registers. Timing below includes the routed clock tree and extracted wiring at a 6 fF load.</p>'
+    a = '<h2>Registered G3 · 48 MHz layout · checkpoint 08</h2><p>Three SRAMs in an 8 × 4 tile block. Fourteen registers drive seven data pins and seven enables. Only buffers and delays follow those registers. Timing below includes the routed clock tree and extracted wiring at a 6 fF load.</p>'
     a += table(["Corner", "Setup ns", "Hold ns", "Data first before repair (ns)",
                 "Data first after repair (ns)", "Held release (ns)"], timing)
     a += '<p>Positive data-first margin means data settles before the pin drives. Release relies on retaining the data for one clock. External pad, multiplexer and board delays remain outside these margins.</p>'
@@ -318,7 +326,7 @@ def registered_layout():
     count = len(wave["rows"])
     coverage = wave["coverage"]["counts"]
     trials = count * wave["coverage"]["transitions"]
-    e = '<h2>Registered G3 · final layout checks</h2><p>The two earlier failures are retained as controls below. On the new layout, each simulated transition must also occur at the time calculated from individual cell and wire delays.</p>'
+    e = '<h2>Registered G3 · checkpoint 08 checks</h2><p>The two earlier failures are retained as controls below. On the new layout, each simulated transition must also occur at the time calculated from individual cell and wire delays.</p>'
     e += table(["Check", "Coverage", "Result"], [
         ["Layout", "Routing, antenna, supply connectivity and LVS", f'{route["prechecks"]} / 10 Tiny Tapeout prechecks passed'],
         ["Timing paths", "1,000 setup and 1,000 hold paths at each corner", "All six worst slacks match the raw reports"],
@@ -339,8 +347,20 @@ def registered_layout():
          f'{sum(r["events"] for r in wave["rows"]):,} exact matches'],
         ["Turn-on with changing data", "Smallest observed lead",
          f'{min(r["minimum_gap_ps"] for r in wave["rows"])} ps']])
-    e += '<p>Full gate replays use behavioral SRAM and zero delay. Timed replay covers the clock tree and register-to-pin paths. An independent rebuild of this layout and measurements on silicon remain open.</p>'
-    e += '<h2>Registered G3 · output load sweep</h2><p>Each load pair must pass at every corner. The skew column shows how much extra relative delay the digital model tolerated. The last two loads are stress tests.</p>'
+    e += '<p>Full gate replays use behavioral SRAM and zero delay. Timed replay covers the clock tree and register-to-pin paths. Measurements on silicon remain open.</p>'
+    repeat = read("oe-rebuild")
+    e += '<h2>Checkpoint 08 · clean rebuild</h2><p>A fresh checkout ran from synthesis through mask generation on the same VM with the same PDK. This comparison applies to the original registered layout. The four-delay variant has a separate verification record.</p>'
+    counts = repeat["routing"]["violations"]
+    e += table(["Stage", "Repeated checks", "Result"], [
+        ["Placement", f'{len(repeat["stages"])} databases and synthesized netlist', "Byte-identical"],
+        ["Detailed routing", f'{len(counts)} pass counts · {counts[0]:,} → {counts[-1]} violations',
+         "Same shorts · all cleared by detour"],
+        ["Final design", "Functional and powered netlists · DEF · LEF · ODB", "Byte-identical"],
+        ["Mask and delays", "GDS · SPEF · three SDFs", "Only date fields differed"],
+        ["Physical checks", f'{repeat["prechecks"]} prechecks · three timing corners', "Same margins and controls"],
+        ["Replay", f'{repeat["gates"]["frames"]} frames · {len(repeat["traces"])} timed traces',
+         "Firmware output and all traces matched"]])
+    e += '<h2>Checkpoint 08 · output load sweep</h2><p>Each load pair must pass at every corner. The skew column shows how much extra relative delay the digital model tolerated. The last two loads are stress tests.</p>'
     e += table(["Data fF", "Enable fF", "Data first (ps)", "Electrical violations", "Passing skew tests (ps)"],
                [[p["data_ff"], p["enable_ff"], f'{1000*p["turn_on_ns"]:+.1f}', p["violations"],
                  ", ".join(map(str, p["passing_skew_ps"])) or "None"] for p in data["loads"]["summary"]])
@@ -509,7 +529,8 @@ def render():
         ["Registered data and enable","Passed","Seven integrated properties proved. Hold positive at all three corners"],
         ["High reply on forced release","Passed","Zero dips on registered G3. Earlier layout had 168 in 1,008 cases"],
         ["Integrated formal checks","Proved","Six clocked properties on each top level with arbitrary SRAM reads"],
-        ["Registered G3 rebuild","Open","Repeat physical verification from a fresh checkout"],
+        ["Registered G3 rebuild","Matched","Checkpoint 08 reproduced from a clean checkout on the same VM"],
+        ["Four-delay rebuild","Matched","Repeated from the rebuilt checkpoint 08 database, including timing stress"],
         ["Earlier layout rebuild","Matched","Same VM and PDK. The independent run reproduced the forced-release pulses"],
         ["External timing","Open","Validate the actual pad, external mux and board"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'

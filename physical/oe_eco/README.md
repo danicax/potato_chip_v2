@@ -114,9 +114,36 @@ limit or measure external pad timing.
   changes. The conservative STA bound above also considers combinations
   of path extremes outside that sample.
 
-An independent rebuild of this registered layout, full-chip timing simulation,
-pad and external multiplexer delays, signal integrity, metastability testing,
-board behavior and fabricated silicon remain outside the evidence.
+Full-chip timing simulation, pad and external multiplexer delays, signal
+integrity, metastability testing, board behavior and fabricated silicon
+remain outside the evidence.
+
+## Repeatability
+
+A [fresh checkout and physical run](../../evidence/oe-rebuild.json) of
+`v2-registered-route-08` at commit `2d512434c3393086db0832ee87cf21dbbe359cb6`
+reproduced this layout. Both runs used the same VM, toolchain, PDK and
+Tiny Tapeout support commit. The later [four-delay experiment](../oe_margin/README.md)
+is a separate physical result.
+
+- The synthesized netlist and 16 intermediate placement databases matched
+  byte for byte. The global routing guides, 29 pass counts and final report
+  of 40 shorts also matched. The repair stages independently cleared them.
+- All seven recorded placement and route database digests matched. The
+  final ODB, DEF, LEF, functional netlist and powered netlist were identical.
+- Only date fields changed in the GDS, SPEF and three SDFs. The checker
+  parses the GDS records and masks only library and structure timestamps.
+  It checks each SPEF and SDF for exactly one date line.
+- Both builds passed the ten independent prechecks, matched all six
+  worst timing slacks and showed the same load and skew limits. The
+  gate and firmware workloads, all nine timed pin traces, SAT reset
+  results and the pre-repair failure controls agreed.
+
+The [comparison](../oe_rebuild.py) requires two distinct source and result
+directories and rejects shared artifacts. It checks the original frozen
+layout report as recorded at checkpoint 08. That report's rebuild flag
+describes the evidence available at the time. The later repeatability
+record is separate.
 
 ## Reproduce the checks
 
@@ -133,9 +160,9 @@ bash "$REPO/physical/oe_eco/run.sh" "$BASE" "$WORK"
 The script can also resume from a matching step 45 under BASE. It verifies
 the source and each required input database. The fresh preparation test
 regenerated the same source manifest and both Tiny Tapeout configuration
-files. A new placement and route from that package remain to be tested.
-A different hash means the
-placement, connectivity or route must be reviewed again. Avoid reusing the
+files. To reproduce the entire flow, start without a runs directory.
+A different hash means the placement, connectivity or route must be
+reviewed again. Avoid reusing the
 coordinates with another build. For diagnosis, run
 `python3 -m physical.route_markers` on any intermediate OpenROAD DRC report.
 
@@ -153,3 +180,14 @@ The collector reopens the raw files, checks the physical chain and writes
 paths can affect hashes. Review a new report before promoting it. The full
 physical databases stay out of Git. `make check` validates the archived
 measurements and fault controls without rerunning the physical tools.
+
+To compare a second build, generate the bundle, run the flow and execute
+the replay above from a fresh checkout of the published tag. Then run this
+command in the current repository. ORIGINAL is the first BASE directory.
+ORIGINAL_FINISH is the first WORK/powered/finish directory. The remaining
+inputs belong to the fresh run. The checker needs the original raw files.
+
+```sh
+python3 -B -m physical.oe_rebuild "$ORIGINAL" "$ORIGINAL_FINISH" \
+  "$BASE" "$WORK" "$CHECKOUT" build/oe-rebuild.json
+```

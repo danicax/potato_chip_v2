@@ -1,0 +1,105 @@
+{
+  "commit": "5d0c26923fc2f3b35b85a4b34269c6d052dbe905",
+  "checker": "36268687619339ba631af7d9225295918aeed8656bf12e56f112bade86c0d46c",
+  "parent": "5d32560c15cc0bad82faff9a65cee4d91e77d408b756c9cd42962276b93ef951",
+  "reference": "9cb3de9d75c6d3bb843e4ee7e99ee4bd1ccecfcaddaafda33f6ecb1f38cf4811",
+  "comparison": "clean checkout, same VM and PDK",
+  "silicon_signoff": false,
+  "selected": "hold50",
+  "source_database": "7b1185705ec192f529a0b26e41fa5b56e91c173f8e5aa30b1a93408d4d1e35cf",
+  "edited_database": "f851d227b8c6b8e4c8f110b32c5ca245c2c1d8559058f87fd045846efea48838",
+  "edit_log": "76947cb31d9d760a12d6f2cd28843085383dc407e63c7388a6c578ebd2ed2fc4",
+  "exact": {
+    "nl": "39982ac7e1dba03c96e3d33d5b309906a3bd65dacfca8833e447b5bde2c47390",
+    "lef": "5af99e17246c745128ae8ccdc42e9cc3b413f27fabe07509a3794e07a57687b8",
+    "def": "e8e78ae8078450cb871e6a990f5a5cad754d39f856e12b27ae833ab9b2add7c6",
+    "odb": "e799c5ff9ed0700d91a243788651dcf7990faa640186c3c9f5dab8883614de61",
+    "pnl": "2e1e3bb8447f6ae470664e31f6e319b616621ab743876fe16d1224058cabba24"
+  },
+  "dated": {
+    "gds": {
+      "reference": "d7b4990462d2a564ee4cbf2eda3f6c119cad8abc97b9fa8382d17eac00609fb0",
+      "rebuild": "b60a9cf720327ac567fa0892eac6727762cd1120b010a95cbfa95ab0c0fc92cc",
+      "common": "9cb173c664da77f16bae650ec159d59557012e955c3bcb7557a9b7fd0e5aa7ca"
+    },
+    "spef": {
+      "reference": "f230955fe3815e6d6077b34dd98a09ac3c0ee57b7a1ca25b935020f126a7aa82",
+      "rebuild": "626f5319853a18321d8fec2191597caa9aa39c82202cb4ef628c01370c57a49a",
+      "common": "ac9ebd42c3a2ef070bcd90b82ad17b188f8c40bab7a6f51258c95dea44bf1af3"
+    },
+    "nom_fast_1p32V_m40C": {
+      "reference": "249e1c9ad3810467ddac90b893dcbcfbd34f9d109baa8f9aed5ce9adcbb55cf0",
+      "rebuild": "25b0e49a3059d74c362504f6807418fde7be65e954ae2c599d503f987cc00403",
+      "common": "276c9a0c7c2ddad510a5adb8ce22609de359ce139ecfbecd78392b30bf1a6d26"
+    },
+    "nom_slow_1p08V_125C": {
+      "reference": "d8ce90beec6f6fb6190dc56cf013280fb95fbc13289b1e71a1dc69a5f29b2872",
+      "rebuild": "8a772cf9c8296f78c6a0d4e28f2af26e24fcac908789cc8e816752e8d2f94a6f",
+      "common": "69ce1205cc9c8442e2534a89287fb86d31a068af1dc22726f3883c35a51a1c10"
+    },
+    "nom_typ_1p20V_25C": {
+      "reference": "880eb2267a9d06889d7b9a48270b56213ed97569e75cf5358b2fce20d064c747",
+      "rebuild": "bb138f49eef478512f13f73792bb374c6a81056627b6ec79508bae657f722d0b",
+      "common": "e31cdf48f9d9bddacd49089bb2b0d39e7a73731206c5940f2744d032b8530a1c"
+    }
+  },
+  "repeat_precheck": "f6d52fdc0c8767cd6a115f75180f167e2c1aa80049dfd73812b7022d1f8a9a07",
+  "repeat_report": "1db4f71161162e9f6c294faa0799b0c03761c6e39e3a80d9cfc8e7e2fb40cdc9",
+  "semantic_digest": "128cc1c0b0134bb0e017ad9af973d7c29c48248e30a8281d5e4db964d5f4e2f7",
+  "prechecks": 10,
+  "corners": {
+    "nom_fast_1p32V_m40C": {
+      "setup_ns": 10.138731030590087,
+      "hold_ns": 0.0512515600021716
+    },
+    "nom_slow_1p08V_125C": {
+      "setup_ns": 0.30498981980968776,
+      "hold_ns": 0.47280714015533576
+    },
+    "nom_typ_1p20V_25C": {
+      "setup_ns": 8.13080381592546,
+      "hold_ns": 0.20635138626336555
+    }
+  },
+  "gates": {
+    "netlist_sha256": "39982ac7e1dba03c96e3d33d5b309906a3bd65dacfca8833e447b5bde2c47390",
+    "clocks": 133693,
+    "frames": 568,
+    "level": "zero-delay final gates, behavioral SRAM",
+    "stimulus_sha256": "c8ef2e2630040cc885623fed77041f043a3c6b5fc8359f8b5c79cef97bcf186a"
+  },
+  "firmware": {
+    "clocks": 51028,
+    "packets": 512,
+    "requests": 130,
+    "status_queries": 12,
+    "netlist_sha256": "39982ac7e1dba03c96e3d33d5b309906a3bd65dacfca8833e447b5bde2c47390",
+    "stimulus_sha256": "930f08abcaa9f18943b60c549f34cb67fcb0ad389f0d77c4a9d6c9998810fdc5",
+    "output_sha256": "e01ba2cdb0833b4c982818ce2a7204d13fef19e858d764a8018a364878707c90"
+  },
+  "traces": [
+    "31eec86bd65e346ec35ef9d05224af15a99b0cfa7082a2e45070549796a675c2",
+    "672d48e5790e56eea9f8a932709c9b1061767bc7e010394b35a26f5de64b0322",
+    "8e5eff98f9bc27adf6f06456599c1b5ff8de76bc0fe1e16799ddec1696c28128",
+    "133794be95e8f334065f83d9dca0ae92f8a50d1149ca080ec5fadad70095ea2a",
+    "8eb8c33bda05c92c494efb368313f7ff1cec7814497071dbf5183230ee5cc2cc",
+    "fa699f6fef72cbbbc41808e80c1ecdc254e80ffe98a5205c334cc1f782d642b2",
+    "15663e3ca7bb669a7dfcc0e8f55b081946d5731b0f8b50a645b9505e78712621",
+    "06114cd6cbe057aaeb25054bf8e22f3660d608df7b36b7cf1abc277b73b344af",
+    "55affe331b3c993c64b45d8ab39e8155241660af9473a3dce50910ae103df770"
+  ],
+  "sweeps": {
+    "slow_1p08V_125C_500": "d0702aad76de60d57a61dca9b95bf065456e1ab5c7b5db5041c2b21aa7330ff1",
+    "slow_1p08V_125C_600": "1214bde875d7d7dfcbcf37e0323067acc81978779adc8b26f5436cedad3fdb28",
+    "slow_1p08V_125C_750": "9124d0b237aaed76a6a343857eaec67312646341fd1bb9ca836935cf0f0209b0",
+    "slow_1p08V_125C_1000": "cafddf651089e200b58d2b9b72c3527f0de8f150b046e9a1ff8a9fc74cb2fbaf",
+    "typ_1p20V_25C_500": "c713c26fd5f87de57446e68d37613cf2f8f98444970794005b09b7401b80828d",
+    "typ_1p20V_25C_600": "9451e48f4ee954849bd29b362ebb0112d6fdaa2b442093c9211ca5aaf150546e",
+    "typ_1p20V_25C_750": "b2774e73da49ebe1368f92116b882d79aede75475231466f782377ea3da2c370",
+    "typ_1p20V_25C_1000": "bef89d3e1c60653afcadb2ad00b2766dc685a8af77b2a2cff102e6b0c3dc2c18",
+    "fast_1p32V_m40C_500": "7510c89a4a52069f46de7dd91c0e873f0ea0d33f7f200627fd2b1d5385fb8515",
+    "fast_1p32V_m40C_600": "921b4f029a98174a305575183ad02480c8b32b9b4108cbc93abf143e1d60217e",
+    "fast_1p32V_m40C_750": "8d8a8f45449c7116de5c73cf09254d65f777336e936f5f14f4f745039e8ef37b",
+    "fast_1p32V_m40C_1000": "bdd3b08d7b5b74676a68aee30e8e94b931e6d7189db6caefe54a9e48b074b815"
+  }
+}

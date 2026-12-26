@@ -1,8 +1,8 @@
 # Physical experiments at 48 MHz
 
-**Latest layout.** The [registered G3 route](oe_eco/README.md) has separate data and enable registers. It passed the timed START and release tests. Use its reproduction steps for the current candidate.
+**Current candidate.** The [four-delay layout](oe_margin/README.md) adds four delay cells to the [registered G3 route](oe_eco/README.md). It passed the timed START and release tests. First reproduce the registered G3 route, then follow the four-delay steps to apply and verify this placement-specific edit.
 
-**Hold stress.** The [uncertainty sweep and targeted delay trials](oe_margin/README.md) compare three edits of the registered layout. The four-delay version has separate [post-fill evidence](../evidence/hold-final.json). It retains the same clock constraints, firmware and interface.
+**Hold stress.** The [uncertainty sweep and timing trials](oe_margin/README.md) compare three edits with identical RTL, clock constraints, firmware and interface. The four-delay version has separate [post-fill evidence](../evidence/hold-final.json) and a [repeat run](../evidence/hold-rebuild.json).
 
 **Earlier Extended layout.** The [timed release test](release.md) found a short low pulse on some high replies during forced release. The static results below for that layout remain conditional on data stability.
 

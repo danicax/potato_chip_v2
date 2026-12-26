@@ -169,5 +169,40 @@ load pairs up to 12 fF passed with at least 350 ps of added skew. At 192 fF
 on data and 3 fF on enable, the worst lead dropped to 345.64 ps. At
 384 fF and 3 fF it went negative, with seven electrical violations across
 three corners. These stress cases do not predict the capacitance or timing
-of external pads. The four-delay layout has one physical run. Its separate
-clean rebuild and silicon measurements remain open.
+of external pads. Board and silicon measurements remain open.
+
+### Repeating the four-delay layout
+
+The [repeat report](../../evidence/hold-rebuild.json) starts with the
+[separately rebuilt checkpoint 08 layout](../oe_eco/README.md#repeatability)
+and the published delay trial at commit
+`5d0c26923fc2f3b35b85a4b34269c6d052dbe905`. The edit uses the power-corrected
+database from that second run. All subsequent routing, fill, extraction,
+verification and replay steps run again on their own files.
+
+The edited database and the five final design files matched byte for byte.
+Only date fields changed in the mask, parasitic file and three delay files.
+The 45 load and corner combinations, all 12 OpenSTA stress logs, nine timed
+pin traces, gate and firmware results, reset proofs and failure controls
+also matched. This measures same-tool repeatability.
+
+Use an empty REPEAT directory, the fresh BASE and WORK from the checkpoint
+08 rebuild, and a clean CHECKOUT at the trial commit. Run in that checkout
+on the prepared guest. The finish step reads its current working directory.
+
+```sh
+bash physical/oe_margin/hold.sh "$BASE" "$WORK/powered" 50 "$REPEAT/hold50"
+(cd "$REPEAT/hold50" && bash "$CHECKOUT/physical/oe_eco/finish.sh" "$BASE")
+bash physical/oe_eco/measure.sh "$REPEAT/hold50/finish" "$REPEAT/checks"
+python3 -B -m physical.oe_margin_sta "$REPEAT/hold50/finish" "$REPEAT/stress"
+```
+
+Copy the results to the host. Run the comparison in the current repository.
+ORIGINAL is the first postfill directory. WORK must contain the raw output
+of the separate checkpoint 08 rebuild and its gate replay. Use matching
+paths for the host copy of the trial checkout and the second run.
+
+```sh
+python3 -B -m physical.hold_rebuild --replay "$ORIGINAL" "$WORK" \
+  "$REPEAT" "$CHECKOUT" build/hold-rebuild.json
+```
