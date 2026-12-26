@@ -125,3 +125,8 @@ profile-images:
 	$(PY) -m v2.fast_profiles build/fast-profiles/images
 profile-eval: profile-images
 	$(PY) -m v2.profile_eval
+
+.PHONY: sensor-alarms
+sensor-alarms:
+	@test -f "$(FINAL)/nl/tt_um_lanes.nl.v" || { echo "Set FINAL to the checkpoint 10 runs/wokwi/final directory"; exit 2; }
+	$(PY) -m v2.sensor_alarms "$(FINAL)/nl/tt_um_lanes.nl.v"

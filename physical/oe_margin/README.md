@@ -1,5 +1,8 @@
 # Registered G3 timing sensitivity
 
+[Checkpoint 10](joint.md) builds on the four-delay result below. It tests
+the combined effect of clock uncertainty and delay variation.
+
 The [checkpoint 08 stress report](../../evidence/oe-margin.json) uses
 the exact extracted netlist and SPEF of the [registered layout](../oe_eco/README.md).
 The release constraints remain at 48 MHz, 250 ps of clock uncertainty, 6 fF port

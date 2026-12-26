@@ -4,6 +4,9 @@ The comparison uses a frozen S13 workload and an integrated V2 top. A successful
 
 | Check | Results | Limits |
 |---|---|---|
+| [Checkpoint 10](../physical/oe_margin/joint.md) | Four physical trials. The selected placement passes at 300 ps with ±6% variation and 310 ps with ±5%. Worst release slack is +305.86 ps setup and +63.48 ps hold. | At 300 ps uncertainty, the first sampled setup failure is at ±6.15%. |
+| [Checkpoint 10 repeat](../evidence/joint-repeat.json) | Both runs passed ten prechecks, power connectivity, LVS and antenna checks. All 30 timing logs and nine timed pin traces matched. | Same VM, tools and PDK. The second edit started with the separately rebuilt checkpoint 09 database. |
+| [Alarm settings](#sensor-alarm-bits) | 56 live bus cases, 168 status reads and 392 wrong expectations checked. | Explicit flags. Seven original failures remain in the frozen results. |
 | [Registered G3 layout](../physical/oe_eco/README.md) | Ten Tiny Tapeout prechecks, separate power connectivity, LVS and antenna checks. Setup +306 ps and hold +36 ps at worst. | Three PVT corners with nominal RC. |
 | [Checkpoint 08 rebuild](../evidence/oe-rebuild.json) | A fresh checkout reproduced all 16 placement stages, 29 routing-pass counts, the gate netlists, layout and all nine timed traces. | Same VM and PDK. Dates are excluded from GDS, SPEF and SDF comparisons. |
 | [Clock stress](../evidence/oe-margin.json) | 3,333 setup and hold endpoints per condition. The first sampled hold failure occurs at 287 ps uncertainty, the first setup failure at 556 ps. | 48 combinations across three corners. The release uses 250 ps and ±5% delay variation. |
@@ -63,3 +66,36 @@ The [measured matrix](../evidence/gate-matrix.json) keeps experimental options
 off. This tests common-mode compatibility. The new options are exercised by
 the [separate RTL experiments](../experiments/README.md). Cell and interconnect
 delays are absent from these functional replays.
+
+## Sensor alarm bits
+
+Why did seven original cases fail? The fixture loads `sensor/401` and
+expects a temperature word of `0x0191`. The [firmware builder](../evals/lab/applications.py)
+defaults to all three alarm bits set. The default image is byte-identical
+to `sensor/401/7` and returns `0xE191`. Both words encode 25.0625 °C.
+Use `sensor/401/0` for the zero-alarm behavior. The frozen test remains
+unchanged and its seven failures receive no credit.
+
+The [additional evaluation](../v2/sensor_alarms.py) keeps each master input
+waveform fixed. It tries every three-bit alarm setting. Each firmware image
+sees seven incorrect addresses, each differing from 0x18 in a different bit.
+After each NACK the controller immediately reads register 5 at 0x18. The
+test uses one initial reset, then clears and reloads through the real host
+port between groups of seven. It reads both groups' status bytes and the
+configuration status after every transaction.
+
+The [bus harness](../tests/sensor_bus.sv) feeds the resolved SDA line back
+to the DUT. It rejects active highs, ambiguous enables after reset and
+drives on other pins. The peer checks every ownership change, including
+low drives hidden by the controller. A second check reads the two bytes
+and ACK slots at the rising clock edges. Wrong alarm expectations must fail
+against the captured trace even when they encode the same temperature.
+
+Run `make sensor-alarms FINAL=/absolute/path/to/runs/wokwi/final` with the
+checkpoint 10 netlist and the same Icarus cell models used for the gate
+matrix. The [archived results](../evidence/sensor-alarms.json) cover
+445,331 clocks on each of the registered RTL and zero-delay gates.
+The first edge resets the outputs. The other 445,330 samples match. All
+56 explicit cases and 168 status reads passed, with 392 wrong expectations
+rejected. This checks programmed flags and address handling. It does not
+model analog bus rise times or implement temperature threshold logic.

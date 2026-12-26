@@ -1,0 +1,481 @@
+{
+  "sources": {
+    "rtl": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
+    "model": "5615997bdcb0bdc9b63f20e45ef87fe836fc6af30552420549b965635b95426b",
+    "checker": "1dddb71b73274160e17d965bad0ff6a6fb62ebaf277aee6cf4da719bacfb0467",
+    "bench": "bb1e4420e7ae4abe90d77092aa226ef1d1f5c3505a9819e804309416b68b80fd",
+    "ram": "2a080c73bb65634e5009605f0d57d0880f748b47ba4236224a1d4b1fa73336dd",
+    "cells": {
+      "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+      "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735"
+    }
+  },
+  "netlist": "4b3fdd190a8ff43d26184a5743d7b1f5c5c5c80805d427d213f78f4f675e9191",
+  "hz": 48000000,
+  "level": "RTL and zero-delay final gates, behavioral SRAM",
+  "clocks": 445331,
+  "probes": 168,
+  "controller": "08e12ed34642b1806097153cb04f29ebcfb747c77fca6423de1e8326e9e79ed6",
+  "images": [
+    "24da3ede9c031ccaeaa4bd287d27eccedf14c5b1fc461ac2f3e43d9049841c6b",
+    "89fa4e363465e5d416712b6d5cebe5140582da58af3abba79fb0a2e01cb14284",
+    "92f808852b424f79240c4723026a05541593e5563cec50683f6e807425bca48d",
+    "a94a915e15fc49edd8cc4323a05ca94fede8220bbd8f5855f12b1f1a7f7d6c95",
+    "ce50844428d4bf9ff7748adeb51f499ddd96a0a603f23d9423bd9ec3b5abe52e",
+    "12c53fb7bd9de84488de0a45a97f01542acb156ba7f4a5f634542ab22a91e396",
+    "3271c38f5e54aae530b1fe31905cf625e199bf161ed831ea388f79b43c3dbf77",
+    "7d93450189fadd7e5c72ea038fa3cd83e5c4bcb0f79fce2803b4a18650bf6771"
+  ],
+  "rtl_samples": "bc90eac57f87b9d01847303626dd4ca1cd9e6fa00aa00c41a7a4557fb2a9a8bc",
+  "gate_samples": "bc90eac57f87b9d01847303626dd4ca1cd9e6fa00aa00c41a7a4557fb2a9a8bc",
+  "rows": [
+    {
+      "flags": 7,
+      "bit": 0,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 7,
+      "bit": 1,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 7,
+      "bit": 2,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 7,
+      "bit": 3,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 7,
+      "bit": 4,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 7,
+      "bit": 5,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 7,
+      "bit": 6,
+      "word": 57745,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 0,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 1,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 2,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 3,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 4,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 5,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 0,
+      "bit": 6,
+      "word": 401,
+      "margin": 28,
+      "original": true,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 0,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 1,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 2,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 3,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 4,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 5,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 5,
+      "bit": 6,
+      "word": 41361,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 0,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 1,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 2,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 3,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 4,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 5,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 2,
+      "bit": 6,
+      "word": 16785,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 0,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 1,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 2,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 3,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 4,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 5,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 6,
+      "bit": 6,
+      "word": 49553,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 0,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 1,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 2,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 3,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 4,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 5,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 1,
+      "bit": 6,
+      "word": 8593,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 0,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 1,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 2,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 3,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 4,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 5,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 4,
+      "bit": 6,
+      "word": 33169,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 0,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 1,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 2,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 3,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 4,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 5,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    },
+    {
+      "flags": 3,
+      "bit": 6,
+      "word": 24977,
+      "margin": 28,
+      "original": false,
+      "rejected": 7
+    }
+  ]
+}

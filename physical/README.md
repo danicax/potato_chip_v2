@@ -1,6 +1,6 @@
 # Physical experiments at 48 MHz
 
-**Current candidate.** The [four-delay layout](oe_margin/README.md) adds four delay cells to the [registered G3 route](oe_eco/README.md). It passed the timed START and release tests. First reproduce the registered G3 route, then follow the four-delay steps to apply and verify this placement-specific edit.
+**Current candidate.** [Checkpoint 10](oe_margin/joint.md) keeps the registered G3 logic and relocates two of 30 additional cells to preserve setup timing on an SRAM path. Start with the [registered route](oe_eco/README.md), apply the [four-delay edit](oe_margin/README.md), then use its post-fill timing reports to reproduce checkpoint 10. All three stages depend on the recorded placement.
 
 **Hold stress.** The [uncertainty sweep and timing trials](oe_margin/README.md) compare three edits with identical RTL, clock constraints, firmware and interface. The four-delay version has separate [post-fill evidence](../evidence/hold-final.json) and a [repeat run](../evidence/hold-rebuild.json).
 

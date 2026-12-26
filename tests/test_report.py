@@ -37,6 +37,15 @@ class TestReport(TestCase):
         self.assertIn("Verified after fill", designs)
         self.assertIn("Four-delay layout · checks after fill", evals)
         self.assertIn("3,333 endpoints", evals)
+        self.assertIn("Checkpoint 10 · timing repairs", designs)
+        self.assertIn("30 cells · aligned", designs)
+        self.assertIn("Six original failures", evals)
+        self.assertIn("84 distinct conditions", evals)
+        self.assertIn("445,331-clock run", evals)
+        self.assertIn("0xE191", evals)
+        self.assertIn("392 wrong expectations rejected", evals)
+        self.assertNotIn("Sensor alarm bits", designs)
+        self.assertNotIn("Six original failures", designs)
         self.assertNotIn("21 delays + buffer", evals)
 
     def test_return_and_bit_budget(self):

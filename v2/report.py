@@ -74,13 +74,15 @@ def validate():
     from experiments import registered
     from experiments import registered_oe, oe_apps
     from physical import startup, oe_preflight, oe_review
-    from physical import hold_rebuild, margins
+    from physical import joint_grid, joint_repeat, margins
     oe_review.validate(read("oe-route"))
     margins.check_checkpoint(read("oe-margin"), read("oe-route"))
-    # Checks both original reports and the two fresh runs.
-    hold_rebuild.validate(read("hold-rebuild"))
+    joint_grid.validate(read("joint-grid-09"), read("hold-final")["stress"])
+    # Includes the parent build checks and all placement trials.
+    joint_repeat.validate(read("joint-repeat"))
     oe_preflight.validate(read("oe-preflight"))
-    from v2 import profile_eval
+    from v2 import profile_eval, sensor_alarms
+    sensor_alarms.validate(read("sensor-alarms"), read("joint-final")["route"]["hashes"]["nl"])
     profile_eval.validate(read("fast-profiles"))
     registered_oe.validate(read("registered-oe"))
     startup.validate(read("startup"))
@@ -249,6 +251,73 @@ def uncertainty_table():
     return html
 
 
+def joint_tables():
+    from physical.joint_review import minimum
+    from physical.margins import point
+    report, final = read("joint-trials"), read("joint-final")
+    baseline, fine, repeat = read("hold-final"), read("joint-grid-09"), read("joint-repeat")
+    a = '<h2>Checkpoint 10 · timing repairs</h2>'
+    a += '<p>All four trials keep the same firmware, response latency and die size. The selection rule allows 1 ps of lost setup slack. It also requires positive slack at 310 ps uncertainty with ±5% variation and at 300 ps with ±6% variation.</p>'
+    def candidate(name, area, stress, note):
+        return [name, f"{area:.2f}", f'{1000*minimum(stress,250,500,"setup"):+.2f}',
+                f'{1000*minimum(stress,250,500,"hold"):+.2f}', f'{1000*minimum(stress,300,600,"hold"):+.2f}',
+                f'{1000*minimum(stress,310,500,"hold"):+.2f}', note]
+    rows = [candidate("Checkpoint 09", 0, baseline["stress"], "Reference")]
+    for trial in report["trials"]:
+        chosen = trial["name"] == report["selected"]
+        label = f'{len(trial["targets"])} cells' + (" · aligned" if trial["name"] == "aligned" else "")
+        failed = point(trial["stress"], "fast", 310)["hold"]["violations"]
+        note = "Selected" if chosen else "Setup loss >1 ps"
+        if failed:
+            note += f" · {failed} hold failures"
+        rows.append(candidate(label, trial["extra_area_um2"], trial["stress"], note))
+    winner, = [r for r in report["trials"] if r["name"] == report["selected"]]
+    rows.append(candidate("After fill", winner["extra_area_um2"], final["stress"], "Reproduced"))
+    a += table(["Trial", "Extra µm²", "Setup ps", "Hold ps", "Hold 300 ps / ±6%", "Hold 310 ps / ±5%", "Result"], rows)
+    a += '<p>The last two trials have identical netlists. Moving two cells removed two measured couplings to the SRAM path and recovered 4.03 ps of setup slack. The first two timing columns use the release settings of 250 ps uncertainty and ±5% delay variation.</p>'
+    e = '<h2>Checkpoint 10 · combined timing stress</h2>'
+    e += '<p>At 300 ps of clock uncertainty, checkpoint 09 had six failing hold endpoints at ±6% delay variation. The new layout clears all six. Each row checks 3,333 endpoints at three corners with nominal wiring parasitics.</p>'
+    series = []
+    for bp in (500, 505, 510, 600, 605, 610, 615, 620):
+        first, second = ((baseline["stress"], final["stress"]) if bp in (500, 600) else (fine, final["fine"]))
+        before, after = [point(d, "fast", 300, bp)["hold"] for d in (first, second)]
+        setup = point(second, "slow", 300, bp)["setup"]
+        series.append([f"±{bp/100:.2f}%", before["violations"], after["violations"],
+                       f'{1000*after["worst_ns"]:+.2f}', f'{1000*setup["worst_ns"]:+.2f}', setup["violations"]])
+    e += table(["Variation", "09 hold failures", "10 hold failures", "10 hold ps",
+                "10 setup ps", "10 setup failures"], series)
+    e += '<p>At ±6.10% all three corners pass. At ±6.15% the first failing setup path starts in SRAM. These samples bound the observed limit at 300 ps of uncertainty.</p>'
+    e += '<h2>Six original failures · 300 ps and ±6%</h2>'
+    e += table(["Register", "09 hold ps", "10 hold ps", "10 setup ps"], [
+        [f'_{a["target"]}_', f'{1000*a["hold_ns"]:+.2f}', f'{1000*b["hold_ns"]:+.2f}',
+         f'{1000*b["setup_ns"]:+.2f}'] for a, b in zip(report["ranked"], final["paths"]) if a["hold_ns"] < 0])
+    e += '<h2>Final layout and repeat run</h2>'
+    e += table(["Check", "Coverage", "Result"], [
+        ["Physical", f'{repeat["prechecks"]} prechecks per build', "LVS, antenna and power passed twice"],
+        ["Matched placement", f'{report["placement"]["components"]:,} components', "Only two placements changed"],
+        ["Timing", f'{len(repeat["sweeps"])} identical OpenSTA logs', "84 distinct conditions per layout"],
+        ["Gate replay", f'{repeat["gates"]["frames"]} frames · {repeat["firmware"]["packets"]} SPI packets',
+         "Same firmware outputs as checkpoint 09"],
+        ["Pin timing", f'{len(repeat["traces"])} identical timed traces', "No unexpected pulses"],
+        ["Reset", f'{len(final["cold"]["rows"])} cold starts', "First-edge safety and guard equivalence proved"]])
+    e += '<p>Both runs used the same VM and PDK. Timing simulation covers clock and output paths. The full gate replay uses behavioral SRAM. Pads, external wiring and fabricated operation remain unverified.</p>'
+    alarms = read("sensor-alarms")
+    e += '<h2>Sensor alarm bits · live open-drain bus</h2>'
+    e += '<p>The original seven checks ask for 0x0191. The default image programs 0xE191, which sets all three alarm bits. Both encode the same temperature. We retained the seven original failures and tested each alarm setting separately.</p>'
+    alarm_rows = []
+    for flags in range(8):
+        results = [r for r in alarms["rows"] if r["flags"] == flags]
+        alarm_rows.append([f"{flags:03b}" + (" · default" if flags == 7 else ""),
+                           f'0x{results[0]["word"]:04X}', f"{len(results)} / 7",
+                           f'{sum(r["original"] for r in results)} / 7', sum(r["rejected"] for r in results)])
+    e += table(["Alarms", "Word read", "Matching profile", "Original expectation", "Wrong words rejected"],
+               alarm_rows)
+    e += (f'<p>RTL and zero-delay gates agreed after the first reset edge in a {alarms["clocks"]:,}-clock run. '
+          f'Each of seven one-bit address errors was followed by a read at the correct address. '
+          f'All {alarms["probes"]} status checks passed across eight image loads. SRAM is behavioral.</p>')
+    return a, e
+
+
 def hold_tables():
     from physical.margins import point
     trials, final = read("hold-comparison"), read("hold-final")
@@ -267,7 +336,7 @@ def hold_tables():
     winner, = [r for r in trials["trials"] if r["name"] == final["selected"]]
     rows.append(timing(names[winner["name"]], winner["extra_area_um2"], final["route"]["corners"],
                        "Verified after fill"))
-    a = '<h2>Hold margin at 48 MHz</h2><p>Four added delays improved hold slack by 41.6% with the same firmware and first-bit latency. The three trials each start from checkpoint 08 before fill. The selection rule requires more than 50 ps of hold slack and allows up to 1 ps of lost setup slack. Area counts added cells only.</p>'
+    a = '<h2>Checkpoint 09 · hold margin at 48 MHz</h2><p>Four added delays improved hold slack by 41.6% with the same firmware and first-bit latency. The three trials each start from checkpoint 08 before fill. The selection rule requires more than 50 ps of hold slack and allows up to 1 ps of lost setup slack. Area counts added cells only.</p>'
     a += table(["Layout", "Extra µm²", "Setup ps", "Hold ps", "Result"], rows)
     a += '<p>The larger edits bought more hold margin. A smaller buffer on the SRAM path recovered most of the setup loss, but still missed the 1 ps budget.</p>'
     e = '<h2>Four-delay layout · checks after fill</h2>'
@@ -277,7 +346,7 @@ def hold_tables():
         old, new = [point(data, "fast", ps, bp)["hold"] for data in (read("oe-margin"), final["stress"])]
         rows.append([ps, f"±{bp/100:g}%", f'{1000*old["worst_ns"]:+.2f}', old["violations"],
                      f'{1000*new["worst_ns"]:+.2f}', new["violations"]])
-    e += table(["Uncertainty ps", "Variation", "08 hold ps", "08 failures", "New hold ps", "New failures"], rows)
+    e += table(["Uncertainty ps", "Variation", "08 hold ps", "08 failures", "09 hold ps", "09 failures"], rows)
     events = final["waveforms"]["rows"]
     e += table(["Check", "Coverage", "Result"], [
         ["Layout and power", f'{final["supply_terminals"]} diode and added cell supply pins',
@@ -365,7 +434,8 @@ def registered_layout():
                [[p["data_ff"], p["enable_ff"], f'{1000*p["turn_on_ns"]:+.1f}', p["violations"],
                  ", ".join(map(str, p["passing_skew_ps"])) or "None"] for p in data["loads"]["summary"]])
     options, stress = hold_tables()
-    return a + options, stress + e + uncertainty_table()
+    designs, tests = joint_tables()
+    return designs + options + a, tests + stress + e + uncertainty_table()
 
 
 def io_tables():
@@ -518,7 +588,8 @@ def render():
     e=table(["Qualification","State","Evidence"],[
         ["Legacy workloads","Passed","209 / 209 required, 7 / 7 explicit initializations"],
         ["Concurrent workloads","Optional",str(q["groups"][-1]["counts"]["optional"].get("pass",0))+" / 104"],
-        ["Original ambiguous sensor inputs","Open","7 incompatible starting states"],
+        ["Original sensor inputs","7 failures retained","Default alarm bits are 111. The tests require 000."],
+        ["Explicit sensor flags","Passed","56 live bus tests, all 392 wrong expectations rejected"],
         ["First-bit deadline","Passed","5,120 frames at gap 4 on Extended"],
         ["Host scheduling","Passed","4 records delivered and loss detected on clock 25"],
         ["Unfamiliar 13-bit frame","Passed","8 independent vectors, unchanged hardware"],
@@ -531,6 +602,7 @@ def render():
         ["Integrated formal checks","Proved","Six clocked properties on each top level with arbitrary SRAM reads"],
         ["Registered G3 rebuild","Matched","Checkpoint 08 reproduced from a clean checkout on the same VM"],
         ["Four-delay rebuild","Matched","Repeated from the rebuilt checkpoint 08 database, including timing stress"],
+        ["Checkpoint 10 rebuild","Matched","Repeated from the rebuilt checkpoint 09 database, including 30 stress logs"],
         ["Earlier layout rebuild","Matched","Same VM and PDK. The independent run reproduced the forced-release pulses"],
         ["External timing","Open","Validate the actual pad, external mux and board"]])
     e+='<h2>Matched pin tests</h2><p>Worst first correct bit in chip clocks, measured at the same sample edges. Both trials share a digital clocked interface.</p>'
