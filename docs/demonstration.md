@@ -30,6 +30,10 @@ The [RTL replay](../evidence/position.json) shifts the start by 0 through 31 clo
 2. A second run holds select inactive while the monitor decodes five IN, DATA0 and ACK sequences. All reply drivers must remain off.
 3. The combined run must match both controls at once. We compare each foreground pin sample and every host read byte, including idle cycles, record source and timestamp. The independent packet oracle also checks data and measured SE0 intervals.
 
+The 32 offsets replay the same 15 waveforms with a fixed jitter seed. A [separate check](../tests/test_timed_monitor.py) counts rising edges of the reply enable against the external D− start edge and first both-low sample. Of 6,144 launches, 5,027 occur inside that interval. The other 1,117 include packet endings, idle gaps and the end of the run. All 6,144 must meet the three-clock deadline.
+
+The interruption and surplus-clock tests use the foreground image by itself. The abort flag is sticky. To check each cut independently we also boot fresh for each possible incomplete request (one through six bits) and incomplete reply (one through seven bits). In each case we check the transition from 0x03 to 0x43 and read the position back.
+
 A four-lane ADD program with the rule disabled serves as a latency control on positive increments. Three of its four phases miss the three-clock target. It uses a longer permitted capture gap so the entire reply can be graded. The [V1 comparison](../evidence/baseline.json) is a separate matched XOR and strobe experiment.
 
 ## Passive USB low-speed monitor

@@ -1,11 +1,13 @@
 """Audit the frozen reports and exercise small adversarial cases in the regular suite."""
 from copy import deepcopy
+from dataclasses import replace
 from unittest import TestCase
 
 from experiments import registered_oe as oe
 from physical import annotate, timed_gls, position_gls
 from v2 import demo, position, usb_eval, usb_monitor
 from evals import usb_wire
+from v2.bench import Wire
 
 
 class Monitor(TestCase):
@@ -67,6 +69,44 @@ class Monitor(TestCase):
         bad[3*readback] ^= 32
         with self.assertRaisesRegex(ValueError,"wrong bit"):
             position.judge(w,bad,True)
+
+    def test_each_cut_sets_its_own_abort_flag(self):
+        # A sticky fault from one abort can mask the absence of a later one.
+        for side,limit in (("request",7),("reply",8)):
+            for k in range(1,limit):
+                with self.subTest(side=side,bits=k):
+                    w = Wire(position.profile(False))
+                    w.send(1,1,4)
+                    t = w.transactions.pop()
+                    edge = t.start-8*(7-k) if side=="request" else t.captures[k-1]
+                    del w.stream[3*(edge+4):]
+                    w.tick(n=16)
+                    end = w.t-1
+                    if side=="reply":
+                        w.transactions.append(replace(t,captures=t.captures[:k],end=end))
+                    w.send(0,int(side=="reply"),4)
+                    raw = position.simulate(w)
+                    self.assertEqual(raw[3*edge+2],3)
+                    self.assertEqual(raw[3*end+2],0x43)
+                    position.judge(w,raw,True)
+
+    def test_replies_launched_inside_usb_packets(self):
+        # Convert the monitor timestamps back to external edges by removing
+        # the two sampling clocks. Exclude SE0, interpacket gaps and tail.
+        capture = position.monitor_cases()
+        self.assertLess(len(capture.pins),65536)
+        active = bytearray(len(capture.pins))
+        for start,stop,*_ in capture.expected:
+            active[start-2:stop-2] = bytes([1])*(stop-start)
+        total = overlap = 0
+        for phase in range(32):
+            w,raw,_,_ = position.trial(phase)
+            enables = raw[1::3]
+            launches = [i-w.boot for i in range(w.boot,w.t) if enables[i] and not enables[i-1]]
+            self.assertEqual(len(launches),192)
+            total += len(launches)
+            overlap += sum(active[i] for i in launches if i < len(active))
+        self.assertEqual((total,overlap),(6144,5027))
 
     def test_timing_display(self):
         self.assertEqual(demo.render(83,4).count("miss"),2)
