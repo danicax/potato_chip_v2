@@ -25,6 +25,8 @@ class TestReport(TestCase):
         designs, evals = html.split('<article role="tabpanel" id="evals"')
         self.assertIn("SRAM wiring · placement trials before fill", designs)
         self.assertIn("SRAM stress · 300 ps uncertainty", evals)
+        self.assertIn("Added delays on short paths", designs)
+        self.assertIn("Delay trial · before fill", evals)
         self.assertIn("Checkpoint 10 · clock sweep after fill", evals)
         self.assertNotIn("clock sweep after fill", designs)
         self.assertIn("Registered G3 · 48 MHz layout", designs)

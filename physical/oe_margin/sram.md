@@ -54,6 +54,20 @@ distinction keeps the failure visible. Any replacement for checkpoint
 10 still needs positive setup and hold in the new stress test and
 a complete post-fill review.
 
+## Delay experiment
+
+The [next trial](../../evidence/sram-protection.json) started from the
+ten-buffer move. At 300 ps and ±7.5%, twelve D inputs had less than 3 ps
+of hold slack, including the six failures. Each had at least 3.69 ns
+of setup margin. Twelve delay cells added 195.96 µm². They cleared all
+six failures and left +3.99 ps worst hold and +810.73 ps worst setup
+under stress. Ordinary setup improved to +1,407.29 ps relative to
+checkpoint 10, but fell 4.695 ps relative to the ten-buffer move.
+
+The pre-fill screen allowed at most 1 ps of setup loss from adding
+delays. The experiment missed that criterion, so it stops here.
+No new final layout, fabrication or frequency qualification is implied.
+
 ## Reproduction
 
 Use the [checkpoint 10 environment](joint.md#reproduction). Set BASE to
@@ -88,4 +102,21 @@ result = sram_clock.collect(Path(sys.argv[1]), read("joint-final")["stress"])
 oe.save(Path("build/sram/clock.json"), result)
 PY
 python3 -B -m unittest tests.test_sram_trials
+```
+
+To reproduce the rejected delay experiment, make the checked
+`evidence/sram-trials.json` available in the guest. Use the exact
+ten-buffer database and stress logs that match that report.
+
+```sh
+python3 -B -m physical.oe_margin.sram_guard "$BASE" "$OUT/both" "$OUT/guard"
+python3 -B -m physical.oe_margin_sta "$OUT/guard/trial" "$OUT/guard/stress"
+```
+
+After copying the results to the host, use the original powered and
+antenna-corrected checkpoint 08 stages to check the netlist changes.
+
+```sh
+python3 -B -m physical.sram_protect "$OUT/both" "$OUT/guard" "$POWERED" "$ANTENNA" build/sram/protection
+python3 -B -m unittest tests.test_sram_protect
 ```

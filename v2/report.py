@@ -80,9 +80,10 @@ def validate():
     joint_grid.validate(read("joint-grid-09"), read("hold-final")["stress"])
     # Includes the parent build checks and all placement trials.
     joint_repeat.validate(read("joint-repeat"))
-    from physical import sram_clock, sram_trials
+    from physical import sram_clock
     sram_clock.validate(read("sram-clock-10"), read("joint-final")["stress"])
-    sram_trials.validate(read("sram-trials"))
+    from physical import sram_protect
+    sram_protect.validate(read("sram-protection"))
     oe_preflight.validate(read("oe-preflight"))
     from v2 import profile_eval, sensor_alarms
     sensor_alarms.validate(read("sensor-alarms"), read("joint-final")["route"]["hashes"]["nl"])
@@ -381,20 +382,22 @@ def sram_tables():
     labels = dict(parent="Checkpoint 10", down="Outbound", up="Return", both="Both")
     controls = dict(name="parent", cap_ff=results["cap_ff"], stress=baseline, moves={})
     designs, checks = [], []
+
+    def slack(record, uncertainty, bp, edge):
+        return f'{1000*joint_review.minimum(record, uncertainty, bp, edge):+.2f}'
+
     for row in [controls, *results["trials"]]:
         name = labels[row["name"]]
         if row["name"] == results["repair_seed"]:
             name += " · delay trial seed"
         stress = row["stress"]
-        def ps(ps, bp, edge):
-            return f'{1000*joint_review.minimum(stress, ps, bp, edge):+.2f}'
         designs.append([name, len(row["moves"]),
                         *[f'{sum(row["cap_ff"][k].values()):.2f}' for k in ("down", "up")],
-                        ps(250, 500, "setup"), ps(250, 500, "hold")])
+                        slack(stress, 250, 500, "setup"), slack(stress, 250, 500, "hold")])
         setup = margins.point(stress, "slow", 300, 750)["setup"]
         hold = margins.point(stress, "fast", 300, 750)["hold"]
-        checks.append([labels[row["name"]], ps(300, 750, "setup"), setup["violations"],
-                       ps(300, 750, "hold"), hold["violations"]])
+        checks.append([labels[row["name"]], slack(stress, 300, 750, "setup"), setup["violations"],
+                       slack(stress, 300, 750, "hold"), hold["violations"]])
     a = '<h2>SRAM wiring · placement trials before fill</h2>'
     a += ('<p>All 47 paths with under 1 ns of setup margin in the reference report crossed the same two '
           'buffer chains. Each trial moves existing buffers between the memory blocks. Both gate netlists '
@@ -404,6 +407,28 @@ def sram_tables():
     e += table(["Placement", "Setup ps", "Slow setup failures", "Hold ps", "Fast hold failures"], checks)
     e += ('<p>Positive slack means the check passes. A placement chosen to test added delays is still '
           'experimental. The verified layout remains checkpoint 10.</p>')
+    repair = read("sram-protection")
+    stress = repair["stress"]
+    verdict = "Passed before fill" if repair["qualified"] else "Failed before fill"
+    a += '<h2>Added delays on short paths</h2>'
+    a += table(["Test placement", "New delays", "Added cell area µm²", "Setup ps", "Hold ps", "Result"],
+               [[labels[results["repair_seed"]], len(repair["ranked"]), f'{repair["area_um2"]:.2f}',
+                 slack(stress, 250, 500, "setup"), slack(stress, 250, 500, "hold"), verdict]])
+    e += '<h2>Delay trial · before fill</h2>'
+    e += ('<p>One delay cell was inserted at each D input with less than 3 ps hold slack in the '
+          'fast 300 ps / ±7.5% test. Every endpoint was retimed. The area and timing figures cover '
+          'this experiment only.</p>')
+    rows = []
+    for uncertainty, variation in ((250, 500), (310, 500), (300, 600), (300, 750)):
+        points = [margins.point(stress, corner, uncertainty, variation)
+                  for corner in ("fast", "typ", "slow")]
+        failed = sum(point[edge]["violations"] for point in points for edge in ("setup", "hold"))
+        rows.append([uncertainty, f'±{variation/100:g}%', slack(stress, uncertainty, variation, "setup"),
+                     slack(stress, uncertainty, variation, "hold"), failed])
+    e += table(["Uncertainty ps", "Variation", "Setup ps", "Hold ps", "Failures across corners"], rows)
+    e += ('<p>The delay cells cleared all six hold failures. Setup fell by 4.70 ps relative to the '
+          'same placement without added delays. This exceeds the 1 ps screening budget, so this '
+          'trial did not proceed to final layout verification.</p>')
     data = read("sram-clock-10")
     e += '<h2>Checkpoint 10 · clock sweep after fill</h2>'
     e += ('<p>Only the clock period changes. OpenSTA checks the same 3,333 endpoints at three corners '
