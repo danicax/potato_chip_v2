@@ -1,0 +1,347 @@
+{
+  "round": 35164680,
+  "rtl_sha256": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
+  "tasks": [
+    {
+      "decoder": "miller",
+      "status": "pass",
+      "messages": [
+        {
+          "input": "e9462051",
+          "decoded": "e9462051",
+          "cycles": 1400,
+          "controls": {
+            "wrong_message": "Miller payload",
+            "shifted_edge": "Miller pulse position or width",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "ff2bdf3beb8e59f7513c05379416d72b2c6105418c8909d2aaa6ad76a24c8ad1",
+          "trace_sha256": "f96a3558d2d3d2b7723cd6f7332e9ec1262a83f52c355fe0ff5005f58d957def"
+        },
+        {
+          "input": "3985f06a",
+          "decoded": "3985f06a",
+          "cycles": 1400,
+          "controls": {
+            "wrong_message": "Miller payload",
+            "shifted_edge": "Miller pulse position or width",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "7b385c174dfbbbe5e51a715e305ea4ac3f7243ead4b720573e8a9738204cef41",
+          "trace_sha256": "de2f77d709d77f96ba7ea6623c43f30821bb2132be3f29ac701988cb20663eef"
+        }
+      ],
+      "chip_hz": 3392000,
+      "image_bytes": 636,
+      "words_including_halt": 28,
+      "executable_sha256": "2df6e951cb4c11c2edb902480d260a35156947f45075f80da3613925209deb6d",
+      "warnings": []
+    },
+    {
+      "decoder": "morse",
+      "status": "pass",
+      "messages": [
+        {
+          "input": "594457f3",
+          "decoded": "9873",
+          "cycles": 10000,
+          "controls": {
+            "wrong_message": "Morse word",
+            "shifted_edge": "Morse keying or gaps",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "006781c6d395befd50e02061a96dd773f77098871f3043e51db2f29dca27e863",
+          "trace_sha256": "f7eba499d0b2b1dc4237a07abff4c698effa9d7dd96b33944f25ea70e5966415"
+        },
+        {
+          "input": "6dcbcad6",
+          "decoded": "9324",
+          "cycles": 10000,
+          "controls": {
+            "wrong_message": "Morse word",
+            "shifted_edge": "Morse keying or gaps",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "9b4651ffcf9f3e4b60c9683275485b7eb86c8086d6072114c3b03a1552c926d2",
+          "trace_sha256": "cb1069e6e0a6997bc9402ba08fbe3b2eea3e3ba147b100aa4877b51b2cd26d4d"
+        }
+      ],
+      "chip_hz": 1000,
+      "image_bytes": 588,
+      "words_including_halt": 16,
+      "executable_sha256": "07bef49fd4110288a7f3ec0159106902bc4b97533277b703e49189b177ad8f30",
+      "warnings": []
+    },
+    {
+      "decoder": "st7735",
+      "status": "pass",
+      "messages": [
+        {
+          "input": "358369ad",
+          "decoded": "(53,131) RGB565 69ad",
+          "cycles": 1800,
+          "controls": {
+            "wrong_message": "ST7735 address or pixel",
+            "shifted_edge": "display clock pulse or byte gap",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "fa6755e369fb7275e75c5ffd783adfb2f35084787d91c03bdd6f13d28dfc30cb",
+          "trace_sha256": "8c03c602361607b8642d2e4ffd1395887645ccb88a4ecf4dbd406a1f619b7b38"
+        },
+        {
+          "input": "aa288a9b",
+          "decoded": "(42,40) RGB565 8a9b",
+          "cycles": 1800,
+          "controls": {
+            "wrong_message": "ST7735 address or pixel",
+            "shifted_edge": "display clock pulse or byte gap",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "e2b601e29ed78a377877a73eff5e1e67629d1feb1f8ae5a5efcd96840edf789f",
+          "trace_sha256": "d4539231df79e4c4fde1c6eafebf7e0591c7fa9a37d22b20f8a0716de9dc7121"
+        }
+      ],
+      "chip_hz": 48000000,
+      "image_bytes": 608,
+      "words_including_halt": 21,
+      "executable_sha256": "3ea763354cfd2ce2710b515c6d548f3fc5ec5b991509112942fc0d5415255f6a",
+      "warnings": []
+    },
+    {
+      "decoder": "qi",
+      "status": "pass",
+      "messages": [
+        {
+          "input": "5e",
+          "decoded": "Signal Strength: 94",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "00f8a0028dd36ffb9fac97bfb6f21ecfa2b40f9551b14ca46bf689c12d5c9904",
+          "trace_sha256": "55d176a501da9ff795823ae5b5f3bcbd3d613168cd04941c5b1be86e12df5aa5"
+        },
+        {
+          "input": "5f",
+          "decoded": "Signal Strength: 95",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "767459a374079fd60326e4cabba4bad820d6242433da6f65ebacd967a7085081",
+          "trace_sha256": "4810677fceeda4c638b3e9be768be19bfacaed08c6459641d680196c4213e11b"
+        },
+        {
+          "input": "ce",
+          "decoded": "Signal Strength: 206",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "ca424efd3678ee35f747bef1f0b5941dad27ec78ce1e4248134500310b25bed8",
+          "trace_sha256": "00a58f306f68fabf4d33b1dad7a00a2402c34cd4420b0c75a7eee216ea7cd712"
+        },
+        {
+          "input": "53",
+          "decoded": "Signal Strength: 83",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "4a1421e6f4acb2648d02112f22f6c1b9ba70eead2591438d5ffc28a389dbafd4",
+          "trace_sha256": "b893c212a69412242e3e56f9bf446a1a08a531b4496e0736a76e87e94e3404ca"
+        },
+        {
+          "input": "93",
+          "decoded": "Signal Strength: 147",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "319623b60f5e7943acefea53a500946fb052cbb5db579441534a02beebbf8722",
+          "trace_sha256": "3490a5f45c33059b0fdba46dc9fe6849fadba3a3becef03330395d082660d1dd"
+        },
+        {
+          "input": "9d",
+          "decoded": "Signal Strength: 157",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "79fe8e05a188d68c668ed8baeeedbccad0d222c63a9d4d3be1dd49ae7228a9ac",
+          "trace_sha256": "0bcac12a183e0b7f4e0091d71afcd769fe48b86820178bf55790bbcc1f754daa"
+        },
+        {
+          "input": "1c",
+          "decoded": "Signal Strength: 28",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "200d06ead74ae4135945fb82c52fabf22c9a73ab2e5e4493f055df80cc3f71a3",
+          "trace_sha256": "e73f210f6059330c6690902ed445187959538284e8acae4f5f238b62be229d97"
+        },
+        {
+          "input": "12",
+          "decoded": "Signal Strength: 18",
+          "cycles": 3800,
+          "controls": {
+            "wrong_message": "Qi strength or checksum",
+            "shifted_edge": "Qi boundary or half-cell",
+            "extra_driver": "pin ownership"
+          },
+          "image_sha256": "76798bf7a1b4299b695737c07458985ff473c060cae1bd49a2919c61e9fc5d93",
+          "trace_sha256": "4b271431f17c928d9ea37506695c0d4a4ae057b51746d99994ad8f388a15ebbd"
+        }
+      ],
+      "chip_hz": 128000,
+      "image_bytes": 760,
+      "words_including_halt": 59,
+      "executable_sha256": "e906aaa160d2f2f5e61ffd06f7dd7d0dfbb2c76f86d1b33084e8b9ad64fdbf66",
+      "warnings": []
+    },
+    {
+      "decoder": "am230x",
+      "status": "pass",
+      "messages": [
+        {
+          "input": "634296c6",
+          "decoded": "Humidity: 38.5 %, Temperature: -19.8 \u00b0C",
+          "cycles": 6700,
+          "controls": {
+            "wrong_message": "sensor readings or checksum",
+            "shifted_edge": "AM230x timing or release",
+            "extra_driver": "sensor contention"
+          },
+          "image_sha256": "a917b056c52684ee5ab34c83dd2b4308fc39b4bde77ab475f0cf1e305f14b487",
+          "trace_sha256": "292ab2e8f98797f20f82152e2eb8babc5466d06fa21e5a426621568badc4c5fe"
+        },
+        {
+          "input": "215abfe4",
+          "decoded": "Humidity: 53.0 %, Temperature: -32.4 \u00b0C",
+          "cycles": 7104,
+          "controls": {
+            "wrong_message": "sensor readings or checksum",
+            "shifted_edge": "AM230x timing or release",
+            "extra_driver": "sensor contention"
+          },
+          "image_sha256": "a3da20d26d0360c9aedb71f0a6cb4fcda07ef6d0f9258dc994fd4532d76ed8ed",
+          "trace_sha256": "933a9afde14495a5668f88b71d19517b4aec9a68063a0fff7b9c12d8d43e98a4"
+        }
+      ],
+      "chip_hz": 1000000,
+      "image_bytes": 684,
+      "words_including_halt": 40,
+      "executable_sha256": "e4eb11982dfa6695f61f6dd52ff57b639c3cf01351602a5bf4641b78917cf928",
+      "warnings": []
+    },
+    {
+      "decoder": "sae_j1850_vpw",
+      "status": "pass",
+      "messages": [
+        {
+          "input": "8685",
+          "decoded": "486b10410c868560",
+          "cycles": 10000,
+          "controls": {
+            "wrong_message": "VPW frame",
+            "shifted_edge": "VPW interval or EOF",
+            "extra_driver": "pin ownership",
+            "legal_pulse_wrong_crc": "VPW CRC"
+          },
+          "image_sha256": "a2fe3daf989ab35a2d075d2c135b684c858c916f4001a4a4a0c83809eb7513d6",
+          "trace_sha256": "f8156cce98f7799e681caeff29ea08ebd89225fee2c2632abc8168f69bf9c78b"
+        },
+        {
+          "input": "7985",
+          "decoded": "486b10410c798521",
+          "cycles": 10000,
+          "controls": {
+            "wrong_message": "VPW frame",
+            "shifted_edge": "VPW interval or EOF",
+            "extra_driver": "pin ownership",
+            "legal_pulse_wrong_crc": "VPW CRC"
+          },
+          "image_sha256": "40f3839a43c7d724f7215646eecd4154268ce6ab2cd4ab3cceb1683e184fe21d",
+          "trace_sha256": "6e12b663503625cc6767011938711c2f6c61d3e8bff867dfab024dbbe9f6cdd2"
+        },
+        {
+          "input": "9a71",
+          "decoded": "486b10410c9a71a8",
+          "cycles": 10000,
+          "controls": {
+            "wrong_message": "VPW frame",
+            "shifted_edge": "VPW interval or EOF",
+            "extra_driver": "pin ownership",
+            "legal_pulse_wrong_crc": "VPW CRC"
+          },
+          "image_sha256": "d8d49fe0486c2d0d31ed798b3382881dbab923856ae843ddf249dd9111fe8a02",
+          "trace_sha256": "f09e2265871423d6c0e0b80daa0983671376f5afdb188e1e216df611fc50ac9e"
+        },
+        {
+          "input": "7d63",
+          "decoded": "486b10410c7d63f0",
+          "cycles": 10000,
+          "controls": {
+            "wrong_message": "VPW frame",
+            "shifted_edge": "VPW interval or EOF",
+            "extra_driver": "pin ownership",
+            "legal_pulse_wrong_crc": "VPW CRC"
+          },
+          "image_sha256": "62dae580fb326a94d9e91fb1f1c33cfca374572a6d0c9a8a1b30170704b5bbcc",
+          "trace_sha256": "5223c8e647db8365292b7cee401fb81528e5ee597eaab9e1f73bce8172715d29"
+        }
+      ],
+      "chip_hz": 1000000,
+      "image_bytes": 680,
+      "words_including_halt": 39,
+      "executable_sha256": "ebb3164b6ca62b0495f2924c511a333183c9b843d90433128c0b07be9c373d68",
+      "warnings": []
+    }
+  ],
+  "reactive": {
+    "status": "pass",
+    "reply_delay_us": 30,
+    "requests": [
+      [
+        101,
+        1000
+      ],
+      [
+        172,
+        1001
+      ],
+      [
+        333,
+        1257
+      ],
+      [
+        65000,
+        1789
+      ],
+      [
+        65540,
+        2000
+      ]
+    ],
+    "silent": [
+      "idle",
+      "999 us",
+      "held low throughout"
+    ]
+  }
+}
