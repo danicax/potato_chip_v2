@@ -18,6 +18,24 @@ class IORegression(TestCase):
         # too-fast clock, byte cuts and every in-flight interruption.
         self.assertEqual(regression.run(), read("registered-oe")["regressions"])
 
+    def test_mixed_dispatch_at_every_lane_phase(self):
+        # Same low bits, opposite routes. Stay on one image for the whole
+        # sweep so a late firmware reply cannot hide behind a reset.
+        p = example("mixed", lanes=4, earliest_capture=12)
+        self.assertEqual(timing(p, 12)["return_setup"], 2)
+        with self.assertRaises(ValueError):
+            example("mixed", lanes=4, earliest_capture=4)
+        wire = regression.Wire(p)
+        for low, phase in product(range(128), range(4)):
+            wire.send(low, low ^ 0xa5, 12, phase=phase, period=12)
+            table_byte = (73 * (low & 15) + 41) & 255
+            wire.send(0x80 | low, table_byte, 12, phase=phase, period=12)
+        trace, = regression.transactions([wire])
+        latency = wire.judge(*trace)
+        self.assertEqual(latency[::2], [3] * 512)
+        for i in range(128):
+            self.assertCountEqual(latency[8*i+1:8*i+8:2], [7, 8, 9, 10])
+
     def test_one_bit_filter_still_needs_two_samples(self):
         for rx, filtered in product(range(1, 17), (True, False)):
             p = example("echo", frame=Frame(rx_bits=rx, tx_bits=1, glitch_filter=filtered))
