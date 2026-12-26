@@ -1,0 +1,157 @@
+{
+  "rtl_sha256": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
+  "roles": {
+    "sdcard_sd": {
+      "messages": 260,
+      "image_bytes": 872,
+      "image_sha256": "261d22937dd8e2a2388f803d719a2238117545de1614243c377039673dd6c1c2",
+      "controls": [
+        "drive during turnaround",
+        "corrupt R7 CRC",
+        "bad CRC",
+        "bad end",
+        "wrong voltage",
+        "wrong index",
+        "wrong sender",
+        "stopped request",
+        "stopped reply"
+      ],
+      "patterns": 256,
+      "clock_hz": [
+        400000,
+        200000
+      ],
+      "gap_clocks": 3,
+      "role": "target",
+      "status": "pass",
+      "trace_sha256": "7c87e02a3fa56c7d5082b41e06b7cd22244c8b3d76adb78685a86b126ffa6ac7"
+    },
+    "microwire": {
+      "messages": 131,
+      "image_bytes": 800,
+      "image_sha256": "22e9835200f4ffb5e380d40ba4b592a24e5b3baabf06e996daa5ecbce05300db",
+      "controls": [
+        "write disabled",
+        "damaged read bit",
+        "15-bit write",
+        "leading zeros",
+        "aborted read"
+      ],
+      "addresses": 64,
+      "clock_hz": [
+        750000,
+        600000
+      ],
+      "role": "target",
+      "status": "pass",
+      "trace_sha256": "ea89da41c6d096ba7ceca4c3e87565b5004a972d40dbbb8e8923c4e4d50dba87"
+    },
+    "caliper": {
+      "messages": 28,
+      "image_bytes": 137,
+      "image_sha256": "ddd50dedb81a9625066ccd335f274bf6428270158384a9189992e3fb418e35f2",
+      "controls": [
+        "flipped sign",
+        "missing final clock then recovery"
+      ],
+      "chip_hz": 250000,
+      "half_period_ticks": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "timeout_ms": 10,
+      "role": "receiver",
+      "status": "pass",
+      "trace_sha256": "6e3e69b0cba7a6d87dfe54f298a18f352cbbc85c5d8eb40b2423ee5b305ea8c1"
+    },
+    "sdq": {
+      "messages": 256,
+      "image_bytes": 93,
+      "image_sha256": "37d50522b8fd18027b2908e68de3d6fba2a585718604756d85a61e4e202f2b90",
+      "controls": [
+        "break mid-byte",
+        "stuck low",
+        "50/51 and 120/121 boundaries",
+        "reversed bit order"
+      ],
+      "chip_hz": 10000000,
+      "bitrate": 100000,
+      "role": "receiver",
+      "status": "pass",
+      "trace_sha256": "d088bf7f9f3f16579abb29103c66b450beed0ece676fdf3ece529b891bcae1fc"
+    },
+    "tdm_audio": {
+      "messages": 64,
+      "image_bytes": 612,
+      "image_sha256": "018f393e398acdc1f4d387f2090a867164d894d686cc8ee9c4f1e401525be99c",
+      "controls": [
+        "swapped slots",
+        "early sync then recovery",
+        "clock stopped mid-slot"
+      ],
+      "chip_hz": 48000000,
+      "bclk_hz": 3000000,
+      "slots": 4,
+      "slot_bits": 16,
+      "role": "receiver",
+      "status": "pass",
+      "trace_sha256": "695bcb6cd418319039429766c5bbfe19d7a23566efea2da64f0197ee5c3da370"
+    },
+    "tlc5620": {
+      "messages": 320,
+      "image_bytes": 616,
+      "image_sha256": "381deabf3ddb0327309b756a0c0797ac310d509eacd48386b7432163694893e2",
+      "controls": [
+        "suppressed LDAC",
+        "wrong channel"
+      ],
+      "chip_hz": 48000000,
+      "clock_hz": 1000000,
+      "batches": 64,
+      "staged_per_batch": 4,
+      "immediate_per_batch": 1,
+      "role": "transmitter",
+      "status": "pass",
+      "trace_sha256": "2b2689ace3c9408f6c14275016366249d1ffd1ea78bfef0788f94f5c7dcd3752"
+    },
+    "ir_rc6": {
+      "messages": 256,
+      "image_bytes": 680,
+      "image_sha256": "e78c689ea5b31ef102caee36375e7d3ebf5c9ace1362c74c1fcb8de1bd44d478",
+      "controls": [
+        "wrong toggle",
+        "truncated burst"
+      ],
+      "chip_hz": 1000000,
+      "half_bit_us": 444,
+      "mode": 0,
+      "role": "transmitter",
+      "status": "pass",
+      "trace_sha256": "f3c17302f25acdd8349e5150934abd3b79e4c113448f65a46ba17a0d4481345f"
+    },
+    "xy2-100": {
+      "messages": 256,
+      "image_bytes": 1465,
+      "image_sha256": "9a7e1bf726782cceacfeffe62ac203486f7c8618d86221e8d116455e0640ded4",
+      "controls": [
+        "one-axis parity",
+        "short sync",
+        "swapped axes"
+      ],
+      "chip_hz": 48000000,
+      "clock_hz": 2000000,
+      "axes": 2,
+      "groups": 3,
+      "lanes": 4,
+      "frames_per_burst": 4,
+      "role": "transmitter",
+      "status": "pass",
+      "trace_sha256": "46e8d5c2230ab2995a6d954338ced722d34441d2e4d70ad33d20d0bfb19d622a"
+    }
+  },
+  "messages": 1571,
+  "controls": 30
+}

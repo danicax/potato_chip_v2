@@ -32,6 +32,8 @@ We then gave two other execution groups an unrelated job. One decoded a low-spee
 
 A [public draw](blind/RESULTS.md) selected six new tasks after we froze the RTL. One firmware lane handled all six roles in separate runs. A third-party decoder recovered every one of 20 messages from the simulated pins. For the AM230x sensor, the same image waited for an external request, answered 30 µs after release and stayed silent for a short pulse. The [results](blind/results.json) include the 64 negative controls.
 
+A [targeted follow-up](interop/README.md) adds eight more roles. One SD card image answers all 256 CMD8 check patterns. A Microwire device stores and retrieves 64 words, and a four-lane XY2-100 transmitter drives both axes together at 2 MHz. The same suite covers SDQ, digital calipers, four-slot TDM, the TLC5620 DAC interface and RC6 infrared. Run `python3 -m interop.fetch` and `make interop` to replay it.
+
 ## What runs in three clocks?
 
 | Component | Job |

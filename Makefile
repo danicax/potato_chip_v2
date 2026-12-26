@@ -171,3 +171,7 @@ certificates:
 	$(PY) -m v2.certify examples/handler.asm --board examples/board.json --output build/cert/handler.bin >build/cert/handler.json
 	$(PY) -m v2.certify build/cert/handler.bin --board examples/board.json --verify evidence/certificates/handler.json
 	$(PY) -m v2.certify build/cert/xor.bin --board examples/board.json --verify evidence/certificates/xor.json
+
+.PHONY: interop
+interop:
+	$(PY) -m interop.run --check

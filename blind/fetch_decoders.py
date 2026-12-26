@@ -19,8 +19,8 @@ def hashes():
             **entries(HERE/"decoders.sha256")}
 
 
-def fetch():
-    for path,digest in hashes().items():
+def fetch(extra=None):
+    for path,digest in {**hashes(), **(extra or {})}.items():
         dest = CACHE / "decoders" / path
         if dest.is_file() and sha256(dest.read_bytes()).hexdigest()==digest:
             continue

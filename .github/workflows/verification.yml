@@ -89,8 +89,9 @@ jobs:
         with:
           persist-credentials: false
       - run: bash .github/setup-cad.sh
-      - run: python3 -B -m blind.fetch_decoders
+      - run: python3 -B -m interop.fetch
       - run: make blind certificates blind-stress
+      - run: make interop
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -101,3 +102,11 @@ jobs:
             build/blind/*.json
             build/cert/*.bin
             build/cert/*.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: protocol-expansion
+          if-no-files-found: error
+          path: |
+            build/interop/*.bin
+            build/interop/*.json
