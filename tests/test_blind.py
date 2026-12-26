@@ -37,3 +37,19 @@ class PublicDraw(TestCase):
                 self.assertEqual(sha256(c.image()).hexdigest(),m["image_sha256"])
                 self.assertEqual(c.payload.hex(),m["input"])
         self.assertEqual(crc(b"123456789"),0x4b)
+
+    def test_sensor_isolates_sda_but_checks_all_output_enables(self):
+        from dataclasses import replace
+        from blind.judge import response
+        from blind.rig import simulate
+        t = next(t for t in json.loads((HERE/"draw.json").read_text())["tasks"]
+                 if t["decoder"]=="am230x")
+        c = next(cases(t))
+        noisy = replace(c,inputs=bytes(x|0x7e for x in c.inputs))
+        raw = simulate(c.image(),noisy.inputs)
+        self.assertEqual(response(noisy,*raw),response(c,*raw))
+        out,oe,records = raw
+        wrong = bytearray(oe)
+        wrong[0] |= 0x40
+        with self.assertRaises(ValueError):
+            response(noisy,out,wrong,records)

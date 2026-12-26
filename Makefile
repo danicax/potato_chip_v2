@@ -160,9 +160,11 @@ board-test:
 board:
 	$(PY) -m fpga.bench --route
 
-.PHONY: blind certificates
+.PHONY: blind blind-stress certificates
 blind:
 	$(PY) -m blind.run --check
+blind-stress:
+	$(PY) -m blind.stress
 certificates:
 	mkdir -p build/cert
 	$(PY) -m v2.certify xor --board examples/board.json --output build/cert/xor.bin >build/cert/xor.json

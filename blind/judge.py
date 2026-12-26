@@ -21,7 +21,7 @@ def response(c,out,enable,records):
         check(not any(o & e for o,e in zip(out,enable)), "sensor actively drove high")
         check(not any(enable[:end]) and not any(e & ~1 for e in enable), "sensor contention")
         check(list(host_records(records))==[(2,0,0,(end+7)%65536,(end-start,))], "request record")
-        return bytes(level & ~e for level,e in zip(c.inputs,enable))
+        return bytes((level & 1) & ~e for level,e in zip(c.inputs,enable))
     mask = (1<<len(c.pins))-1
     check(enable==bytes([mask])*len(c.inputs), "pin ownership")
     check(not any(records), "unexpected host record")

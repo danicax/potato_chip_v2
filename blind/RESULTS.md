@@ -30,14 +30,19 @@ The random assignment was blind. The implementer knew V2 and read the pinned dec
 
 The same sensor image responded 30 µs after each of five different request releases. The test includes a request spanning the 16-bit timer wrap. It checks the reported request width and host timestamp, every response edge, final release, decoded fields and checksum. The sensor stayed silent for idle, a 999 µs pulse and a line held low for the whole test. This is one request per boot with an ideal pull-up. The peer supplies the input before the reply. It does not feed output back to the sensor during transmission. It does not test repeated measurements, analog rise time, or stuck-low recovery after a counter wrap.
 
+### Additional stress run
+
+After scoring, we varied the first payload byte through all 256 values per role and drove independent noise on every unused protocol input. Each image kept the scored executable. These [1,536 generated messages](stress.json) are separate from the public draw. The initial sensor test failed because the observer compared an entire port with 1 when checking idle on a single line. Masking the resolved bus to SDA fixed the judge. The noisy run then passed across all six roles with unchanged firmware and RTL. The full output-enable mask is still checked, so an unintended driver on another line fails the test.
+
 ## Reproduce
 
-Use Python 3, curl and Verilator as in the [repository setup](../README.md#reproduce).
+Use Python 3.9 or later, curl and Verilator as in the [repository setup](../README.md#reproduce).
 
 ```sh
 python3 -m blind.draw | diff -u blind/draw.json -
 python3 -m blind.fetch_decoders
 make blind
+make blind-stress
 ```
 
 The optional `python3 -m blind.fetch` cross-checks the round again. The decoder download pins a source revision and eight file digests. The [sigrok shim](../evals/field/srd.py) runs the upstream Python logic unchanged. The [runner](run.py) checks the generated RTL digest before host loading and rejects late execution, fault or record loss. A fresh image includes a full 512-byte data section, even for a single payload byte. Program words include HALT. No edge timestamps are supplied to the lane.
