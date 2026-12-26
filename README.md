@@ -42,7 +42,7 @@ A [public draw](blind/RESULTS.md) selected six new tasks after we froze the RTL.
 
 The useful distinction is **which requests need firmware**. In an [87-byte mixed program](docs/programming.md), a clear high bit selects a local XOR. Setting the high bit selects a firmware lookup that needs 7–10 clocks. The builder rejects a four-clock capture deadline for that mixed image. Only one transaction can occupy the reaction engine at a time.
 
-The [timing checker](docs/timing-certificates.md) reads the emitted bytes, follows both branches of bounded handlers and budgets pin delays. With [illustrative board limits](examples/board.json), the three-clock XOR has 2,984 ps to spare at the first sample. Recheck the image with measured limits before relying on that number.
+The [timing checker](docs/timing-certificates.md) reads the emitted bytes, follows both branches of bounded handlers and budgets pin delays. With [illustrative board limits](examples/board.json), the three-clock XOR has 2,484 ps to spare at the first sample. Recheck the image with measured limits before relying on that number.
 
 ## What changed from V1?
 

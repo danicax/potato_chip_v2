@@ -42,16 +42,16 @@
     9849
   ],
   "slack_ps": {
-    "clock_pulse": 17333,
-    "input_setup": 100666,
-    "input_hold": 79833,
-    "select_lead": 79833,
-    "select_trail": 79833,
-    "first_setup": 2984,
-    "peer_hold": 150089,
-    "release": 7151,
-    "watchdog": 1871500,
-    "following_setup": 25682
+    "clock_pulse": 16833,
+    "input_setup": 100166,
+    "input_hold": 79333,
+    "select_lead": 79333,
+    "select_trail": 79333,
+    "first_setup": 2484,
+    "peer_hold": 149589,
+    "release": 6651,
+    "watchdog": 1871000,
+    "following_setup": 25182
   },
   "lanes": 4,
   "base": 3,

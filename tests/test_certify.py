@@ -139,7 +139,7 @@ class Contract(TestCase):
         # If the clock returns to idle after select, the qualifying pair may
         # have to start again. Release must cover the slower path.
         p = example("xor",frame=Frame(glitch_filter=True),earliest_capture=8)
-        b = dict(self.board,release_limit=120000)
+        b = dict(self.board,release_limit=121000)
         first = certify.certify(p.image,16,b)
         self.assertGreater(first["slack_ps"]["release"],0)
         late = dict(b,clock_in=[2500,10000])
@@ -152,3 +152,51 @@ class Contract(TestCase):
             rows = json.loads(certify.JOINT.read_text())["arrivals_ps"]
             last = max(max(r[f"uio_oe[{pin}]"]) for r in rows)
             self.assertEqual(bounds["enable_path_ps"][1],last+5000)
+
+    def test_async_aperture_and_phase_sweep(self):
+        from math import ceil
+        tick = certify.TICK
+        p = example("xor")
+        def slack(a):
+            return certify.certify(p.image,10,dict(self.board,aperture=a))
+        # Previously a late capture near the sampling edge could use up
+        # to another aperture on top of the arbitrary phase.
+        with self.assertRaisesRegex(ValueError,"first_setup"):
+            slack(4000)
+        for aperture in (0,500,2984):
+            proof = slack(aperture)
+            b = proof["contract_ps"]
+            late = b["clock_in"][1]+b["jitter"]+aperture
+            capture = 4*tick-b["jitter"]-b["peer_setup"]
+            # At each chosen phase sample on the next eligible internal
+            # edge. Include a phase just 1/3 ps before that eligibility.
+            phases = [tick*i/257 for i in range(257)]+[late-tick/62500]
+            def margin(phase):
+                edge = phase+ceil((late-phase)/tick)*tick
+                return capture-(edge+2*tick+max(proof["data_path_ps"][1],proof["enable_path_ps"][1]))
+            lowest = min(map(margin,phases))
+            self.assertLessEqual(proof["slack_ps"]["first_setup"],lowest)
+            self.assertLess(lowest-proof["slack_ps"]["first_setup"],1)
+        with self.assertRaisesRegex(ValueError,"first_setup"):
+            slack(2985)
+        baseline,guarded = (slack(a)["slack_ps"] for a in (0,500))
+        for name in ("first_setup","following_setup","peer_hold","release"):
+            self.assertEqual(baseline[name]-guarded[name],500)
+        for name in ("clock_pulse","input_setup","input_hold","select_lead","select_trail","watchdog"):
+            self.assertEqual(baseline[name]-guarded[name],1000)
+
+    def test_final_clock_select_skew_in_frozen_rtl(self):
+        for filtered,expected in ((False,[0,1,2,3,3,3,3]),(True,[2,3,5,5,6,5,5])):
+            p = example("xor",frame=Frame(glitch_filter=filtered),earliest_capture=8)
+            releases = []
+            for skew in range(-3,4):
+                w = Wire(p)
+                w.send(0,0xa5,8,period=16)
+                t = w.transactions[0].captures[-1]+8
+                # Select goes inactive at t. Return SCLK to idle at t+skew.
+                for i in range(-8,16):
+                    w.stream[3*(t+i)+1] = (2 if i<skew else 0) | (4 if i>=0 else 0)
+                raw = position.simulate(w)
+                self.assertEqual(raw[-1],3)
+                releases.append(next(i for i in range(-6,16) if not raw[3*(t+i)+1]))
+            self.assertEqual(releases,expected)

@@ -131,12 +131,15 @@ def certify(raw,period,board):
     d0,d1 = board["data_in"]
     s0,s1 = board["select_in"]
     guard = 2*board["jitter"]
-    aperture = board["aperture"]
+    # A transition near a chip edge can be registered on either side.
+    # Charge both endpoints for two input edges, one for input-to-peer.
+    incoming = guard + 2*board["aperture"]
+    outward = guard + board["aperture"]
     filtered = int(frame.glitch_filter)
     # The peer asserts CS half a cell before the first sample. Data changes
     # on opposite edges. Hold the last bit unchanged through the first reply.
     # Reserve one tick for an arbitrary sampling phase and another for filtering.
-    settle = (1+filtered)*TICK + guard + aperture
+    settle = (1+filtered)*TICK + incoming
     leading = min(half,gap//2)
     longest = max(half,gap-leading)
     # Select and clock both return to idle half a cell after the final
@@ -144,27 +147,27 @@ def certify(raw,period,board):
     release_in = max(s1,c1) if filtered else s1
     margin = {
         "clock_pulse": leading*TICK-(c1-c0)-settle,
-        "input_setup": half*TICK+c0-d1-guard-aperture-filtered*TICK*2,
+        "input_setup": half*TICK+c0-d1-incoming-filtered*TICK*2,
         "input_hold": half*TICK+d0-c1-settle,
         "select_lead": half*TICK+c0-s1-settle,
         "select_trail": half*TICK+s0-c1-settle,
-        "first_setup": (gap-code["worst_clocks"])*TICK-c1-first-guard-board["peer_setup"],
-        "peer_hold": (half+base-1)*TICK+min(c0,s0)+min(data[0],oe[0])-guard-board["peer_hold"],
-        "release": board["release_limit"]-release_in-base*TICK-oe[1]-guard,
+        "first_setup": (gap-code["worst_clocks"])*TICK-c1-first-outward-board["peer_setup"],
+        "peer_hold": (half+base-1)*TICK+min(c0,s0)+min(data[0],oe[0])-outward-board["peer_hold"],
+        "release": board["release_limit"]-release_in-base*TICK-oe[1]-outward,
         "watchdog": (frame.timeout-longest-1)*TICK
-                    -max(c1-c0,s1-c0,c1-s0)-guard-aperture,
+                    -max(c1-c0,s1-c0,c1-s0)-incoming,
     }
     if frame.tx_bits>1:
-        margin["following_setup"] = (half-base)*TICK-c1-following-guard-board["peer_setup"]
+        margin["following_setup"] = (half-base)*TICK-c1-following-outward-board["peer_setup"]
     # Fail closed if the filter might not see the opposite edge in the reply gap.
     if filtered:
-        margin["filter_window"] = (leading-2)*TICK-(c1-c0)-guard-aperture
+        margin["filter_window"] = (leading-2)*TICK-(c1-c0)-incoming
     slack = {k:int(v//1) for k,v in margin.items()}
     failed = [f"{k} {v} ps" for k,v in slack.items() if v<0]
     require(not failed,"negative margin: "+", ".join(failed))
     return dict(schema=1,rtl=RTL,layout_sha256=LAYOUT,
                 period_ticks=period,contract_ps=board,chip_hz=48_000_000,
-                idle_ticks=max(12,code["rearm_ticks"])+1+(release_in-min(s0,c0)+guard+aperture)//TICK,
+                idle_ticks=max(12,code["rearm_ticks"])+1+(release_in-min(s0,c0)+incoming)//TICK,
                 data_path_ps=data,enable_path_ps=oe,slack_ps=slack,**code)
 
 
