@@ -1,0 +1,41 @@
+name: Checkpoint 10 GDS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gds.yml'
+      - 'release/checkpoint10/**'
+      - 'physical/checkpoint_release.py'
+      - 'evidence/joint-final.json'
+permissions:
+  contents: read
+jobs:
+  gds:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Authenticate layout against the reviewed checkpoint
+        run: |
+          make release-check
+          cd build/checkpoint10
+          sha256sum -c layout.sha256
+          sha256sum -c source.sha256
+          cp LICENSE info.yaml ../../
+          cp docs/info.md ../../docs/info.md
+          cp -r src ../../
+      - uses: TinyTapeout/tt-gds-action/custom_gds@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l
+          top_module: tt_um_lanes
+          gds_path: build/checkpoint10/tt_um_lanes.gds
+          lef_path: build/checkpoint10/tt_um_lanes.lef
+          verilog_path: build/checkpoint10/tt_um_lanes.nl.v
+  precheck:
+    needs: gds
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: TinyTapeout/tt-gds-action/precheck@ttihp27a

@@ -1,0 +1,44 @@
+name: V2 verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: v2-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: '2026-05-15'
+      - name: Make the CAD suite visible to the legacy test harness
+        run: |
+          mkdir -p .tools
+          ln -s "$(dirname "$(dirname "$(command -v yosys)")")" .tools/oss-cad-suite
+          verilator --version
+          yosys -V
+      - run: make check formal io-proof boundary
+      - name: Archive checked results
+        uses: actions/upload-artifact@v7
+        with:
+          name: boundary-replay
+          if-no-files-found: error
+          path: |
+            build/boundary/boundary.json
+            build/boundary/i2c-bounded.bin
+            build/formal.json
+            build/registered-oe/proof.json
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: make release-check
+      - run: cd build/checkpoint10 && sha256sum -c layout.sha256 && sha256sum -c source.sha256
