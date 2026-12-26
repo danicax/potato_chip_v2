@@ -1,0 +1,47 @@
+{
+  "source": "60151569f3bdf14718fcb687e8597cde9e31f364ada7c8503a21eafac2d7368b",
+  "demo": "a7564afdf1d5428d7a8301cac4765e53f04e727e3bf18566af8cf710183300c2",
+  "timed": "27c3f73f340ef6e977a11dab72fb40ebda78256cd98d7943719630eec326f60f",
+  "stimulus_sha256": "54849343fa2c666596978f1c697a16dd72b298db36f2c9670754284e643e322c",
+  "runs": [
+    {
+      "corner": "slow",
+      "frames": 13,
+      "records": 8,
+      "packets": 1,
+      "host_checks": 1748,
+      "clocks": 2201,
+      "reads": 1,
+      "events": 82,
+      "last_event_ps": 5993,
+      "sample_sha256": "6447e893eea48832d40ced108cbc91d4e4440c9acc085bbfa609b4271fdafd83",
+      "event_sha256": "cbc06d0bbba590300681f041730ece4144994d8fab01aeffa83a00c5e27788bf"
+    },
+    {
+      "corner": "typ",
+      "frames": 13,
+      "records": 8,
+      "packets": 1,
+      "host_checks": 1748,
+      "clocks": 2201,
+      "reads": 1,
+      "events": 82,
+      "last_event_ps": 3763,
+      "sample_sha256": "6447e893eea48832d40ced108cbc91d4e4440c9acc085bbfa609b4271fdafd83",
+      "event_sha256": "b58e281aa4c0ff325b3699fd5fccb5296ea763e86aa3c142a2db0fe6fbf21832"
+    },
+    {
+      "corner": "fast",
+      "frames": 13,
+      "records": 8,
+      "packets": 1,
+      "host_checks": 1748,
+      "clocks": 2201,
+      "reads": 1,
+      "events": 82,
+      "last_event_ps": 2541,
+      "sample_sha256": "6447e893eea48832d40ced108cbc91d4e4440c9acc085bbfa609b4271fdafd83",
+      "event_sha256": "f34d0c01cb09da5a4564f1a90052b2ada438f7233f68c310ed39c7e507961c7f"
+    }
+  ]
+}

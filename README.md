@@ -1,22 +1,54 @@
 # Potato Chip V2
 
-A programmable protocol emulator for the Jane Street ASIC competition. A small event engine handles the response that must reach the wire immediately. A programmable processor handles the rest. Both are loaded through the production host port.
+**What if a peripheral has to answer before its firmware gets another turn?**
 
-**Checkpoint 10 · registered G3 at 48 MHz.** The [latest layout](physical/oe_margin/joint.md) keeps the three-clock fast reply (62.5 ns) and all 209 required single-protocol RTL passes. Its [extracted timing](evidence/joint-final.json) has **+305.86 ps setup** and **+63.48 ps hold** at worst across three corners with nominal wiring parasitics.
+Give the controller four clocks between its last command bit and its first reply sample. One clock belongs to setup. That leaves three. At 48 MHz, Potato Chip V2 can use those **three clocks (62.5 ns)** to sample a command, update an eight-bit register and begin driving the new value. Meanwhile, ordinary firmware can keep working.
 
-**What changed since [checkpoint 09](physical/oe_margin/README.md).** The earlier layout failed hold on six paths at 300 ps of clock uncertainty with ±6% delay variation, and 18 paths at 310 ps with ±5%. The new placement passes both tests. Adding 29 delays and a smaller buffer uses 488 µm² of cell area inside the same die. Moving two of those cells preserved setup margin on an SRAM path. The [dashboard](docs/report.html) compares all four trials. The release settings remain 250 ps and ±5%.
+This is a programmable protocol emulator for the Jane Street ASIC competition. The numbers above measure digital first-bit latency at the chip boundary. They exclude external pads, board wiring and the time to transmit the rest of the byte.
 
-**Experimental SRAM routing.** A [clock sweep and three buffer placements](physical/oe_margin/sram.md) probe the limit above 48 MHz. The new placement results are pre-fill estimates. Checkpoint 10 remains the verified layout.
+## Try a signed position register
 
-**The two pin regressions passed.** The earlier layout could [drive briefly at START](docs/io-regression.md) or [pull a high reply low during release](physical/release.md). Neither pulse recurred in 1,008 timed cases per test on the new layout. The broader output-path test passed 18,144 simulations. The full gate netlist also passed 568 protocol frames and a separate firmware replay. The image builder still rejects conflicting preloads and unsupported timing.
+Send a seven-bit displacement. The peripheral adds it to its position, wraps at 256 and replies with the new byte. Zero reads the current position. Here is a run from the [frozen protocol exercise](examples/position.json).
 
-**Sensor alarms.** The [live bus test](docs/verification.md#sensor-alarm-bits) checks all eight alarm states against seven incorrect addresses on both RTL and gates. The original seven failures remain in the score. Their default firmware sets the three alarm bits and their expected replies clear them. Explicitly programming the required state passes all seven.
+| Displacement | +63 | +63 | +63 | +63 | +5 | −2 | 0 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Reply in hex | 3F | 7E | BD | FC | 01 | FF | FF |
+| Clocks to first drive | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 
-**Reproducibility and limits.** A [repeat from the independently rebuilt parent](evidence/joint-repeat.json) matched the gate netlists, mask geometry, extracted timing and pin traces on the same VM and PDK. At 300 ps uncertainty the new layout still fails setup with ±6.15% delay variation. Other toolchains, external mux and pad delays, board timing and fabricated silicon remain unverified.
+```sh
+python3 -m v2.demo --move 63 63 63 63 5 -2 0
+python3 -m v2.demo --interactive
+```
 
-The [older Extended route](physical/eco/README.md) and its [clean rebuild](physical/rebuild.md) remain negative controls. Use `make oe-bundle` to prepare the registered project, then follow the [physical flow](physical/README.md) for the placement-specific edits. The older `make bundle` target generates the original Extended design.
+The first command runs your own displacements in the registered RTL. The second lets you change the command and sampling deadline on recorded V1 and V2 traces. See [setup](#reproduce).
 
-[Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
+The [full position test](evidence/position.json) visits **all 32,768 state/request pairs** with one image and no reset. An incomplete request leaves the old value intact. A complete request commits even if the controller abandons the reply.
+
+We then gave two other execution groups an unrelated job. One decoded a low-speed USB stream and removed stuffed bits. The other timed packet boundaries. In 32 runs with different start offsets, **all 6,144 position replies still began at clock three**. The 480 packets produced exactly the same 4,000 records, including timestamps, as the monitor running alone. A [shorter replay](evidence/position-gls.json) also passed on the routed gate netlist at three corners. [See the pin assignments, controls and limits](docs/demonstration.md).
+
+## What runs in three clocks?
+
+| Component | Job |
+|---|---|
+| [Reaction engine](v2/rtl/reaction.sv) | Two input sampling stages feed a programmable rule and a registered reply. A 128-bit profile selects pins, polarity, edge, bit order, widths, filtering and drive mode. A rule can mask, XOR, accumulate or read a 16-byte table. |
+| [Firmware lanes](v2/rtl/lane_group.sv) | Three groups each schedule one, two or four contexts and share a 256 × 32 SRAM within the group. Lanes can timestamp edges, wait, shift, branch, access memory and exchange messages. |
+| [Host and I/O](v2/rtl/tt_lanes.sv) | The host loads a new personality, reads timestamped records and inspects sticky faults. A rule miss goes through a single-entry mailbox to group zero. The other groups keep their slots. |
+
+The useful distinction is **which requests need firmware**. In an [87-byte mixed program](docs/programming.md), a clear high bit selects a local XOR. Setting the high bit selects a firmware lookup that needs 7–10 clocks. The builder rejects a four-clock capture deadline for that mixed image. Only one transaction can occupy the reaction engine at a time.
+
+## What changed from V1?
+
+We used the same final request edge, output-enable observation and one-clock setup requirement on both chips. The [matched RTL comparison](evidence/baseline.json) covers eight byte values and both one-bit strobe values at each deadline.
+
+| Implementation | Worst first drive, XOR / strobe | Complete frames passing a four-clock capture |
+|---|---:|---:|
+| V1 ordinary firmware | 6 / 6 clocks | 0 of 10 |
+| V1 early decision | 4 / 4 clocks | 0 of 10 |
+| V2 local rules | 3 / 3 clocks | 10 of 10 |
+
+The extra clock matters because a reply first driven at clock four misses setup for a sample at clock four. On a separate positive-increment control, V2 firmware took 5, 4, 3 and 6 clocks at four scheduling phases. A local rule took 3 at every phase. These are workload-specific latency measurements. The 209 required V1 application passes measure compatibility.
+
+[Programming guide](docs/programming.md) · [Demo and controls](docs/demonstration.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Results dashboard](docs/report.html)
 
 ## Boundary checks and loader experiment
 
@@ -41,11 +73,29 @@ The routed candidate uses **Extended with three groups and registered I/O**. Ext
 
 ## Repeat the architecture comparison
 
-The [selection report](evidence/iteration.json) ranks 12 combinations of reaction logic and group count. It checks five programs at the external pins for every combination. A design must preserve the single-protocol suite, meet a four-clock first capture with one setup clock and support the independent frame format. Only Extended with three groups qualifies for layout. The report retains every rejection reason. Simultaneous protocols carry no score.
+The [selection report](evidence/iteration.json) ranks 12 combinations of reaction logic and group count. It checks five programs at the external pins for every combination. A design must preserve the single-protocol suite, meet a four-clock first capture with one setup clock and support the independent frame format. Only Extended with three groups qualifies for layout. The report retains every rejection reason. The simultaneous workload above was added after selection.
 
 A [separate experiment](experiments/README.md) addresses two failures that first-bit measurements missed. Advancing the shifter after capture fixes setup on subsequent SPI bits at six clocks per bit. Holding a reply on one request input eliminates a false abort on a legal two-wire handshake. The experiment adds 0.34% mapped logic area and still needs physical validation.
 
 The [48 MHz sensor experiment](experiments/README.md#input-filtering-on-a-real-48-mhz-sensor) combines generic input filtering with a delayed firmware check for START. All 2,880 receiver glitches lasting one to three clocks passed across two draws. Four-clock pulses still disrupt some transactions. This option is separate from the layout candidate.
+
+## Checkpoint 10 physical evidence
+
+The [hosted Tiny Tapeout precheck](https://github.com/danicax/potato_chip_v2/actions/runs/51910966182) passed all [ten checks](docs/checkpoint10-precheck.xml). The [full-netlist propagation replay](evidence/timed-gls.json) exercised normal traffic, three mailbox cancellations and six forced interruptions. A deliberately delayed SRAM caused the first mismatch at clock 423. See [timing scope](docs/demonstration.md#what-the-timed-replay-covers) for the remaining limits.
+
+**Checkpoint 10 · registered G3 at 48 MHz.** The [latest layout](physical/oe_margin/joint.md) keeps the three-clock fast reply (62.5 ns) and all 209 required single-protocol RTL passes. Its [extracted timing](evidence/joint-final.json) has **+305.86 ps setup** and **+63.48 ps hold** at worst across three corners with nominal wiring parasitics.
+
+**What changed since [checkpoint 09](physical/oe_margin/README.md).** The earlier layout failed hold on six paths at 300 ps of clock uncertainty with ±6% delay variation, and 18 paths at 310 ps with ±5%. The new placement passes both tests. Adding 29 delays and a smaller buffer uses 488 µm² of cell area inside the same die. Moving two of those cells preserved setup margin on an SRAM path. The [dashboard](docs/report.html) compares all four trials. The release settings remain 250 ps and ±5%.
+
+**Experimental SRAM routing.** A [clock sweep and three buffer placements](physical/oe_margin/sram.md) probe the limit above 48 MHz. The new placement results are pre-fill estimates. Checkpoint 10 remains the verified layout.
+
+**The two pin regressions passed.** The earlier layout could [drive briefly at START](docs/io-regression.md) or [pull a high reply low during release](physical/release.md). Neither pulse recurred in 1,008 timed cases per test on the new layout. The broader output-path test passed 18,144 simulations. The full gate netlist also passed 568 protocol frames and a separate firmware replay. The image builder still rejects conflicting preloads and unsupported timing.
+
+**Sensor alarms.** The [live bus test](docs/verification.md#sensor-alarm-bits) checks all eight alarm states against seven incorrect addresses on both RTL and gates. The original seven failures remain in the score. Their default firmware sets the three alarm bits and their expected replies clear them. Explicitly programming the required state passes all seven.
+
+**Reproducibility and limits.** A [repeat from the independently rebuilt parent](evidence/joint-repeat.json) matched the gate netlists, mask geometry, extracted timing and pin traces on the same VM and PDK. At 300 ps uncertainty the new layout still fails setup with ±6.15% delay variation. Other toolchains, external mux and pad delays, board timing and fabricated silicon remain unverified.
+
+The [older Extended route](physical/eco/README.md) and its [clean rebuild](physical/rebuild.md) remain negative controls. Use `make oe-bundle` to prepare the registered project, then follow the [physical flow](physical/README.md) for the placement-specific edits. The older `make bundle` target generates the original Extended design.
 
 ## Why the earlier layout was replaced
 
@@ -56,6 +106,11 @@ The first Extended route met the clock but failed ten slew, four capacitance and
 Install Python 3.9+, a C++ compiler, make, Verilator, Icarus Verilog and Yosys with ABC. Place an OSS CAD Suite installation or symlink at `.tools/oss-cad-suite` for the pinned S13 harness. The new tests also use these tools on PATH. No checkout of V1, remote service or Python package installation is needed for the basic tests.
 
 ```sh
+make demo        # captured XOR waveforms and live signed position replies
+make compare     # regenerate the V1/V2 comparison
+make position    # all accumulator transitions and the simultaneous capture
+make monitor     # passive low-speed USB, errors, skew and clock drift
+make timed       # checkpoint 10, three SDF corners, includes the combined demo
 make check       # unit and integration tests plus archived evidence audit
 make images      # three binary programs with timing and resource reports
 make integrated  # prove six clocked invariants on both complete RTL designs

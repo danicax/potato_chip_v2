@@ -22,7 +22,7 @@ jobs:
           ln -s "$(dirname "$(dirname "$(command -v yosys)")")" .tools/oss-cad-suite
           verilator --version
           yosys -V
-      - run: make check formal io-proof boundary
+      - run: make check formal io-proof boundary monitor position
       - name: Archive checked results
         uses: actions/upload-artifact@v7
         with:
@@ -31,6 +31,10 @@ jobs:
           path: |
             build/boundary/boundary.json
             build/boundary/i2c-bounded.bin
+            build/usb/report.json
+            build/usb/usb-monitor.bin
+            build/position/report.json
+            build/position/position*.bin
             build/formal.json
             build/registered-oe/proof.json
   layout:
@@ -42,3 +46,26 @@ jobs:
           persist-credentials: false
       - run: make release-check
       - run: cd build/checkpoint10 && sha256sum -c layout.sha256 && sha256sum -c source.sha256
+  timed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: '2026-05-15'
+      - run: make timed
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: timed-checkpoint10
+          if-no-files-found: error
+          path: |
+            build/timed/report.json
+            build/timed/position.json
+            build/timed/**/compile.log
+            build/timed/**/run.log
+            build/timed/**/events
+            build/timed/**/out

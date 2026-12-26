@@ -1,0 +1,50 @@
+{
+  "rtl": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a",
+  "sources": {
+    "v2/usb_eval.py": "14c63c31a9302d2f7e0371ef92bf673b0c0219b8e94ea15c5aa7d19d7fd7f4f0",
+    "evals/usb_wire.py": "ede2b83992d6451648ca2f4aef928a89186b460378b9f91ca97dff22cc78a069",
+    "v2/usb_monitor.py": "f93528cd12c716b2e251ecf4245bae569a45d6a0334db62776a1727bc9c28286",
+    "chip/host.py": "0b48aaf72376eb8483afa00c9d306bfb3bdd45b51dc49ea9a4d813b04f795f63",
+    "chip/asm.py": "c5f87e9bf4721808ae3122bd111f665b1b7f78882ee8e10db5d9f526348c7d19",
+    "tests/pins.cpp": "a7bdf983905db896778d411cc835e46e179df7e402554930ce4f28c99b731e52"
+  },
+  "image": "f286c6ca82294353cb3816172c45205249ca1ff1b40ca58793bc0ef528081a63",
+  "bytes": 400,
+  "glitch": {
+    "packets": 31,
+    "clocks": 27260,
+    "records": 157,
+    "wraps": 0,
+    "capture_sha256": "f0a1291e702eebbcc7d59e9740d8d1bb5aeaa8ffd82693f0b1d1b67b58110106",
+    "stimulus_sha256": "0bf8c6a28c4b1e769a9814268b38612c9589fedb751b0f1501112087feb9938d"
+  },
+  "faults": {
+    "packets": 28,
+    "clocks": 33612,
+    "records": 195,
+    "wraps": 0,
+    "capture_sha256": "864131fa9e5bd178af3b38023ca728505d2c33b89e8ade8d4c7d7500720469b0",
+    "stimulus_sha256": "ed02391d2aec326197384bd2af32712598a0a7ab7921904c88939cf407ffc492"
+  },
+  "overlaps": {
+    "packets": 48,
+    "clocks": 32812,
+    "records": 240,
+    "wraps": 0,
+    "capture_sha256": "c8a9b8d956b5034eec1a0e6f481b6644f17937187697427c05ffeb8e61ec98e4",
+    "stimulus_sha256": "3a4ffb3e346ca29359e1af581185cc99ea5c2959f4438ea7eb0e4e283ea10095"
+  },
+  "sweep": {
+    "packets": 1056,
+    "clocks": 1614185,
+    "records": 8736,
+    "wraps": 24,
+    "capture_sha256": "bc3b6a3ccfee081a6534669378e1cdd83c1da5bddefe36fa73b4bf179063cc91",
+    "stimulus_sha256": "db077326fb50b154fd411010e2af3fee6fea8b0b0d507e8ab108e6a2a875185f"
+  },
+  "stalled_host": [
+    7,
+    3,
+    2
+  ]
+}

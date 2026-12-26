@@ -29,10 +29,10 @@ map:
 	$(PY) -m v2.physical sweep --jobs $(JOBS)
 gates: map
 	$(PY) -m v2.challenge --mapped --map-report build/physical/results.json --output build/challenge.json
-verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols profile-eval boundary
+verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols profile-eval boundary monitor position
 # Exploratory runs regenerate their own reports instead of requiring the
 # candidate to match the previous frozen checkpoint before it can be tested.
-cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols profile-eval gates boundary
+cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols profile-eval gates boundary monitor position
 	$(PY) -m v2.iterate --output build/iteration.json
 .PHONY: shortlist
 shortlist:
@@ -138,3 +138,16 @@ loader-area:
 	$(PY) -c 'from experiments.loader_guard import map_area; print(map_area())'
 release-check:
 	$(PY) -m physical.checkpoint_release
+
+
+.PHONY: demo monitor position timed
+demo:
+	$(PY) -m v2.demo
+	$(PY) -m v2.demo --move 63 63 63 63 5 -2 0
+monitor:
+	$(PY) -m v2.usb_eval --check
+position:
+	$(PY) -m v2.position --check
+timed:
+	$(PY) -m physical.timed_gls --check
+	$(PY) -m physical.position_gls --check

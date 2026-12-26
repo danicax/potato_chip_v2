@@ -1,0 +1,17 @@
+{
+  "run_url": "https://github.com/danicax/potato_chip_v2/actions/runs/51910966182",
+  "commit": "b54e72562497350c457caeb5fd2a45623e57adc6",
+  "result": "success",
+  "workflow": ".github/workflows/gds.yml",
+  "artifacts": {
+    "precheck_reports": "sha256:701d9800de1604486fa5dc736fe91717bc3b4275b240481ea3d3c6620902f4a2",
+    "gds_render": "sha256:f6789aa635f680737bde4b91df108091c7a209fd4f3b44534600d53c7ecc28a3",
+    "tt_submission": "sha256:586a392cbbfbec4a09d6ebfb72c5f13ba90967936965d5680584cd4c73a01e83"
+  },
+  "files": {
+    "gds": "a2e255f7b03995234aa868d2d29dc86eda020db9a673b912a7d629fa7cf7768c",
+    "lef": "5af99e17246c745128ae8ccdc42e9cc3b413f27fabe07509a3794e07a57687b8",
+    "nl": "4b3fdd190a8ff43d26184a5743d7b1f5c5c5c80805d427d213f78f4f675e9191"
+  },
+  "precheck_sha256": "6f76c081f29fc8cc1f166bc7a98f6b3ceb2969741d07a76ea07902ae9c4c5ee6"
+}
