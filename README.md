@@ -18,6 +18,10 @@ The [older Extended route](physical/eco/README.md) and its [clean rebuild](physi
 
 [Architecture and programming guide](docs/programming.md) · [Verification](docs/verification.md) · [Physical flow](physical/README.md) · [Downloadable results dashboard](docs/report.html)
 
+## Boundary checks and loader experiment
+
+[Boundary results and replay instructions](docs/boundary.md) cover SPI sample skew, reactive I²C and SWD, stuck clocks, pull-up delay, sampler structure and injected loader errors. Use `make boundary` for the full replay, `make release-check` for the checkpoint 10 layout bundle and `make loader-area` for the CRC experiment. The timeout firmware runs on checkpoint 10. The separate CRC loader has simulation, formal and mapping evidence only.
+
 ## New firmware options
 
 On either V2 design, [fixed-clock SPI and two-wire request/acknowledge](docs/firmware-profiles.md) now run as ordinary lane programs. SPI6 supports a synchronous 8 MHz controller with no clock pauses. The ACK programs need only one request pin and one open-drain reply pin. Choose four-clock ACK latency or nine clocks with four-sample filtering. Run `make profile-images` to build all six images.

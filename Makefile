@@ -29,10 +29,10 @@ map:
 	$(PY) -m v2.physical sweep --jobs $(JOBS)
 gates: map
 	$(PY) -m v2.challenge --mapped --map-report build/physical/results.json --output build/challenge.json
-verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols profile-eval
+verify: check formal integrated registered-proof io-proof host compare io-apps-after-lab bench challenge stress protocols profile-eval boundary
 # Exploratory runs regenerate their own reports instead of requiring the
 # candidate to match the previous frozen checkpoint before it can be tested.
-cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols profile-eval gates
+cycle: formal integrated registered-proof io-proof io-regression host compare io-apps-after-lab bench challenge stress protocols profile-eval gates boundary
 	$(PY) -m v2.iterate --output build/iteration.json
 .PHONY: shortlist
 shortlist:
@@ -130,3 +130,11 @@ profile-eval: profile-images
 sensor-alarms:
 	@test -f "$(FINAL)/nl/tt_um_lanes.nl.v" || { echo "Set FINAL to the checkpoint 10 runs/wokwi/final directory"; exit 2; }
 	$(PY) -m v2.sensor_alarms "$(FINAL)/nl/tt_um_lanes.nl.v"
+
+.PHONY: boundary loader-area release-check
+boundary:
+	$(PY) -m v2.boundary --check
+loader-area:
+	$(PY) -c 'from experiments.loader_guard import map_area; print(map_area())'
+release-check:
+	$(PY) -m physical.checkpoint_release

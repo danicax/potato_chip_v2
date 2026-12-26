@@ -1,0 +1,19 @@
+{
+  "reference": {
+    "logic_um2": 347189.447,
+    "macros": 3,
+    "estimated_total_um2": 495654.944,
+    "flops": 3089,
+    "standard_cells": 23311
+  },
+  "guard": {
+    "logic_um2": 352445.839,
+    "macros": 3,
+    "estimated_total_um2": 500911.337,
+    "flops": 3127,
+    "standard_cells": 23664
+  },
+  "library_sha256": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+  "guard_sha256": "ba0e1a302fcb8644ce42d0d9ca4e9cf76acf49ef079a9a717f4c489acebea324",
+  "reference_sha256": "981e318ab83d54f05554b6b02733afff0e1f89c9ef8109c9a5a9e4b16f28073a"
+}
