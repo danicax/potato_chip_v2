@@ -1,0 +1,31 @@
+{
+  "round": 35164680,
+  "chain_hash": "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+  "randomness": "76107cf0745a12f9d0ebcede3e0f7dea2aa46220de6389d6ea50d60e2c111d62",
+  "tasks": [
+    {
+      "decoder": "miller",
+      "payload": "e94620513985f06a"
+    },
+    {
+      "decoder": "morse",
+      "payload": "594457f36dcbcad6"
+    },
+    {
+      "decoder": "st7735",
+      "payload": "358369adaa288a9b"
+    },
+    {
+      "decoder": "qi",
+      "payload": "5e5fce53939d1c12"
+    },
+    {
+      "decoder": "am230x",
+      "payload": "634296c6215abfe4"
+    },
+    {
+      "decoder": "sae_j1850_vpw",
+      "payload": "868579859a717d63"
+    }
+  ]
+}
